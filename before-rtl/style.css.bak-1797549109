@@ -1,0 +1,1073 @@
+/* کلاب‌وب — سیستم طراحی iOS، فارسی RTL، واکنشگرا، صفر ایموجی */
+/* پیشفرض: لایت. دارک با html[data-theme="dark"] */
+:root {
+  --bg: #F2F2F7; --bg2: #E5E5EA; --card: #FFFFFF; --card2: #E5E5EA; --label: #000000;
+  --sec: rgba(60,60,67,.6); --ter: rgba(60,60,67,.38);
+  --sep: rgba(60,60,67,.18); --blue: #007AFF; --green: #34C759; --red: #FF3B30;
+  --orange: #FF9500; --purple: #AF52DE; --fill: rgba(120,120,128,.12);
+  --r-lg: 18px; --r-md: 14px; --r-sm: 10px;
+  --sh: 0 8px 30px rgba(0,0,0,.10);
+  --bar: rgba(249,249,249,.86);
+  /* توکنهای یکدست پولیش سراسری */
+  --muted: #8a8a8e; --bg-2: #eef0f4; --text: #111114; --tint: #007aff;
+  --warn: #ff9500; --label-2: #666668;
+  --sh-card: 0 1px 2px rgba(0,0,0,.04), 0 4px 14px rgba(0,0,0,.05);
+  --sh-card-hover: 0 6px 18px rgba(0,0,0,.08);
+  --tr: .18s cubic-bezier(.32,.72,0,1); --tr-press: .16s cubic-bezier(.34,1.56,.64,1);
+}
+html[data-theme="dark"] {
+  --bg: #101114; --bg2: #0B0C0E; --card: #1C1C1E; --card2: #2C2C2E; --label: #F2F2F7;
+  --sec: rgba(235,235,245,.6); --ter: rgba(235,235,245,.38);
+  --sep: rgba(235,235,245,.14); --blue: #0A84FF; --green: #30D158; --red: #FF453A;
+  --orange: #FF9F0A; --purple: #BF5AF2; --fill: rgba(120,120,128,.24);
+  --sh: 0 8px 30px rgba(0,0,0,.35);
+  --bar: rgba(20,20,24,.86);
+  --muted: #98989e; --bg-2: #191a1e; --text: #f2f2f7; --tint: #0a84ff;
+  --warn: #ff9f0a; --label-2: #a8a8ae;
+  --sh-card: 0 1px 2px rgba(0,0,0,.30), 0 4px 14px rgba(0,0,0,.25);
+  --sh-card-hover: 0 6px 18px rgba(0,0,0,.40);
+}
+* { box-sizing: border-box; margin: 0; font-family: Vazirmatn, -apple-system, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg2); color: var(--label); }
+
+/* چیدمان واکنشگرا: موبایل تمام‌عرض، دسکتاپ ستون مرکزی با پس‌زمینهٔ محو */
+#app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); box-shadow: 0 0 60px rgba(0,0,0,.5); position: relative; }
+@media (min-width: 900px) {
+  #app { max-width: 520px; border-inline: .5px solid var(--sep); }
+  body { background: radial-gradient(1200px 600px at 50% -10%, var(--bg), var(--bg2)); }
+}
+
+.topbar { position: sticky; top: 0; background: var(--bar); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-bottom: .5px solid var(--sep); padding: 14px 16px; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+.topbar a, .link { color: var(--blue); text-decoration: none; cursor: pointer; font-weight: 600; }
+.topbar .top-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar a#toplink { flex-shrink: 0; min-width: 64px; text-align: center; }
+.page { padding: 14px; padding-bottom: 96px; animation: pageIn .28s cubic-bezier(.32,.72,0,1); }
+.home-page { padding-bottom: 172px; } /* جای FAB میزبانی تا روی جستجوی هاوس نیفتد */
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* کارت‌ها */
+.card { background: var(--card); border-radius: var(--r-lg); padding: 12px; margin-bottom: 8px; border: .5px solid var(--sep); box-shadow: var(--sh-card); transition: transform var(--tr-press), background var(--tr), box-shadow var(--tr); }
+.card:active { background: var(--card2); transform: scale(.985); }
+html[data-theme="dark"] .card { border-color: var(--sep); }
+.card .t { font-weight: 700; font-size: 15px; }
+.card .s { color: var(--sec); font-size: 13px; margin-top: 4px; line-height: 1.7; }
+
+/* کارت اتاق لایو */
+.card-room { display: block; padding: 12px; margin-bottom: 8px; }
+.room-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; min-height: 30px; }
+.room-head .join-btn { margin-inline-start: auto; }
+.room-card { display: flex; flex-direction: column; }
+.room-card .topic { font-weight: 700; font-size: 15px; line-height: 1.5; }
+.room-card .sub { color: var(--ter); font-size: 12.5px; margin-top: 3px; }
+.club-line { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sec); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.club-line img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+.card-room .topic { font-weight: 700; font-size: 15px; line-height: 1.35; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; white-space: nowrap; }
+.card-room .sub { color: var(--sec); font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.join-btn { flex-shrink: 0; padding: 6px 15px; border-radius: 999px; border: none; background: var(--blue); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; transition: transform .15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.join-btn .arr { font-size: 14px; }
+.join-btn:active { transform: scale(.92); }
+/* خوشهٔ آواتار تو در تو (دو ردیف رویهم، مثل اپ رسمی) */
+.avs.cluster { display: flex; flex-wrap: nowrap; width: auto; margin: 6px 0 0; align-items: center; }
+.avs.cluster .avatar, .avs.cluster .more { width: 36px !important; height: 36px !important; font-size: 13px !important; margin: 0 0 0 -10px; border: 2px solid var(--card); position: relative; flex-shrink: 0; }
+.avs.cluster .avatar:nth-child(1), .avs.cluster .more:first-child { margin-inline-start: 0; }
+.avs.cluster .more { z-index: 5; background: var(--fill); color: var(--label); display: flex; align-items: center; justify-content: center; }
+.avs.cluster .avatar:nth-child(4n+1), .avs.cluster .more:nth-child(4n+1) { margin-inline-start: 0; }
+
+/* فرم */
+input, textarea, select { width: 100%; padding: 12px 14px; border: none; border-radius: var(--r-md); background: var(--fill); color: var(--label); font-size: 16px; margin-bottom: 10px; outline: none; transition: box-shadow .2s; }
+input:focus { box-shadow: 0 0 0 2px var(--blue); }
+input::placeholder, textarea::placeholder { color: var(--ter); }
+.btn { display: block; width: 100%; padding: 13px; border: none; border-radius: var(--r-md); background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: transform .15s, opacity .15s; }
+.btn:active { transform: scale(.97); opacity: .85; }
+.btn.gray { background: var(--fill); color: var(--blue); }
+.btn.red { background: var(--red); }
+.btn.sm { width: auto; padding: 7px 14px; font-size: 13px; margin: 6px 0; border-radius: var(--r-sm); }
+
+/* پالهای موضوعی */
+.pills { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill-t { flex-shrink: 0; border: none; background: var(--fill); color: var(--label); border-radius: 20px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.pill-t.on { background: var(--label); color: var(--bg); font-weight: 800; }
+.pill-t:active { transform: scale(.95); }
+
+.pill { display: inline-block; background: var(--fill); border-radius: 20px; padding: 8px 18px; font-weight: 700; margin: 4px; }
+.pill b { font-size: 17px; } .pill span { color: var(--sec); font-weight: 500; }
+
+/* عناوین بخشها */
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 2px 8px; color: var(--sec); font-size: 13px; font-weight: 600; }
+.badge-top { color: var(--purple); font-weight: 700; margin: 6px 0; }
+
+/* شبکهٔ کاربران */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+@media (min-width: 420px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+.user { text-align: center; position: relative; }
+.avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; margin: 0 auto; overflow: hidden; transition: box-shadow .3s; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.speaking { box-shadow: 0 0 0 3px var(--green), 0 0 14px rgba(48,209,88,.45); }
+.user .n { font-size: 11px; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ureact { position: absolute; top: -4px; inset-inline-start: -2px; background: var(--card); border: .5px solid var(--sep); border-radius: 12px; padding: 2px 6px; font-size: 12px; box-shadow: var(--sh); z-index: 2; }
+
+.row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.house { width: 92px; text-align: center; flex-shrink: 0; cursor: pointer; }
+
+/* اسکلتون (نمایش بارگذاری) */
+.skel { background: linear-gradient(100deg, var(--card) 40%, var(--card2) 50%, var(--card) 60%); background-size: 200% 100%; animation: shimmer 1.3s infinite linear; border-radius: var(--r-md); }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skel-line { height: 13px; margin: 8px 0; border-radius: 6px; }
+.skel-av { width: 56px; height: 56px; border-radius: 50%; }
+.skel-card { height: 64px; margin-bottom: 10px; }
+.skel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 8px 2px; }
+/* ── شفافسازی حالت بارگذاری: نشانی مشترک «بارگذاری…» با pulse + حالت تایماوت ── */
+@keyframes loadPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.load-hint { display: flex; align-items: center; gap: 7px; padding: 7px 10px; margin-bottom: 8px;
+  font-size: 12px; color: var(--muted, #8a8a8e); border-radius: 8px;
+  background: var(--card2, rgba(0,0,0,.04)); width: fit-content; max-width: 100%;
+  animation: loadPulse 1.6s ease-in-out infinite; }
+.load-hint .load-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none;
+  animation: loadPulse 1.6s ease-in-out infinite; }
+.load-fail { display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 18px 12px; text-align: center; color: var(--muted, #8a8a8e); }
+.load-fail .lf-t { font-size: 13px; }
+.load-fail .load-retry { cursor: pointer; }
+
+/* نوتها و تُست — .note حالت خالی/پیام است و فقط وقتی .loading دارد اسکلت میشود (صداقت داده) */
+.note { color: var(--ter); text-align: center; font-size: 13px; padding: 18px 8px; }
+.note.loading {
+  background: linear-gradient(100deg, var(--card) 40%, var(--card2) 50%, var(--card) 60%);
+  background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
+  border-radius: 12px; color: transparent; min-height: 44px;
+}
+.toast { position: fixed; bottom: 108px; left: 50%; transform: translateX(-50%) translateY(10px); pointer-events: none; background: var(--card2); border: .5px solid var(--sep); color: var(--label); padding: 10px 20px; border-radius: 22px; font-size: 13px; font-weight: 600; box-shadow: var(--sh); z-index: 200; opacity: 0; transition: all .25s cubic-bezier(.32,.72,0,1); max-width: 86vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* فوتر (تب‌بار) */
+.tabbar { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(calc(100vw - 24px), 440px); background: var(--bar); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border: .5px solid var(--sep); border-radius: 26px; box-shadow: 0 10px 34px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.08); display: flex; justify-content: space-around; align-items: stretch; padding: 5px 6px; z-index: 60; }
+.tab { background: none; border: none; color: var(--sec); display: flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px; flex: 1; cursor: pointer; padding: 4px 8px; position: relative; transition: color .2s var(--spring), transform .22s var(--spring); }
+.tab .tab-ic { display: flex; transition: transform .28s var(--spring); }
+.tab svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab svg.fill { fill: currentColor; stroke: none; }
+.tab.on { color: var(--blue); }
+.tab.on .tab-ic { transform: translateY(-1px) scale(1.1); }
+.tab:active .tab-ic { transform: scale(.86); }
+.tab .badge { position: absolute; top: -5px; inset-inline-end: 2px; background: var(--red); color: #fff; border-radius: 10px; min-width: 17px; height: 17px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px; z-index: 1; }
+
+/* دکمهٔ شناور میزبانی */
+.host-fab { position: fixed; bottom: 92px; inset-inline-end: calc(50% - 240px + 16px); background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; border: none; border-radius: 24px; padding: 13px 22px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(10,132,255,.4); z-index: 55; transition: transform .18s cubic-bezier(.32,.72,0,1); }
+@media (max-width: 500px) { .host-fab { inset-inline-end: 16px; } }
+.host-fab:active { transform: scale(.94); }
+.fab-plus { unicode-bidi: isolate; display: inline-block; margin-inline-end: 3px; font-weight: 800; }
+
+/* شیت پایین صفحه */
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 90; animation: fadeIn .2s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.sheet { position: fixed; bottom: 0; inset-inline: 0; margin: 0 auto; max-width: 480px; background: var(--card); border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); z-index: 95; animation: sheetUp .42s cubic-bezier(.30,1.14,.42,1) both; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+.sheet::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 3px; background: var(--fill); margin: 0 auto 14px; }
+.opt { padding: 13px 8px; font-size: 15px; font-weight: 600; cursor: pointer; border-bottom: .5px solid var(--sep); transition: color .15s; }
+.opt:last-child { border-bottom: none; }
+.opt:active { color: var(--blue); }
+
+/* چت */
+.msgs { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.msg { max-width: 84%; background: var(--card); border-radius: 18px 18px 18px 6px; padding: 9px 13px; font-size: 14px; line-height: 1.8; align-self: flex-start; border: .5px solid var(--sep); }
+.msg.mine { background: var(--blue); color: #fff; border: none; align-self: flex-end; border-radius: 18px 18px 6px 18px; }
+.msg .who { font-size: 11px; color: var(--sec); margin-bottom: 2px; }
+.chat-bar { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 10px 0; background: linear-gradient(transparent, var(--bg) 30%); }
+/* ── فید کامنت زندهٔ اتاق (پاریتی کلابهاوس) ── */
+.lc-wrap { background: var(--card); border: .5px solid var(--sep); border-radius: var(--r-lg); padding: 4px 12px 10px; margin-bottom: 10px; }
+.lc-feed { display: flex; flex-direction: column; gap: 10px; height: 265px; overflow-y: auto; padding: 6px 0; overscroll-behavior: contain; }
+.lc-sk { height: 34px; border-radius: var(--r-md); background: linear-gradient(100deg, var(--card2) 40%, var(--bg) 50%, var(--card2) 60%); background-size: 200% 100%; animation: shimmer 1.3s infinite linear; }
+.lc-sk2 { width: 82%; animation-delay: .15s; }
+.lc-sk3 { width: 64%; animation-delay: .3s; }
+.lc-row { display: flex; align-items: flex-start; gap: 10px; opacity: 0; transform: translateY(8px); flex-shrink: 0; }
+.lc-row.in { animation: lcIn .32s cubic-bezier(.32,.72,0,1) both; }
+@keyframes lcIn { to { opacity: 1; transform: none; } }
+.lc-row .avatar { flex-shrink: 0; }
+.lc-body { flex: 1; min-width: 0; }
+.lc-name { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sec); line-height: 1.5; }
+.lc-row.spk .lc-name { color: var(--blue); }
+.lc-row.mod .lc-name { color: var(--green); }
+.lc-badge { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 9px; background: rgba(52,199,89,.14); color: var(--green); }
+.lc-badge.spk { background: rgba(0,122,255,.12); color: var(--blue); }
+.lc-text { font-size: 14px; line-height: 1.8; color: var(--label); word-break: break-word; }
+.lc-row.mine .lc-text { color: var(--blue); }
+.lc-del { flex-shrink: 0; align-self: center; border: none; background: none; color: var(--red); font-size: 12px; padding: 10px 4px; cursor: pointer; }
+.lc-bar { margin: 0 -4px; }
+.lc-bar input { min-height: 44px; }
+.lc-count { font-size: 12px; color: var(--ter); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .lc-row.in { animation: none; opacity: 1; transform: none; } .lc-feed { scroll-behavior: auto; } }
+.chat-bar input { margin: 0; flex: 1; }
+.send-btn { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--blue); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+
+/* دسترسپذیری حرکت */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.house .sq { width: 92px; height: 92px; border-radius: 16px; overflow: hidden; background: var(--card2); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: var(--label); }
+.house .sq img { width: 100%; height: 100%; object-fit: cover; }
+.house .n { font-size: 11px; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
+.host { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sec); }
+.avs { display: flex; }
+.avs .avatar { width: 56px; height: 56px; margin-inline-end: -10px; border: 2px solid var(--card); }
+.more { width: 48px; height: 48px; border-radius: 50%; background: var(--card2); border: 2px solid var(--card); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--sec); }
+.sentinel { text-align: center; color: var(--ter); font-size: 12px; padding: 10px; }
+.page-gap { height: 20px; }
+
+/* کارت اتاق: آواتارهای کوچک و مهارشده */
+/* مهار همه تصاویر در صفحه */
+.page img { max-width: 100%; border-radius: 12px; object-fit: cover; }
+.card-room .room-meta { cursor: pointer; }
+
+.top-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; cursor: pointer; }
+
+/* واکنشها: گرید منظم */
+.reactions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.reactions button { background: var(--fill); border: none; border-radius: 12px; padding: 8px 0; font-size: 18px; cursor: pointer; transition: transform .15s, background .15s; }
+.reactions button:active { transform: scale(.9); background: var(--blue); }
+/* مهار شبکهٔ کاربران داخل ستون */
+.page { overflow-x: hidden; }
+.grid { max-width: 100%; }
+.grid .user { min-width: 0; }
+.grid .avatar { margin-inline: auto; }
+
+/* واکنشگرایی ریز: ردیفها و شبکهها همیشه داخل ستون */
+.row, .pills { direction: rtl; }
+.row { padding-inline: 2px; }
+.house { min-width: 92px; }
+/* فوتر: ترتیب RTL تضمین شود */
+.tabbar { direction: rtl; }
+.topbar { direction: rtl; }
+/* دکمهٔ میزبانی: کوچکتر، شفافتر، بالای فوتر */
+.host-fab { padding: 11px 18px; font-size: 13px; bottom: 88px; }
+/* فاصلهٔ خام خانه */
+.sec-h:first-child { margin-top: 6px; }
+
+.top-acts { display: flex; gap: 6px; align-items: center; }
+.top-ic { background: var(--fill); border: none; width: 44px; height: 44px; border-radius: 50%; color: var(--label); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.top-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* شیت کامنتهای اتاق */
+.chat-sheet { height: 72vh; display: flex; flex-direction: column; }
+.sheet-title { font-weight: 800; font-size: 16px; text-align: center; padding-bottom: 10px; border-bottom: .5px solid var(--sep); }
+/* منوی آواتار — ردیفهای iOS grouped */
+.av-sheet .av-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 10px 4px; background: none; border: 0; border-bottom: .5px solid var(--sep); font: inherit; color: var(--text); text-align: start; cursor: pointer; }
+.av-sheet .av-row:last-of-type { border-bottom: 0; }
+.av-sheet .av-row:active { background: var(--fill); }
+.av-sheet .av-l { flex: 1; font-size: 16px; font-weight: 600; }
+.av-sheet .av-s { font-size: 12px; color: var(--muted, #8e8e93); }
+.av-sheet .av-chev { color: var(--muted, #8e8e93); font-size: 18px; transform: scaleX(-1); }
+.av-sheet .av-row.danger .av-l { color: #FF3B30; }
+.sheet-msgs { flex: 1; overflow-y: auto; padding: 10px 2px; }
+
+/* ستارهٔ مدیریت و آیکن فالو روی آواتار */
+.mod-crown { position: absolute; top: -8px; inset-inline-end: -6px; background: var(--green); width: 22px; height: 22px; border-radius: 50%; font-size: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--card); z-index: 3; }
+.u-follow { position: absolute; bottom: 16px; inset-inline-start: calc(50% + 14px); width: 20px; height: 20px; border-radius: 50%; border: none; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+.u-follow.on { background: var(--fill); color: var(--blue); }
+
+.audio-unlock { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 300; background: var(--blue); color: #fff; border: none; border-radius: 22px; padding: 12px 22px; font-size: 14px; font-weight: 800; box-shadow: var(--sh); cursor: pointer; animation: pageIn .25s; }
+
+.ad-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--card,#fff);margin:6px 0;font-size:13px;align-items:center}
+.ad-row b{font-weight:600}
+.ad-row.ok{border-inline-start:4px solid var(--green,#34c759)}
+.ad-row.bad{border-inline-start:4px solid var(--red,#ff3b30)}
+.ad-row.mid{border-inline-start:4px solid var(--warn,#ff9500)}
+.ad-hint{font-size:11px;opacity:.6;margin-top:6px;text-align:center}
+.sheet.audio-diag{max-height:80vh;overflow:auto}
+
+.me-bar{position:fixed;bottom:76px;inset-inline:0;display:flex;justify-content:center;gap:10px;z-index:60;padding:0 14px}
+.me-btn{background:var(--card,#fff);border:1px solid var(--sep,#e5e5ea);border-radius:22px;padding:10px 18px;font-size:14px;font-weight:600;color:var(--text,#111);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.me-btn.red{color:var(--red,#ff3b30);border-color:var(--red,#ff3b30)}
+
+.mini-player{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline:10px;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:8px;background:rgba(24,24,27,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:10px 12px;z-index:80;box-shadow:0 4px 18px rgba(0,0,0,.15);opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ios-ease, ease), transform .3s var(--ios-ease, ease)}
+.mini-player.show{opacity:1;transform:translateY(0)}
+.mini-player.dim{opacity:.55;background:rgba(60,60,67,.5)}
+.mini-player.dead{border-color:var(--red,#ff3b30);box-shadow:0 0 0 1px var(--red,#ff3b30),0 4px 18px rgba(0,0,0,.15)}
+.mini-player.dead .mp-dot{background:var(--red,#ff3b30);box-shadow:0 0 6px var(--red,#ff3b30)}
+.mini-player .mp-retry{background:var(--red,#ff3b30)}
+.mini-player .mp-ic{display:flex;align-items:center;flex-shrink:0;color:#fff}
+.mini-player .mp-svg{fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mini-player .mp-svg .mp-waves{fill:none}
+.mini-player .mp-svg.off .mp-waves{display:none}
+.mini-player .mp-b{min-height:34px}
+.mini-player .mp-mute{min-width:64px}
+.mp-dot{width:10px;height:10px;border-radius:50%;background:var(--sep,#ccc);flex-shrink:0}
+.mp-dot.on{background:var(--green,#34c759);box-shadow:0 0 6px var(--green,#34c759)}
+.mp-t{flex:1;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mp-b{border:none;background:var(--tint,#007aff);color:#fff;border-radius:16px;padding:6px 12px;font-size:12px;font-weight:700}
+.mp-b.mp-x{background:none;color:var(--red,#ff3b30);border:1px solid var(--red,#ff3b30)}
+
+/* ═════════ لایهٔ تجربهٔ اپلی — انیمیشن، هارمونی و عمق ═════════ */
+:root { --spring: cubic-bezier(.34,1.56,.64,1); --ios-ease: cubic-bezier(.32,.72,0,1); }
+
+/* ورود نرم کارتها: هر کارت با تأخیر پلکانی */
+.card { animation: cardIn .45s var(--ios-ease) both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.page > .card:nth-child(1) { animation-delay: .02s; } .page > .card:nth-child(2) { animation-delay: .05s; }
+.page > .card:nth-child(3) { animation-delay: .08s; } .page > .card:nth-child(4) { animation-delay: .11s; }
+.page > .card:nth-child(5) { animation-delay: .14s; } .page > .card:nth-child(n+6) { animation-delay: .17s; }
+
+/* لمس اپلی: فشردن واقعی دکمهها */
+button, .card, .tab { transition: transform .22s var(--spring), opacity .2s; -webkit-tap-highlight-color: transparent; }
+button:active, .card:active, .tab:active { transform: scale(.96); }
+.btn:active { transform: scale(.94); }
+
+/* اسکلت لودر: فقط با کلاس صریح — حالت خالی هرگز اسکلت بیپایان نمیشود */
+.avatar { position: relative; }
+.avatar img { position: relative; z-index: 1; }
+.av-fbk { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; }
+.ask-in { background: var(--bg-2, #eef0f4); border: none; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-family: inherit; }
+.note.loading {
+  background: linear-gradient(100deg, var(--card) 40%, var(--card2) 50%, var(--card) 60%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+  border-radius: 12px; color: transparent; min-height: 44px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* سوییچ iOS برای هر تاگل */
+.ios-switch { position: relative; width: 51px; height: 31px; border-radius: 16px; background: var(--fill); transition: background .3s var(--ios-ease); cursor: pointer; flex: none; }
+.ios-switch::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .3s var(--spring); }
+.ios-switch.on { background: var(--green); }
+.ios-switch.on::after { transform: translateX(20px); }
+[dir="rtl"] .ios-switch.on::after { transform: translateX(-20px); }
+
+/* مودال شیشهٔ مات اپلی */
+.modal-bg { position: fixed; inset: 0; background: rgba(10,10,12,.35); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); z-index: 96; animation: fadeIn .25s var(--ios-ease); }
+.modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(.92); background: var(--card); border-radius: 20px; padding: 22px 20px; max-width: 88vw; min-width: 260px; z-index: 97; box-shadow: 0 24px 60px rgba(0,0,0,.35); animation: modalIn .38s var(--spring) both; }
+@keyframes modalIn { from { opacity: 0; transform: translate(-50%,-50%) scale(.92); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.modal .m-title { font-weight: 800; font-size: 17px; text-align: center; margin-bottom: 6px; }
+.modal .m-actions { display: flex; gap: 8px; margin-top: 14px; }
+.modal .m-actions .btn { flex: 1; border-radius: 12px; }
+
+/* توست دولایهٔ اپلی با آیکن */
+.toast { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 20px; padding: 12px 22px; font-size: 13.5px; box-shadow: 0 10px 30px rgba(0,0,0,.22); transform: translateX(-50%) translateY(16px) scale(.95); }
+.toast.show { transform: translateX(-50%) translateY(0) scale(1); }
+
+/* حالت غیرفعال و فوکوس کیبورد: بازخورد یکدست روی همهٔ دکمهها */
+button[disabled], .btn[disabled], .btn:disabled { opacity: .4; pointer-events: none; cursor: default; }
+input:disabled, textarea:disabled, select:disabled { opacity: .5; }
+button:focus-visible, .tab:focus-visible, .card:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 55%, transparent); border-radius: 12px; }
+
+/* هارمونی تایپوگرافی عناوین سکشن */
+.sec-h { letter-spacing: -.01em; }
+
+/* خروج نرم توست و مودال (کلاس از JS ست میشود) */
+.toast.hide { opacity: 0; transform: translateX(-50%) translateY(10px) scale(.95); }
+.modal-bg.out { animation: fadeOut .22s var(--ios-ease) both; }
+.modal.out { animation: modalOut .2s var(--ios-ease) both; }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modalOut { from { opacity: 1; transform: translate(-50%,-50%) scale(1); } to { opacity: 0; transform: translate(-50%,-50%) scale(.94); } }
+
+/* هالهٔ سخنران با پالس نرم */
+.speaking-ring { box-shadow: 0 0 0 0 rgba(52,199,89,.55); animation: ringPulse 1.6s infinite var(--ios-ease); }
+@keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(52,199,89,.5); } 70% { box-shadow: 0 0 0 14px rgba(52,199,89,0); } 100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); } }
+
+/* هدر شیشه‌ای و تببار شناور */
+.topbar { backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.tabbar { backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6); background: color-mix(in srgb, var(--bg) 78%, transparent); }
+
+/* گذار صفحه: محو+جابهجایی محتوا هنگام تعویض تب */
+#app > .page, #app > :not(.tabbar) { animation: pageIn .32s var(--ios-ease) both; }
+.tabbar { animation: tabIn .32s var(--ios-ease) both; }
+@keyframes tabIn { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ردیف فرد: هاور دسکتاپ + فشردن */
+.user-row, .row-cell, .conv-row, .card[style*="cursor:pointer"] { transition: transform var(--tr-press), box-shadow var(--tr); }
+.user-row:hover, .row-cell:hover, .conv-row:hover, .card[style*="cursor:pointer"]:hover { transform: translateY(-1px); box-shadow: var(--sh-card-hover); }
+
+/* نشان زندهٔ قرمز اتاقها */
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; margin-inline-end: 6px; animation: livePulse 1.4s infinite; }
+@keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+/* اسکلت واقعی */
+.skel { display:flex; flex-direction:column; gap:8px; }
+.skel-line { height:12px; border-radius:6px; background: linear-gradient(100deg, var(--card2) 40%, var(--fill) 50%, var(--card2) 60%); background-size:200% 100%; animation: shimmer 1.3s infinite linear; }
+.skel-line.w40 { width:40%; height:16px; }
+.skel-line.w60 { width:60%; }
+.skel-line.w80 { width:80%; }
+
+/* ردیف کاربر حرفهای */
+.row-cell { display: flex; gap: 10px; align-items: center; background: var(--card); border-radius: var(--r-lg); padding: 12px 14px; margin-bottom: 8px; border: .5px solid var(--sep); box-shadow: var(--sh-card); cursor: pointer; transition: transform var(--tr-press), box-shadow var(--tr); }
+.row-cell:active { transform: scale(.985); }
+.row-cell .t { font-weight: 700; font-size: 14.5px; }
+.row-cell .s { color: var(--ter); font-size: 12px; margin-top: 2px; }
+.mini { flex-shrink: 0; padding: 8px 16px; border-radius: 17px; border: none; background: var(--blue); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: transform .15s, opacity .15s; margin-inline-start: 4px; }
+.mini.gray, .mini:not([data-f]):not(.primary) { background: var(--fill); color: var(--label); border: .5px solid var(--sep); }
+.mini:active { transform: scale(.92); }
+.mini[disabled] { opacity: .55; }
+.btn.gray { background: var(--fill); color: var(--blue); border: .5px solid var(--sep); }
+
+/* چت زندهٔ اتاق */
+.chat-sheet { max-height: 78vh; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(0,0,0,.35); }
+.chat-sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: var(--sep); margin: 10px auto 4px; }
+.sheet-title .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; margin-inline-start: 8px; animation: livePulse 1.6s ease infinite; }
+.sheet-msgs .msg { animation: msgIn .3s var(--ios-ease) both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* پیل اتاق زندهٔ شناور */
+#room-pill { position: fixed; bottom: 74px; inset-inline: 10px; z-index: 900; background: rgba(24,24,27,.92); color: #fff; border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 34px rgba(0,0,0,.45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); animation: pillIn .4s var(--spring) both; }
+@keyframes pillIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+#room-pill .rp-info { flex: 1; display: flex; gap: 10px; align-items: center; cursor: pointer; min-width: 0; }
+#room-pill .rp-tx { min-width: 0; }
+#room-pill .rp-tx .t { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#room-pill .rp-tx .s { font-size: 11px; color: rgba(255,255,255,.6); }
+#room-pill .rp-leave { flex-shrink: 0; border: none; background: rgba(255,59,48,.9); color: #fff; font-weight: 700; font-size: 12px; padding: 8px 12px; border-radius: 14px; cursor: pointer; }
+.rp-wave { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.rp-wave i { width: 3px; background: #30d158; border-radius: 2px; animation: wave 1s ease-in-out infinite; }
+.rp-wave i:nth-child(1) { height: 8px; animation-delay: 0s; }
+.rp-wave i:nth-child(2) { height: 16px; animation-delay: .15s; }
+.rp-wave i:nth-child(3) { height: 11px; animation-delay: .3s; }
+.rp-wave i:nth-child(4) { height: 14px; animation-delay: .45s; }
+@keyframes wave { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(1.15); } }
+
+/* ساختار پایین صفحهٔ اتاق */
+.rx-wrap { background: var(--card); border-radius: var(--r-lg); border: .5px solid var(--sep); padding: 10px 12px; }
+.rx-wrap .row { gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.rx-wrap .row::-webkit-scrollbar { display: none; }
+.rx-wrap .row button { flex-shrink: 0; font-size: 22px; background: var(--fill); border: none; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; transition: transform .15s; }
+.rx-wrap .row button:active { transform: scale(.85); }
+.empty-mini { text-align: center; padding: 18px; color: var(--ter); background: var(--card); border-radius: var(--r-lg); border: .5px solid var(--sep); }
+.empty-mini .e { font-size: 26px; margin-bottom: 6px; opacity: .7; }
+.empty-mini .s { font-size: 12.5px; }
+.diagbox { background: var(--card); border-radius: var(--r-md); padding: 10px; font-family: monospace; font-size: 11px; color: var(--ter); direction: ltr; text-align: left; max-height: 140px; overflow: auto; border: .5px solid var(--sep); }
+
+/* ═════════ پولیش سینیور: هدف لمس، شعاع یکنواخت، سلسلهمراتب تایپ ═════════ */
+:root { --r-full: 100px; }
+
+/* هدف لمس ≥44px: ناحیهٔ ضربهٔ نامرئی برای کنترلهای کوچک */
+.top-ic, .u-follow, .mp-b, .mini, .join-btn, .send-btn, .rp-leave { position: relative; }
+.top-ic::before, .u-follow::before, .mp-b::before, .mini::before, .join-btn::before, .rp-leave::before {
+  content: ""; position: absolute; inset: -6px; border-radius: inherit;
+}
+.top-ic { width: 44px; height: 44px; }
+.u-follow { width: 24px; height: 24px; font-size: 15px; }
+
+/* شعاع یکنواخت: دکمههای کپسولی همگی --r-full */
+.mini, .join-btn, .pill-t, .pill { border-radius: var(--r-full); }
+.mini { padding: 10px 18px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.join-btn { min-height: 40px; }
+.mp-b { border-radius: var(--r-full); }
+.me-btn { border-radius: var(--r-full); border: .5px solid var(--sep); }
+.me-bar { padding-bottom: env(safe-area-inset-bottom); }
+
+/* حروفچینی فارسی: letter-spacing در خط فارسی اتصال حروف را میشکند */
+.sec-h { letter-spacing: 0; }
+
+/* سلسلهمراتب: نام کاربر در شبکهها خواناتر */
+.user .n, .house .n { font-size: 12px; line-height: 1.6; }
+
+/* کارت سازندهٔ پیشنهادی: افقی منظم با محدودیت دو خط */
+.creator-card { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+.creator-card .cav { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; background: var(--card2); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--label); }
+.creator-card .cav img { width: 100%; height: 100%; object-fit: cover; }
+.creator-card .cbody { flex: 1; min-width: 0; }
+.creator-card .cbody .t { font-weight: 700; font-size: 15px; }
+.creator-card .cbody .s { color: var(--sec); font-size: 12.5px; margin-top: 3px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* نقطهٔ سبز مدیریت — جای ایموجی */
+.mod-dot { position: absolute; top: -2px; inset-inline-end: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--card); z-index: 3; }
+
+/* حالت خالی: نشان آیکنی آرام، بدون ایموجی */
+.empty-mini .e { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 50%; background: var(--fill); color: var(--ter); }
+.empty-mini .e svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* هیروی اکتشاف: گرادیان توکنی، هماهنگ با تم روشن/تاریک */
+.hero-card { background: linear-gradient(135deg, var(--hero-a, #1C1C1E), var(--hero-b, #2C2C50)); color: #fff; border: none; }
+html[data-theme="dark"] .hero-card { --hero-a: #232430; --hero-b: #1d2a4a; }
+.hero-card .t { color: #fff; font-size: 17px; }
+.hero-card .s { color: rgba(255,255,255,.72); }
+.hero-card .mini { background: rgba(255,255,255,.16); color: #fff; border: none; min-height: 36px; }
+.hero-card .mini::before { display: none; }
+.hero-acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* دکمهٔ ابزارهای داخلی: کمتر از اکشن اصلی، ردیفی نه تمامعرض */
+.dev-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.dev-acts .mini { background: var(--fill); color: var(--sec); border: none; font-size: 12px; }
+
+/* ===== اتاق زنده — سینیور پایین به سبک کلابهاوس ===== */
+.dock-spacer { height: 108px; }
+.room-dock {
+  position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); inset-inline: 0;
+  z-index: 70; display: flex; justify-content: center; align-items: center;
+  gap: 10px; padding: 8px 14px;
+  background: var(--bar); backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border-top: .5px solid var(--sep);
+  box-shadow: 0 -6px 24px rgba(0,0,0,.08);
+  animation: dockIn .3s var(--ios-ease) both;
+}
+@keyframes dockIn { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.rd-act {
+  min-width: 44px; min-height: 44px; padding: 6px 12px;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: var(--fill); color: var(--label);
+  border: .5px solid var(--sep); border-radius: var(--r-md);
+  font-size: 11px; font-weight: 600; cursor: pointer;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.rd-act .rd-l { font-size: 10px; line-height: 1; }
+.rd-act:active { transform: scale(.96); opacity: .8; }
+.rd-act.rd-off { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.rd-leave {
+  min-height: 48px; padding: 0 34px;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 24px;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--red) 35%, transparent);
+  transition: transform .15s ease, opacity .15s ease;
+}
+.rd-leave:active { transform: scale(.97); opacity: .9; }
+.rd-clap {
+  min-height: 44px; padding: 0 16px;
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--blue); border: .5px solid color-mix(in srgb, var(--blue) 30%, transparent);
+  border-radius: 22px; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.rd-clap:active { transform: scale(.96); opacity: .85; }
+.room-dev { margin: 0 0 8px; }
+.rx-wrap { padding: 8px 10px; }
+.rx-wrap .row button {
+  min-width: 44px; min-height: 44px; padding: 0 10px;
+  background: var(--fill); border: .5px solid var(--sep); border-radius: 22px;
+  font-size: 20px; line-height: 1; cursor: pointer;
+  transition: transform .15s ease;
+}
+.rx-wrap .row button:active { transform: scale(.9); }
+@media (max-width: 390px) {
+  .room-dock { gap: 8px; padding: 8px 10px; }
+  .rd-leave { padding: 0 26px; }
+  .rd-clap { padding: 0 12px; }
+}
+
+/* ── اعلانها: مودال شیشهای فنری iOS + بج زنگ ── */
+.tb-bell-wrap, .top-ic { position: relative; }
+.bell-badge {
+  position: absolute; top: -3px; inset-inline-end: -3px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 9px; background: #ff3b30; color: #fff;
+  font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center;
+  box-shadow: 0 1px 4px rgba(255,59,48,.45);
+  animation: badgeIn .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes badgeIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+.nt-bg { background: rgba(0,0,0,.34); transition: opacity .26s ease; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.nt-modal {
+  height: min(74vh, 640px);
+  background: rgba(249,249,251,.84);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -18px 60px rgba(0,0,0,.28);
+  padding: 0 16px calc(14px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column;
+  animation: ntSpring .62s cubic-bezier(.34,1.4,.5,1) both;
+  touch-action: none;
+}
+@keyframes ntSpring {
+  0%   { transform: translateY(105%); opacity: .35; }
+  62%  { transform: translateY(-2.4%); opacity: 1; }
+  82%  { transform: translateY(1.1%); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.nt-grip { padding: 9px 0 3px; cursor: grab; }
+.nt-grip-bar { display: block; width: 40px; height: 5px; border-radius: 3px; background: rgba(60,60,67,.3); margin: 0 auto; }
+.nt-head { display: flex; align-items: center; gap: 8px; padding: 6px 2px 10px; border-bottom: .5px solid var(--sep); }
+.nt-title { font-weight: 800; font-size: 17px; margin-inline-end: auto; }
+.nt-list { flex: 1; overflow-y: auto; padding: 12px 0; -webkit-overflow-scrolling: touch; }
+.nt-card { padding: 12px 14px; margin-bottom: 10px; }
+.nt-card.unread { background: linear-gradient(0deg, rgba(10,132,255,.06), rgba(10,132,255,.06)), var(--card); }
+.nt-line { display: flex; align-items: flex-start; gap: 10px; }
+.nt-av { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--fill); }
+.nt-body { flex: 1; min-width: 0; }
+.nt-body .t { font-size: 14.5px; line-height: 1.55; }
+.nt-body .t b { font-weight: 800; }
+.nt-dot { width: 9px; height: 9px; border-radius: 50%; background: #0a84ff; flex-shrink: 0; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .nt-modal, .bell-badge { animation: none; }
+  .nt-modal { transition: none; }
+}
+
+/* ═══ تنظیمات — گروه‌های کارتی iOS: ردیف = آیکن + عنوان + زیرنویس + نشانگر، لمس ≥44px ═══ */
+.set-group { margin-bottom: 18px; }
+.set-gh { font-size: 12.5px; font-weight: 700; color: var(--label); opacity: .55; margin: 0 16px 6px; }
+.set-card { background: var(--card); border-radius: var(--r-lg); border: .5px solid var(--sep); overflow: hidden; margin-bottom: 10px; box-shadow: var(--sh-card); }
+.set-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-bottom: .5px solid var(--sep); cursor: pointer; transition: background .15s; }
+.set-row:last-child { border-bottom: none; }
+.set-row:active { background: var(--card2); }
+.set-row.static { cursor: default; }
+.set-row.static:active { background: none; }
+.set-row.danger .set-t { color: var(--red); }
+.set-ic { width: 30px; height: 30px; border-radius: 8px; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.set-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.set-txt { flex: 1; min-width: 0; }
+.set-t { font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.set-s { font-size: 12.5px; opacity: .55; margin-top: 2px; line-height: 1.4; }
+.set-chev { color: var(--label); opacity: .3; font-size: 20px; line-height: 1; flex-shrink: 0; }
+/* لینک «همه را ببین» در سرصفحهٔ بخشهای خانه — همان زبان بصری ردیفهای تنظیمات (توکنهای مشترک) */
+.sec-link { display: inline-flex; align-items: center; gap: 2px; background: none; border: none; color: var(--blue); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 8px 4px; min-height: 44px; }
+.sec-link .set-chev { color: var(--blue); opacity: .8; font-size: 20px; }
+/* آواتار درون ردیفهای iOS عمومی (زیرصفحههای جستجو/خانه) — همان اندازهٔ آیکن set-ic */
+.set-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.set-check { flex-shrink: 0; display: flex; }
+.set-check svg { width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.seg { display: flex; background: var(--fill); border-radius: 10px; padding: 2px; flex-shrink: 0; }
+.seg-b { border: none; background: transparent; color: var(--label); padding: 6px 16px; min-height: 32px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s; }
+.seg-b.on { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+/* ناوبری درختی عمومی: تب سگمنت تمامعرض iOS + فهرست ردیفی به سبک تنظیمات + انتقال نرم زیرصفحه */
+.seg-page { margin-bottom: 12px; width: 100%; }
+.seg-page .seg-b { flex: 1; min-height: 44px; padding: 6px 8px; font-size: 13px; }
+.seg-page .seg-b.on { box-shadow: var(--sh-card); }
+.ch-list { background: var(--card); border-radius: var(--r-lg); border: .5px solid var(--sep); overflow: hidden; margin-bottom: 10px; box-shadow: var(--sh-card); }
+.ch-list .conv-row { background: transparent; border-radius: 0; border: none; border-bottom: .5px solid var(--sep); box-shadow: none; margin: 0; padding: 10px 14px; min-height: 52px; }
+.ch-list .conv-row:last-child { border-bottom: none; }
+.ch-list .conv-row:active { background: var(--card2); }
+.sub-page { animation: subIn .26s cubic-bezier(.32,.72,0,1); }
+@keyframes subIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+/* آیکن جایگزین اعلان بی‌آواتار — هموزن با آواتار ۴۲px */
+.nt-glyph { display: flex; align-items: center; justify-content: center; color: var(--label); opacity: .35; }
+.nt-glyph svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ═════════ اتاق زنده — ارتقای سطح رقبا: پالس حجمی، ریاکشن شناور، ورود هندسی، چیدمان دوستونه ═════════ */
+
+/* چیدمان اتاق: موبایل تکستونه (سخنرانان → شنوندهها → کامنتها/واکنشها)، دسکتاپ صحنه وسط + ستون اعضا */
+.room-cols { display: grid; grid-template-areas: "stage" "side" "feed"; min-width: 0; }
+.rc-stage { grid-area: stage; min-width: 0; }
+.rc-side { grid-area: side; min-width: 0; }
+.rc-feed { grid-area: feed; min-width: 0; }
+@media (min-width: 900px) {
+  body.room-wide #app { max-width: 1100px; }
+  body.room-wide .rx-float { max-width: 1100px; }
+  .room-cols { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "stage side" "feed side"; gap: 20px; align-items: start; }
+  .rc-side { position: sticky; top: 64px; }
+  body.room-wide .grid { grid-template-columns: repeat(5, 1fr); }
+  body.room-wide #listeners { grid-template-columns: repeat(6, 1fr); }
+}
+/* شنوندهها: گرید متراکم و یکدست */
+#listeners { gap: 10px 8px; }
+#listeners .avatar { font-size: 20px; }
+
+/* پالس سخنران با حجم واقعی صدا — مقدار --vol (۰..۱) از volume-indicator آگورا */
+.avatar.speaking {
+  box-shadow: 0 0 0 calc(2px + var(--vol, .3) * 4px) var(--green),
+              0 0 calc(6px + var(--vol, .3) * 18px) rgba(48, 209, 88, calc(.25 + var(--vol, .3) * .4));
+  animation: volPulse 1s infinite ease-in-out;
+  will-change: transform;
+}
+@keyframes volPulse {
+  0%, 100% { transform: scale(calc(1 + var(--vol, .3) * .05)); }
+  50% { transform: scale(calc(1 + var(--vol, .3) * .13)); }
+}
+
+/* ریاکشن شناور: ایموجی دادهٔ سرور از پایین صحنه بالا میرود و محو میشود (فقط transform/opacity) */
+.rx-float {
+  position: fixed; bottom: calc(150px + env(safe-area-inset-bottom)); inset-inline: 0;
+  max-width: 480px; margin: 0 auto; height: 62vh;
+  pointer-events: none; z-index: 75; overflow: hidden;
+}
+.rx-float-item {
+  position: absolute; bottom: -34px; font-size: 30px; line-height: 1;
+  opacity: 0; animation: rxFloatUp var(--dur, 3s) ease-out forwards;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .18));
+}
+@keyframes rxFloatUp {
+  0% { opacity: 0; transform: translateY(0) translateX(0) scale(.6); }
+  10% { opacity: 1; transform: translateY(-6vh) scale(1); }
+  78% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-56vh) translateX(var(--drift, 0px)) scale(1.28); }
+}
+
+/* انیمیشن ورود به اتاق: اشکال هندسی ظریف — صفر ایموجی، فقط transform/opacity */
+.room-enter-fx { position: fixed; inset: 0; pointer-events: none; z-index: 250; overflow: hidden; }
+.room-enter-fx i {
+  position: absolute; top: -26px; width: 11px; height: 11px;
+  opacity: 0; animation: refxFall var(--dur, 1.8s) cubic-bezier(.3, .6, .4, 1) var(--delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+.refx-0 { border-radius: 50%; }
+.refx-1 { border-radius: 3px; opacity: 0; }
+.refx-2 {
+  width: 0 !important; height: 0 !important; background: transparent !important;
+  border-inline: 7px solid transparent; border-top: 12px solid currentColor; border-radius: 0;
+}
+@keyframes refxFall {
+  0% { opacity: 0; transform: translateY(0) translateX(0) rotate(0deg) scale(.8); }
+  12% { opacity: .85; }
+  100% { opacity: 0; transform: translateY(86vh) translateX(var(--dx, 0px)) rotate(var(--rot, 200deg)) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-enter-fx, .rx-float { display: none; }
+  .avatar.speaking { animation: none; }
+}
+
+/* ── بستر auth: کامپوننتهای قابل استفادهٔ مجدد (ایمیل، تلفن، دومیرحلهای، بازیابی رمز) ── */
+.auth-hero { text-align: center; padding: 28px 16px 10px; animation: pageIn .28s cubic-bezier(.32,.72,0,1); }
+.auth-hero .ah-ic { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; background: var(--fill); display: flex; align-items: center; justify-content: center; color: var(--blue); box-shadow: var(--sh); }
+.ah-ic svg { fill: none; stroke: currentColor; stroke-width: 1.8; width: 32px; height: 32px; }
+.auth-hero .ah-ic svg { width: 32px; height: 32px; }
+.auth-hero .ah-t { font-size: 22px; font-weight: 800; letter-spacing: -.2px; }
+.auth-hero .ah-s { color: var(--sec); font-size: 13.5px; margin-top: 6px; line-height: 1.8; }
+.auth-steps { display: flex; justify-content: center; gap: 6px; margin: 14px 0 4px; }
+.auth-steps i { width: 7px; height: 7px; border-radius: 50%; background: var(--sep); transition: all .25s cubic-bezier(.32,.72,0,1); }
+.auth-steps i.on { background: var(--blue); width: 20px; border-radius: 4px; }
+.auth-field { position: relative; margin-bottom: 10px; }
+.auth-field input { margin: 0; padding: 14px 16px; font-size: 16px; border-radius: var(--r-md); }
+.auth-field input.bad { box-shadow: 0 0 0 2px var(--red); animation: authShake .35s cubic-bezier(.36,.07,.19,.97); }
+@keyframes authShake { 10%,90% { transform: translateX(-2px); } 30%,70% { transform: translateX(3px); } 50% { transform: translateX(-3px); } }
+.auth-err { display: none; color: var(--red); font-size: 13px; font-weight: 600; margin: 2px 4px 10px; animation: pageIn .2s; }
+.auth-err.show { display: block; }
+.auth-hint { color: var(--sec); font-size: 12.5px; text-align: center; margin-top: 12px; line-height: 1.8; }
+.auth-hint .em { color: var(--label); font-weight: 700; direction: ltr; unicode-bidi: embed; }
+.otp-wrap { direction: ltr; display: flex; justify-content: center; gap: 8px; margin: 18px 0 10px; }
+.otp-box { width: 46px; height: 56px; text-align: center; font-size: 24px; font-weight: 800; padding: 0; border-radius: var(--r-md); background: var(--card); border: 1.5px solid var(--sep); color: var(--label); transition: border-color .2s, transform .15s, box-shadow .2s; caret-color: var(--blue); }
+.otp-box:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,122,255,.18); transform: scale(1.04); }
+.otp-box.filled { border-color: var(--blue); }
+.otp-box.bad { border-color: var(--red); animation: authShake .35s cubic-bezier(.36,.07,.19,.97); }
+.otp-box.ok { border-color: var(--green); }
+@media (max-width: 360px) { .otp-box { width: 40px; height: 50px; font-size: 20px; } }
+.auth-resend { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 14px; cursor: pointer; padding: 10px; width: 100%; }
+.auth-resend:disabled { color: var(--ter); cursor: default; }
+.auth-code-sent { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--fill); border-radius: var(--r-md); margin: 10px 0; font-size: 13.5px; color: var(--sec); }
+.auth-code-sent .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.auth-done { text-align: center; padding: 20px; }
+.auth-done .ad-t { font-size: 20px; font-weight: 800; margin-top: 12px; }
+.auth-done .ad-s { color: var(--sec); font-size: 13.5px; margin-top: 6px; }
+
+/* ── کاوش: جستجو، فیلتر نوع، دسترسی سریع (آیکنهای هموزن) ── */
+.ex-search { display: flex; gap: 8px; align-items: center; }
+.ex-search input { flex: 1; min-width: 0; background: var(--fill); border: none; border-radius: 12px; padding: 11px 14px; font-size: 16px; color: var(--label); }
+.ex-search input::placeholder { color: var(--sec); }
+.ex-search .btn { flex-shrink: 0; width: auto; display: inline-block; padding: 10px 18px; min-height: 0; margin-bottom: 0; font-size: 14px; }
+.ex-quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ex-q { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--fill); border-radius: 14px; padding: 12px 14px; min-height: 52px; color: var(--label); font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: right; transition: background .15s; }
+.ex-q:active { background: var(--fill); }
+.ex-q svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--blue); }
+@media (min-width: 700px) { .ex-quick { grid-template-columns: repeat(4, 1fr); } }
+
+/* ── چتها/DM — پاریتی کلابهاوس: فهرست گفتگو، حباب با آواتار و فلش، VM، بج نخوانده ── */
+.conv-row { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 8px; border: .5px solid var(--sep); box-shadow: var(--sh-card); cursor: pointer; transition: transform .18s var(--ios-ease), opacity .18s var(--ios-ease); }
+.conv-row:active { transform: scale(.98); }
+.conv-row.out { opacity: 0; transform: scale(.96); }
+.conv-av { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.conv-av-glyph { background: linear-gradient(135deg, var(--blue), #7aa0ff); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.conv-mid { flex: 1; min-width: 0; }
+.conv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.conv-top .t { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-time { font-size: 11px; color: var(--sec); flex-shrink: 0; }
+.conv-sub { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.conv-sub .s { font-size: 13px; color: var(--sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex-shrink: 0; box-shadow: 0 0 0 3px rgba(255,59,48,.15); }
+.conv-req-acts { display: flex; gap: 6px; flex-direction: column; flex-shrink: 0; }
+.new-chat-ic { font-weight: 800; margin-inline-end: 4px; }
+.dm-sheet { height: 76vh; }
+.dm-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: .5px solid var(--sep); }
+.dm-head .t { font-weight: 800; font-size: 16px; }
+.dm-head .s { font-size: 12px; color: var(--sec); }
+.dm-head-mid { flex: 1; min-width: 0; }
+.dm-row { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 6px; }
+.dm-row.mine { flex-direction: row-reverse; }
+.dm-row .msg { position: relative; }
+.dm-row:not(.mine) .msg { border-radius: 16px 16px 16px 6px; }
+.dm-row.mine .msg { border-radius: 16px 16px 6px 16px; }
+.dm-row:not(.mine) .msg::before { content: ""; position: absolute; inset-inline-start: -6px; bottom: 0; width: 12px; height: 12px; background: var(--card); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.dm-row.mine .msg::after { content: ""; position: absolute; inset-inline-end: -6px; bottom: 0; width: 12px; height: 12px; background: var(--blue); clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.dm-row .avatar { flex-shrink: 0; }
+.msg-new { animation: msgIn .32s var(--ios-ease) both; }
+.bub-txt { word-break: break-word; }
+.bub-photo { max-width: 200px; max-height: 200px; border-radius: 12px; display: block; object-fit: cover; margin-top: 4px; }
+.bub-reacts { display: flex; gap: 4px; margin-top: 4px; }
+.rchip { background: rgba(255,255,255,.18); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+.dm-row:not(.mine) .rchip { background: var(--bg); }
+.bub-react { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent; color: var(--sec); font-size: 15px; cursor: pointer; opacity: 0; transition: opacity .18s ease, transform .18s var(--ios-ease); }
+.dm-row:hover .bub-react, .dm-row:active .bub-react { opacity: 1; }
+.bub-react:active { transform: scale(1.15); }
+.vm-play { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); border: none; border-radius: 12px; padding: 6px 10px; margin-top: 4px; color: inherit; cursor: pointer; }
+.vm-ic { font-size: 13px; display: inline-flex; align-items: center; }
+.rchip-ic, .vm-ic .ic-s, .bub-react .ic-s { display: inline-flex; align-items: center; vertical-align: middle; }
+.vm-bar { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.vm-bar i { width: 3px; border-radius: 2px; background: currentColor; opacity: .8; height: 6px; }
+.vm-bar i:nth-child(2) { height: 12px; } .vm-bar i:nth-child(3) { height: 8px; }
+.vm-dur { font-size: 11px; opacity: .8; }
+.dm-empty { text-align: center; padding: 22px 10px; }
+.dm-bar { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 35%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nc-picked { font-size: 12px; color: var(--sec); background: var(--bg); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .msg-new, .conv-row, .bub-react { animation: none !important; transition: none !important; } }
+
+/* سقف واقعی سرور کامنتها — جملهٔ صادق فارسی زیر هدر بخش */
+.lc-cap { color: var(--ter); text-align: center; font-size: 12px; padding: 4px 10px 2px; flex-shrink: 0; }
+
+/* ── هیرو CTA خانه (کارت گرادیانی نرم) ── */
+.hero-cta { background: linear-gradient(135deg, var(--blue), var(--purple)); border-radius: var(--r-lg); padding: 14px; margin-bottom: 14px; color: #fff; box-shadow: var(--sh); display: flex; align-items: center; justify-content: space-between; gap: 12px; animation: pageIn .3s var(--ios-ease); }
+.hg-txt { min-width: 0; }
+.hg-t { font-size: 18px; font-weight: 800; line-height: 1.5; }
+.hg-s { font-size: 12.5px; opacity: .85; margin-top: 3px; }
+.hg-btn { flex-shrink: 0; min-height: 44px; padding: 0 18px; border-radius: var(--r-full); border: none; background: rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; transition: transform .15s ease; }
+.hg-btn:active { transform: scale(.95); }
+
+/* ── کروسل اسنپ افقی (مثل iOS) ── */
+.snap-row { display: flex; gap: 8px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 4px; scrollbar-width: none; direction: rtl; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; flex-shrink: 0; }
+.snap-card { width: 280px; margin-bottom: 0; min-height: 104px; display: flex; flex-direction: column; }
+.snap-card .join-btn { margin-top: auto; align-self: flex-start; }
+.snap-sm .snap-card { width: 232px; }
+.live-card { padding: 0; overflow: hidden; }
+/* گرادیان ظریف لایو: نوار بالای کارت اتاق زنده جان میگیرد */
+.lc-img { position: relative; height: 110px; background: linear-gradient(160deg, color-mix(in srgb, var(--blue) 10%, var(--card2)), var(--card2)); }
+.lc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lc-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.live-badge { position: absolute; top: 8px; inset-inline-start: 8px; display: inline-flex; align-items: center; gap: 5px; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; border-radius: var(--r-full); padding: 3px 9px; }
+.live-badge .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: livePulse 1.2s ease-in-out infinite; }
+@keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.75); } }
+.lc-body { padding: 10px 12px 12px; }
+.lc-topic { font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lc-body .s { font-size: 12px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-body .join-btn { margin-top: 8px; min-height: 44px; width: 100%; justify-content: center; }
+.why-pill { display: inline-block; font-size: 11px; font-weight: 700; color: var(--blue); background: var(--fill); border-radius: var(--r-full); padding: 2px 8px; margin-bottom: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.mdel { background: rgba(255,255,255,.18); border: none; border-radius: 8px; font-size: 11px; padding: 2px 8px; margin-top: 4px; cursor: pointer; color: inherit; font-family: inherit; }
+.dm-row:not(.mine) .mdel { background: var(--bg); }
+/* ترمیم جهت حبابها در RTL: ردیف چت LTR است تا آواتار دیگران چپ و پیام خودم راست بنشیند؛ متن حباب RTL میماند */
+.dm-row { direction: ltr; }
+.dm-row .bub-txt, .dm-row .who, .dm-row .msg { direction: rtl; text-align: right; }
+.dm-row.mine .msg { text-align: right; }
+.dm-row:not(.mine) .msg { direction: rtl; }
+.dm-row { width: 100%; justify-content: flex-start; }
+.dm-row.mine { justify-content: flex-end; }
+
+/* ── توکن مشترک کارت/بج/سلکت/دکمهٔ کپسولی (همهٔ صفحات) ── */
+.card .t, .card-room .topic, .replay-card .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.card-room, .replay-card { padding: 12px; }
+.pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0; background: var(--fill); font-weight: 700; }
+.pill b { font-size: 12px; } .pill span { font-size: 11px; }
+.dur-pill { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: rgba(54,120,250,.10); border-radius: 999px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0; }
+html[data-theme="dark"] .dur-pill { background: rgba(64,130,255,.16); }
+
+/* ── پخشکنندهٔ ریپلی — کارت واحد iOS منظم (فیبل استایل):
+   ردیف ۱ = تیتر/اطلاعات کامل · ردیف ۲ = دکمهٔ کپسولی + پیشرفت · ردیف ۳ = گویندهٔ همین لحظه ── */
+.rp-player { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.rp-player .rp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rp-player .rp-top .club-line { flex: 1; }
+.rp-title { font-weight: 700; font-size: 16px; line-height: 1.4; word-break: break-word; }
+.rp-sub { margin-top: 1px; }
+.rp-ctl { display: flex; align-items: center; gap: 12px; }
+.rp-btn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(54,120,250,.30); }
+.rp-btn svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.rp-btn:active { transform: scale(.94); transition: transform .15s ease; }
+.rp-prog { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rp-times { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sec); }
+#rp-seek { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: var(--sep); outline: none; margin: 4px 0 0; cursor: pointer; }
+#rp-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: none; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+#rp-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: none; }
+.rp-rates { display: flex; gap: 6px; flex-shrink: 0; }
+.rp-rate { border: none; background: var(--fill); color: var(--label); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.rp-rate.on { background: var(--blue); color: #fff; }
+.rp-nowrow { display: flex; align-items: center; gap: 8px; border-top: .5px solid var(--sep); padding-top: 10px; }
+.rp-now-av { flex-shrink: 0; width: 25px; height: 25px; }
+.rp-now-av .avatar { width: 25px !important; height: 25px !important; }
+.rp-now { font-size: 13px; font-weight: 600; color: var(--label); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme="dark"] .rp-btn { box-shadow: 0 2px 8px rgba(10,132,255,.35); }
+.rp-acts { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.rp-replayers { display: inline-flex; align-items: center; gap: 6px; border: none; background: var(--fill); color: var(--label); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.rp-replayers .rp-cnt { background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+
+.mini { font-size: 12px; padding: 6px 14px; border-radius: 999px; min-height: 0; }
+.house-select-wrap { position: relative; margin: 0; }
+.house-select { width: 100%; appearance: none; -webkit-appearance: none; background: var(--card); border: .5px solid var(--sep); border-radius: var(--r-lg, 14px); padding: 12px 14px; font-size: 16px; font-weight: 700; color: var(--label); box-shadow: var(--sh); margin-bottom: 0; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8a8e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'/></svg>"); background-repeat: no-repeat; background-position: left 14px center; padding-inline-start: 14px; }
+.house-select:focus { box-shadow: 0 0 0 2px var(--blue), var(--sh); }
+select.house-select { outline: none; }
+
+/* ── ویجت اتاقهای زمانبندیشده (خانه) — کارت کامل iOS-grade ── */
+.ev-list { display: flex; flex-direction: column; gap: 10px; }
+.ev-card {
+  display: flex; gap: 12px; align-items: center;
+  padding: 14px; border-radius: 16px;
+  background: var(--card, #fff);
+  box-shadow: var(--sh-card);
+  transition: transform var(--tr-press, .18s), box-shadow var(--tr, .18s);
+  animation: evIn .32s cubic-bezier(.32,.72,0,1) both;
+}
+.ev-card:active { transform: scale(.985); box-shadow: var(--sh-card-hover); }
+@keyframes evIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ev-card { animation: none; } }
+.ev-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ev-title {
+  font-size: 15px; font-weight: 700; color: var(--tx, var(--fg, #111));
+  line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ev-sub { font-size: 12px; color: var(--sec); display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-sub .ev-house-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+.ev-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.cd-chip {
+  font-size: 13px; font-weight: 800; color: var(--orange);
+  background: rgba(255,149,0,.12); border-radius: 999px; padding: 6px 12px;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .cd-chip { background: rgba(255,159,10,.18); }
+.ev-rem { min-height: 44px; min-width: 88px; border-radius: 999px; font-weight: 700; }
+.ev-rem:disabled { opacity: .55; cursor: default; }
+.skel-note { font-size: 11px; color: var(--sec); padding: 4px 2px 8px; }
+
+/* ── تبهای مرکز اعلانها (همه/فالو/موج/منشن) ── */
+.nt-tabs { display: flex; gap: 6px; padding: 4px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+.nt-tabs::-webkit-scrollbar { display: none; }
+.nt-tab { border: none; background: var(--fill); color: var(--sec); font-size: 13px; font-weight: 700; font-family: inherit; padding: 6px 14px; min-height: 32px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; flex-shrink: 0; }
+.nt-tab.on { background: var(--blue); color: #fff; }
+
+/* ── تبهای نتیجهٔ جستجو در کاوش (اتاق/کاربر/هاوس/ریپلی) ── */
+.res-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.res-tabs::-webkit-scrollbar { display: none; }
+.res-tab { display: inline-flex; align-items: center; gap: 6px; border: none; background: var(--fill); color: var(--sec); font-size: 13px; font-weight: 700; font-family: inherit; padding: 6px 14px; min-height: 32px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; flex-shrink: 0; }
+.res-tab.on { background: var(--blue); color: #fff; }
+.res-cnt { background: rgba(255,255,255,.25); border-radius: 999px; font-size: 11px; font-weight: 800; padding: 1px 7px; }
+.res-tab:not(.on) .res-cnt { background: var(--bg2); }
+
+/* ── فیبل توسعهٔ ۳: تبهای iOS صفحهٔ هاوس + شیت ریپلایرها ── */
+.sc-tabs { display: flex; gap: 4px; background: var(--bg-2, #eef0f4); border-radius: 14px; padding: 4px; margin: 14px 0 6px; }
+.sc-tab { flex: 1; padding: 10px 2px; min-height: 44px; box-sizing: border-box; border: none; background: transparent; border-radius: 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--label-2, #666); cursor: pointer; transition: background .18s, color .18s, box-shadow .18s; white-space: nowrap; }
+.sc-tab.on { background: var(--card, #fff); color: var(--label, #111); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.sc-pane[hidden] { display: none; }
+.rp-sheet-list { max-height: 52vh; overflow-y: auto; }
+.rp-sheet-user { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: .5px solid var(--sep); cursor: pointer; }
+.rp-sheet-user:last-child { border-bottom: none; }
+
+/* ── فیل ۲: چت/DM — ردیف نخوانده، پخشکنندهٔ صوتی waveform، پیکر واکنش، پاسخ سریع، میکروفون ── */
+.conv-unread { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(10,132,255,.12); }
+.conv-unread .conv-top .t { font-weight: 700; }
+.conv-dot-abs { position: absolute; margin-inline-start: -8px; margin-top: -2px; }
+.unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.conv-row { position: relative; }
+
+/* پخشکنندهٔ پیام صوتی */
+.vm2 { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); border-radius: 14px; padding: 8px 10px; margin-top: 4px; min-width: 210px; }
+.vm2-btn { background: none; border: none; color: inherit; cursor: pointer; padding: 6px; border-radius: 50%; display: flex; align-items: center; min-width: 28px; min-height: 28px; }
+.vm2-btn:active { background: rgba(255,255,255,.15); }
+.vm2-wave { display: flex; align-items: center; gap: 2px; flex: 1; height: 26px; }
+.vm2-wave i { flex: 1; min-width: 2px; height: 100%; max-height: 26px; border-radius: 2px; background: currentColor; opacity: .32; transform-origin: center; transition: opacity .15s linear; }
+.vm2-wave i.on { opacity: .95; }
+.vm2-wave i.real { max-height: 24px; }
+.vm2-wave i.pulse { animation: vmPulse 1s ease-in-out infinite; }
+.vm2-wave i.pulse:nth-child(2n) { animation-delay: .25s; }
+@keyframes vmPulse { 0%,100% { transform: scaleY(.75); } 50% { transform: scaleY(1); } }
+.vm2-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.vm2-time { font-size: 11px; opacity: .75; font-variant-numeric: tabular-nums; }
+.vm2-rate { background: rgba(255,255,255,.2); border: none; color: inherit; border-radius: 8px; font-size: 11px; font-weight: 700; padding: 3px 7px; cursor: pointer; min-height: 22px; }
+.vm2-rate:active { background: rgba(255,255,255,.32); }
+.msg:not(.mine) .vm2 { background: rgba(0,0,0,.06); }
+
+/* پیکر واکنش */
+.rx-picker { position: fixed; z-index: 1000; background: var(--card, #fff); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.22); border: .5px solid var(--sep); padding: 6px; display: flex; gap: 4px; animation: rxPop .16s var(--ios-ease); }
+@keyframes rxPop { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
+.rx-opt { background: none; border: none; font-size: 20px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rx-opt:active { background: rgba(10,132,255,.14); }
+
+/* پاسخهای سریع */
+.qr-chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 6px; flex-shrink: 0; }
+.qr-chip { flex-shrink: 0; background: var(--card, #fff); border: .5px solid var(--sep); border-radius: 16px; padding: 7px 12px; font-size: 13px; color: var(--label); cursor: pointer; min-height: 34px; }
+.qr-chip:active { transform: scale(.96); }
+.qr-chip.qr-edit { color: var(--blue); font-weight: 600; }
+
+/* میکروفون + حالت ضبط */
+.mic-btn { background: rgba(255,255,255,.16); border: none; color: var(--label); border-radius: 50%; width: 38px; height: 38px; min-width: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.mic-btn:active { transform: scale(.92); }
+.mic-btn.rec-on { background: var(--red); color: #fff; animation: micPulse 1.1s ease-in-out infinite; }
+@keyframes micPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce) { .vm2-wave i.pulse, .mic-btn.rec-on, .rx-picker { animation: none !important; } }
+
+/* ── فیل توسعهٔ ۴: بج نقش گرید اتاق، شیت دعوت به اتاق، پیشنمایش عکس ویرایش پروفایل ── */
+.role-badge { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); z-index: 3;
+  padding: 2px 7px; border-radius: 9px; font-size: 10px; font-weight: 800; line-height: 1.5;
+  color: #fff; border: 1.5px solid var(--card); box-shadow: var(--sh); white-space: nowrap; pointer-events: none; }
+.role-badge.host { background: #FF9500; }
+.role-badge.mod { background: var(--green); }
+.user { position: relative; }
+.rinv-list { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.rinv-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: .5px solid var(--sep); cursor: pointer; flex-shrink: 0; }
+.rinv-row:active { background: var(--bg-2, #f2f2f7); }
+.rinv-row .t { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rinv-row .s { font-size: 12px; color: var(--muted, #8e8e93); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-photo-row { display: flex; gap: 12px; align-items: center; }
+.ed-photo-row img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; background: var(--bg-2, #eef0f4); flex: none; }
+@media (prefers-reduced-motion: reduce) { .role-badge { transition: none; } }
+/* دکمهٔ فالو یکنواخت + بج متقابل */
+.fb-slot{display:inline-flex;gap:6px;align-items:center}
+.fb-follow[data-followed="1"]{opacity:.72}
+.fb-back{font-size:10px}
+
+/* ── ویرایش پروفایل (بازطراحی iOS): کارت بخشبندی + label شناور + ذخیرهٔ شناور ── */
+.ed-page { padding-bottom: 110px; }
+.ed-card { padding: 16px 14px 14px; }
+.ed-card-t { font-size: 13px; font-weight: 700; color: var(--sec, #8e8e93); margin-bottom: 4px; letter-spacing: -.01em; }
+.fld { position: relative; margin-top: 12px; }
+.fld label { position: absolute; right: 14px; top: 16px; font-size: 16px; color: var(--muted, #8e8e93); pointer-events: none; transition: transform .18s ease, font-size .18s ease, color .18s ease; transform-origin: right top; z-index: 1; }
+.fld.has-val label, .fld:focus-within label { transform: translateY(-22px) scale(.76); color: var(--blue, #0a84ff); }
+.fld input, .fld textarea { width: 100%; background: var(--bg-2, #f2f2f7); border: 1px solid transparent; border-radius: 14px; padding: 14px; font-size: 16px; font-family: inherit; color: var(--label, #111); box-sizing: border-box; transition: border-color .18s ease; }
+.fld:focus-within input, .fld:focus-within textarea { border-color: var(--blue, #0a84ff); outline: none; }
+.fld textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+.ed-count { font-size: 11px; color: var(--muted, #8e8e93); margin-top: 5px; text-align: left; direction: rtl; }
+.ed-count.over { color: var(--red, #ff3b30); font-weight: 700; }
+.ed-hint { font-size: 12px; color: var(--muted, #8e8e93); margin-top: 6px; line-height: 1.7; }
+.ed-note { font-size: 12px; color: var(--muted, #8e8e93); margin-top: 12px; line-height: 1.7; border-top: .5px solid var(--sep, #e5e5ea); padding-top: 10px; }
+.ed-status { font-size: 12.5px; margin-top: 7px; line-height: 1.7; border-radius: 10px; padding: 7px 10px; background: var(--bg-2, #f2f2f7); }
+.ed-status.ok { color: #1d8a3c; background: rgba(52,199,89,.12); }
+.ed-status.err { color: #c62b23; background: rgba(255,59,48,.10); }
+.ed-status.warn { color: #9a6a00; background: rgba(255,149,0,.12); }
+.ed-status.wait { color: var(--muted, #8e8e93); }
+.ed-photo { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+.ed-avatar { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; background: var(--bg-2, #f2f2f7); flex: none; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; color: #fff; background-color: #2c2c30; position: relative; }
+.ed-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ed-pcol { flex: 1; min-width: 0; }
+.ed-pick { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: none; border-radius: 22px; background: var(--blue, #0a84ff); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+.ed-pick:active { transform: scale(.96); }
+.ed-pick:disabled { opacity: .55; }
+.ed-save { position: fixed; bottom: calc(78px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 80; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 13px 26px; border: none; border-radius: 26px; background: var(--blue, #0a84ff); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(10,132,255,.35); transition: transform .18s cubic-bezier(.32,.72,0,1), opacity .18s ease, background .18s ease; }
+.ed-save:disabled { background: var(--sep, #c7c7cc); color: var(--muted, #8e8e93); box-shadow: none; }
+.ed-save.busy { opacity: .85; pointer-events: none; }
+.ed-spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: edSpin .7s linear infinite; }
+@keyframes edSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ed-spin { animation: none; } .fld label, .ed-save, .fld input, .fld textarea { transition: none; } }
+
+/* ── دات وضعیت اتصال لحظهای (realtime.js) — صداقت: سبز فقط برای «live» واقعی، در غیر این صورت «polling» ── */
+.rt-state { min-height: 22px; padding: 2px 10px; border-radius: 11px; font-size: 11px; font-weight: 700; background: var(--bg-2, #eef0f4); color: var(--muted, #8a8a8e); opacity: .92; transition: opacity var(--tr, .18s ease); }
+.rt-state.live { background: var(--tint, #007aff); color: #fff; }
+.rt-state.wait { color: var(--tint, #007aff); }
+.rt-state.off { color: var(--muted, #8a8a8e); }
+
+/* ── roommod.js — پنل مدیر اتاق (R2) ── */
+.rm-sheet { max-height: 76vh; overflow-y: auto; }
+.rm-sec { font-size: 12px; font-weight: 700; color: var(--muted, #888); margin: 12px 4px 4px; letter-spacing: .02em; }
+.rm-row { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 12px; cursor: pointer; transition: background .15s; }
+.rm-row:active { background: var(--hover, rgba(127,127,127,.12)); }
+.rm-row.rm-dead { opacity: .45; cursor: not-allowed; }
+.rm-row.rm-dead:active { background: none; }
+.rm-row.rm-danger .rm-ico { color: #e5484d; }
+.rm-ico { flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent, #3b82f6); }
+.rm-av { flex: 0 0 30px; height: 30px; width: 30px; border-radius: 50%; background: var(--accent, #3b82f6); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.rm-txt { flex: 1; min-width: 0; }
+.rm-t { font-size: 14px; font-weight: 600; }
+.rm-sub { font-size: 11.5px; color: var(--muted, #888); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-chev { color: var(--muted, #888); font-size: 16px; transform: scaleX(-1); }
+.rm-hint { font-size: 12px; color: var(--muted, #888); margin: 2px 4px 8px; }
+.rm-status { font-size: 12.5px; margin-top: 8px; min-height: 18px; padding: 0 4px; }
+.rm-status.rm-busy { color: var(--muted, #888); }
+.rm-status.rm-ok { color: #30a46c; font-weight: 600; }
+.rm-status.rm-err { color: #e5484d; font-weight: 600; }
+.rm-btn-danger { background: #e5484d !important; color: #fff !important; }
+
+/* R2-UX: هدر شیت با بستن مشخص، گرید یکلمسی ≥44px، حالت خالی راهنما */
+.rm-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.rm-x { background: var(--hover, rgba(127,127,127,.15)); border: none; border-radius: 50%; width: 32px; height: 32px; min-height: 44px; font-size: 15px; color: var(--fg, inherit); cursor: pointer; }
+.rm-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
+.rm-q { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; min-height: 64px; border: none; border-radius: 14px; background: var(--hover, rgba(127,127,127,.12)); color: var(--fg, inherit); font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .12s, background .15s; }
+.rm-q:active { transform: scale(.97); }
+.rm-q.rm-q-danger { color: #e5484d; }
+.rm-empty { text-align: center; padding: 22px 14px; color: var(--muted, #888); font-size: 13px; line-height: 1.9; }
+.rm-empty b { display: block; color: var(--fg, inherit); font-size: 14px; margin-bottom: 6px; }

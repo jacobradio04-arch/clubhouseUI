@@ -1,0 +1,26 @@
+{
+  "fired": [
+    {
+      "url": "/api/get_social_club_members",
+      "method": "POST"
+    },
+    {
+      "url": "/api/get_social_club_members",
+      "method": "POST"
+    },
+    {
+      "url": "/api/get_social_club_members",
+      "method": "POST"
+    },
+    {
+      "url": "/api/get_chats",
+      "method": "GET"
+    },
+    {
+      "url": "/api/get_social_club_members",
+      "method": "POST"
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

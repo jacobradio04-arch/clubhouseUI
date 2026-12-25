@@ -1,0 +1,14 @@
+[
+ {
+  "item": "8-uid",
+  "status": "CHECK",
+  "evidence": "test uid: 2054031946",
+  "defect": ""
+ },
+ {
+  "item": "8-profile-other",
+  "status": "CHECK",
+  "evidence": "{\"line\": \"عضویت: ۱۴۰۱/۸/۲\", \"hasFaMonth\": true, \"hasGregorian\": false}",
+  "defect": ""
+ }
+]

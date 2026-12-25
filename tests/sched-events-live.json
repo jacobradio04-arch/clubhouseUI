@@ -1,0 +1,35 @@
+{
+ "me_status": 200,
+ "houses": [
+  {
+   "id": "8491931513316428247",
+   "name": "New Reel Alliance",
+   "status": 200,
+   "shape": "{\"success\": true, \"events\": []}"
+  },
+  {
+   "id": "6544646247699490277",
+   "name": "Jacob Radio📻 رادیو جیکوب",
+   "status": 200,
+   "shape": "{\"success\": true, \"events\": []}"
+  },
+  {
+   "id": "1560030224",
+   "name": "Jacob Media جیکوب مدیا",
+   "status": 200,
+   "shape": "{\"success\": true, \"events\": []}"
+  },
+  {
+   "id": "1802835180627554934",
+   "name": "SKEPTIC",
+   "status": 200,
+   "shape": "{\"success\": true, \"events\": []}"
+  },
+  {
+   "id": "1106414745",
+   "name": "Clubhouse HQ",
+   "status": 200,
+   "shape": "{\"success\": true, \"events\": []}"
+  }
+ ]
+}

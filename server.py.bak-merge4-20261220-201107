@@ -1,0 +1,1301 @@
+#!/usr/bin/env python3
+"""ch-web — وب‌اپ کلاب‌وب: پراکسی clubhouseapi با هدرهای CH-* + سرو استاتیک."""
+import json, gzip, hashlib, http.server, socketserver, urllib.request, urllib.parse as up, os, threading, time, re
+import sys
+import zlib
+import uuid
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import auth.auth as authmod
+import stt_service
+import stt_live
+from upstream_compat import classify_http_status, classify_network_error
+
+UP = os.environ.get("CH_UPSTREAM", "https://www.clubhouseapi.com/api/")  # additive: تهران با CH_UPSTREAM مسیر لبهٔ کلادفلر میگیرد
+STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+LOG = []
+
+# Hard limits for inbound and upstream payloads.
+MAX_JSON_BODY = 1024 * 1024
+MAX_UPLOAD_BODY = 25 * 1024 * 1024
+MAX_PROXY_RESPONSE = 4 * 1024 * 1024
+MAX_IMAGE_RESPONSE = 8 * 1024 * 1024
+MAX_REPLAY_RESPONSE = 32 * 1024 * 1024
+
+def _read_limited(stream, length, limit):
+    if length < 0 or length > limit:
+        raise ValueError('request body too large')
+    data = stream.read(length) if length else b''
+    if len(data) != length:
+        raise ValueError('incomplete request body')
+    return data
+
+def _response_read_limited(response, limit):
+    data = response.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError('upstream response too large')
+    return data
+
+def _gzip_decompress_limited(data, limit):
+    """Decompress one gzip member without allowing an oversized expanded body."""
+    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    output = decoder.decompress(data, limit + 1)
+    if len(output) > limit or decoder.unconsumed_tail:
+        raise ValueError('decompressed upstream response too large')
+    tail = decoder.flush()
+    if len(output) + len(tail) > limit:
+        raise ValueError('decompressed upstream response too large')
+    if not decoder.eof:
+        raise ValueError('incomplete gzip response')
+    return output + tail
+
+# ── DeviceId per-account (فیکس سیگنال تشخیص انبوهلاگین — tests/rea-clubhouse/07) ──
+# در دکامپ (06 بند ۴) هیچ fingerprint سختافزاری وجود ندارد؛ تنها ردیاب دستگاهِ ارسالی،
+# هدر CH-DeviceId است (UUID تصادفی ماندگار per-install). وباپ قبلاً آن را per-browser
+# میفرستد (+ یک fallback هاردکد مشترک) پس همهٔ اکانتهای یک مرورگر با یک DeviceId
+# دیده میشوند — دقیقاً سیگنال «همه از یک سیستم». فیکس امن (بدون جعل هویت واقعی):
+# هر uid یک UUID تصادفی ماندگار خودش (ch-devices.json)؛ pre-auth → مقدار کلاینت یا UUID تازه.
+DEVICES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ch-devices.json")
+_DEV_LOCK = threading.Lock()
+try:
+    with open(DEVICES_PATH) as _f: _DEVICES = json.load(_f)
+except Exception:
+    _DEVICES = {}
+
+def _save_devices():
+    try:
+        tmp = DEVICES_PATH + ".tmp"
+        with open(tmp, "w") as _f: _f.write(json.dumps(_DEVICES, indent=1))
+        os.replace(tmp, DEVICES_PATH)
+    except Exception as e:
+        diag(f"devices save fail: {e}")
+
+def ch_device_for(uid, client_did):
+    """UUID ماندگار per-uid برای درخواستهای authed؛ pre-auth → مقدار کلاینت یا UUID تازهٔ هر درخواست."""
+    u = str(uid or "").strip()
+    if not u or u == "<0>" or not u.isdigit():
+        return (client_did or "").strip() or str(uuid.uuid4()).upper()
+    with _DEV_LOCK:
+        d = _DEVICES.get(u)
+        if not d:
+            d = str(uuid.uuid4()).upper()
+            _DEVICES[u] = d
+            _save_devices()
+        return d
+
+_SESSIONS = {}  # CH-Session-Id per-uid — هر restart سرور تازه میشود (الگوی نشست اپ)
+def ch_session_for(uid):
+    u = str(uid or "").strip()
+    if not u or u == "<0>" or not u.isdigit(): return None
+    s = _SESSIONS.get(u)
+    if not s:
+        s = str(uuid.uuid4()).upper()
+        _SESSIONS[u] = s
+    return s
+
+
+# endpointهایی که در upstream فقط GET هستند — پراب‌شده (POST → 405): کلاینت اگر با POST بفرستد
+# سرور خودکار به GET با همان querystring تبدیل میکند. get_following در گِیت فعلی وجود ندارد (404 دوطرفه).
+# endpointهایی که در این گِیت واقعاً وجود ندارند — پراب زندهٔ ۱۴۰۵/۰۹/۲۸: POST و GET هر دو 404 «Not found»
+# (بدنهٔ درست {user_id, page_size, page} هم 404). درخواست به upstream نمیرود؛ پاسخ ساختاریافتهٔ dead:true
+# تا کلاینت حالت خالی صادقانه بسازد نه خطای همیشگی «پاسخ معتبر نبود».
+# پراب مجدد ۱۴۰۵/۱۲/۱۸ با توکن ایجنت: این چهار نام + get_events_for_club + ۱۳ variant نامی دیگر،
+# POST و GET، با بدنهٔ {user_id,page_size,page}/{page_size,page,is_filtered:true}/{club_id}/بدون بدنه،
+# و CH-AppBuildهای 2576/3000/4800 → همه 404 خام upstream. تنها endpoint زندهٔ رویداد:
+# get_social_club_events POST {social_club_id} → 200 {success,events:[]} (برای هر ۴ هاوس عضو خالی؛
+# search هم limit_to_object_types:"events" را choice نامعتبر میداند → کاتالوگ رویداد در این گِیت نیست).
+GET_ONLY = {
+    "get_recent_channels_speakers", "get_language_preferences", "get_chats",
+    "get_handraise_queue", "get_channel_replayers", "get_replays",
+    "get_initiated_waves", "get_saved_replays", "get_received_waves",
+    "get_channel_messages", "get_followers", "get_following",
+}
+# هدرهای upstream که به کلاینت پاس داده میشوند (همه بهجز hop-by-hop و طول/انکودینگ که خودمان میسازیم)
+SKIP_RESP_HEADERS = {"content-encoding", "content-length", "transfer-encoding", "connection", "server", "date"}
+
+# پیامهای فارسی کوتاه برای پاسخهای نامعتبر upstream (HTML/تایماوت/۵۰۲) — جلوی توست پارسفیل کلاینت
+def fa_upstream_msg(code):
+    if code and code >= 500: return "سرور موقتاً خطا داد — چند لحظه بعد دوباره امتحان کن"
+    if code == 429: return "سرور موقتاً محدود کرده — چند دقیقه دیگر دوباره امتحان کن"
+    return "پاسخ سرور معتبر نبود — چند لحظه بعد دوباره امتحان کن"
+
+def is_json_bytes(raw):
+    if not isinstance(raw, bytes): return False
+    s = raw.lstrip()[:1]
+    return s in (b"{", b"[")
+
+# ── لایهٔ ضد محدودیت (کارفرما: کاربر نباید بلاک شود) ──
+# کش پاسخ endpointهای فقط-خواندنی per-user: درخواستهای تکراری به upstream نمیرود
+CACHE_TTL = {
+    "get_social_club_members": 300, "get_social_club": 300, "get_profile": 120,
+    "get_user_social_clubs": 300, "get_user_badges": 600, "get_discovery_feed": 60,
+    "search": 120, "get_language_preferences": 600, "get_account_settings": 300,
+    "get_suggested_follows_all": 120, "get_recent_channels_speakers": 60,
+    "get_social_club_events": 300, "get_social_club_messages": 120,
+    # بکچنل/DM — فقطخواندنی؛ TTL کوتاه تا فلیکر 503 میانبار سرور به کاربر نرسد
+    "get_conversations": 30, "get_dm_conversation_requests": 30, "get_conversation": 15,
+    # نقاط polling هوشمند — hit در TTL بار upstream را در حالت فالبک polling کاهش میدهد
+    # (بعد از هر mutation کش همان کاربر ابطال میشود، پس وضعیت بعد از کنش همان کاربر کهنه نمیماند)
+    "get_channel": 6, "get_channel_messages": 8, "get_activities": 45,
+    # افزودنی (کاهش محدودیت سمت relay): فید و GETهای اطلاعاتی دیگر با TTL 45-60s
+    "get_feed_v3": 45, "get_followers": 60, "get_social_club_waitlist": 60,
+    "get_channel_replayers": 45, "get_initiated_waves": 60, "get_received_waves": 60,
+}
+CACHE = {}  # key=(ep_query, uid, method, body) → (t, code, raw_bytes)
+CACHE_LOCK = threading.Lock()
+
+# ── فیبل درگاه web_listener — ثبت نشست شنوندهٔ وب (مالکیت فیبل «شنیدن بدون ورود») ──
+# سه‌گانهٔ رسمی وب: web_listener_join/<code>/ + web_listener_active_ping/ + web_listener_leave/
+# سرور فقط دفترچهٔ نشست per-uid نگه میدارد (TTL ۹۰ثانیه، تمدید با پینگ)؛ پاسخ واقعی upstream
+# دستنخورده به کلاینت میرسد — هیچ وضعیتی جعل نمیشود؛ GET /api/web_listener/state صادقانه گزارش میدهد.
+WL_TTL = 90
+WL_UP = os.environ.get("CH_WEB_UPSTREAM", "https://www.clubhouseapi.com/web_api/")  # پایهٔ رسمی درگاه شنوندهٔ وب
+WL_SESSIONS = {}  # uid → {"channel": code, "session_id": uuid, "t": last_seen, "state": "active|failed|left", "http": کد آخرین پاسخ}
+WL_LOCK = threading.Lock()
+# ── سشن وب رسمی (کوکی سشن clubhouse.com) — بخش REA web_listener ──
+# وب رسمی با کوکی سشن + X-CSRFToken میرود (سند 01-web-official بند ۳). کوکیها یکبار با لاگین وب
+# واقعی ساخته میشوند و از طریق POST /api/web_listener/session (با گارد X-Diag-Token) تزریق میشوند.
+WL_WEB_SESSION_FILE = os.environ.get("CH_WEB_SESSION_FILE",
+                                     os.path.join(os.path.dirname(os.path.abspath(__file__)), "web-session.json"))
+
+def wl_web_session():
+    """کوکیهای سشن وب تزریقشده — هیچ ساخت/جعل کوکی انجام نمیشود؛ فقط آنچه واقعاً از لاگین وب رسیده."""
+    try:
+        with open(WL_WEB_SESSION_FILE, "r", encoding="utf-8") as f:
+            d = json.loads(f.read() or "{}")
+        ck = d.get("cookies") or ""
+        if isinstance(ck, dict):
+            ck = "; ".join(f"{k}={v}" for k, v in ck.items())
+        return {"cookies": str(ck), "csrf": str(d.get("csrf") or ""), "t": d.get("t") or 0}
+    except Exception:
+        return {"cookies": "", "csrf": "", "t": 0}
+
+def wl_web_session_save(cookies, csrf):
+    if isinstance(cookies, dict):
+        cookies = "; ".join(f"{k}={v}" for k, v in cookies.items())
+    tmp = {"cookies": cookies, "csrf": csrf, "t": time.time()}
+    with open(WL_WEB_SESSION_FILE, "w", encoding="utf-8") as f:
+        f.write(json.dumps(tmp, ensure_ascii=False))
+    os.chmod(WL_WEB_SESSION_FILE, 0o600)
+    return tmp
+
+def wl_gc():
+    now = time.time()
+    with WL_LOCK:
+        for k in [k for k, v in WL_SESSIONS.items() if now - v.get("t", 0) > WL_TTL]:
+            WL_SESSIONS.pop(k, None)
+
+def wl_record(uid, channel, sid, state, http):
+    with WL_LOCK:
+        WL_SESSIONS[uid] = {"channel": channel, "session_id": sid, "t": time.time(),
+                            "state": state, "http": http}
+
+def wl_get(uid):
+    wl_gc()
+    with WL_LOCK:
+        v = WL_SESSIONS.get(uid)
+        return dict(v) if v else None
+
+def wl_state_all():
+    wl_gc()
+    with WL_LOCK:
+        return {u: dict(v) for u, v in WL_SESSIONS.items()}
+
+def cache_key(ep, uid, method, body):
+    """Stable cache identity; method and request body must never be conflated."""
+    return (ep, uid, str(method or "GET").upper(), body or b"")
+
+def cache_get(key):
+    with CACHE_LOCK:
+        v = CACHE.get(key)
+        return v if v else None
+
+def cache_put(key, code, raw):
+    with CACHE_LOCK:
+        CACHE[key] = (time.time(), code, raw)
+        if len(CACHE) > 500:
+            for k in sorted(CACHE, key=lambda k: CACHE[k][0])[:200]:
+                del CACHE[k]
+
+# endpointهای پینگ/ثبت تلمتری — mutating حساب نمیشوند و کش را باطل نمیکنند
+PING_EPS = {"active_ping", "replay_active_ping", "record_action_trails"}
+
+def cache_purge_uid(uid):
+    """ابطال کامل کش همان کاربر بعد از هر عمل mutating موفق — هیچ پاسخ کهنهٔ
+    فالو/عضویت/پروفایل/اعلان از کش برنمیگردد (باگ دکمهٔ کهنه در ریشه بسته میشود)"""
+    with CACHE_LOCK:
+        for k in [k for k in CACHE if k[1] == uid]:
+            del CACHE[k]
+
+def cache_stale_exact(key):
+    """Return stale data only for the exact user, endpoint, method and request body."""
+    return cache_get(key)
+
+# /resolve only fetches public Clubhouse share pages. Never accept arbitrary URLs.
+_RESOLVE_ALLOWED_HOSTS = frozenset({"clubhouse.com", "www.clubhouse.com"})
+_RESOLVE_MAX_BYTES = 2 * 1024 * 1024
+
+def _valid_resolve_url(value):
+    try:
+        parsed = up.urlsplit(str(value or "").strip())
+        host = (parsed.hostname or "").lower().rstrip(".")
+        return (parsed.scheme.lower() == "https" and host in _RESOLVE_ALLOWED_HOSTS
+                and parsed.username is None and parsed.password is None
+                and parsed.port in (None, 443) and not parsed.fragment
+                and len(str(value)) <= 2048)
+    except (ValueError, TypeError):
+        return False
+
+_TOKEN_UID = {}  # token → (ts, uid)
+_TOKEN_UID_LOCK = threading.Lock()
+TOKEN_UID_TTL = float(os.environ.get("CH_TOKEN_UID_TTL", "600"))
+def authed_uid(headers):
+    """از توکن، با پرسوجوی /api/me به upstream شناسهٔ واقعی را میگیرد؛ توکن نامعتبر/نبود = None."""
+    tok = headers.get("X-CH-Token") or ""
+    if not tok:
+        a = headers.get("Authorization") or ""
+        tok = a[6:].strip() if a.lower().startswith("token ") else ""
+    if not tok: return None
+    now = time.time()
+    with _TOKEN_UID_LOCK:
+        hit = _TOKEN_UID.get(tok)
+        if hit and now - hit[0] < TOKEN_UID_TTL: return hit[1]
+        cached_uid = hit[1] if hit else None
+    try:
+        req = urllib.request.Request(UP + "me", data=json.dumps({"return_following_ids": False}).encode(), method="POST")
+        req.add_header("Content-Type", "application/json")
+        req.add_header("User-Agent", "clubhouse/android")
+        req.add_header("CH-AppVersion", "0.1.8"); req.add_header("CH-AppBuild", "2576")
+        req.add_header("CH-Locale", "en_US"); req.add_header("CH-Languages", "en-US;q=1")
+        req.add_header("CH-DeviceId", ch_device_for("", ""))
+        req.add_header("CH-UserID", headers.get("X-CH-UID") or "<0>")
+        req.add_header("Authorization", f"Token {tok}")
+        r = urllib.request.urlopen(req, timeout=10)
+        d = json.loads(r.read().decode("utf-8", "replace"))
+        uid = str((d.get("user_profile") or {}).get("user_id") or "")
+        if not uid: return None
+        with _TOKEN_UID_LOCK:
+            _TOKEN_UID[tok] = (now, uid)
+            if len(_TOKEN_UID) > 2000: _TOKEN_UID.clear()
+        return uid
+    except Exception:
+        # upstream موقتاً قطع است: برای توکنی که اخیراً معتبر بوده ( grace ۲۴h ) نشست را نگه میداریم؛
+        # توکن بدون سابقهٔ تأیید = fail closed
+        if cached_uid and now - hit[0] < 86400:
+            return cached_uid
+        return None
+
+# (۳) قفل رأیگیری — نوشتن votes.json اتمیک (read-modify-write داخل یک قفل سراسری)
+# RLock چون _debate_vote خودش با قفل، متد locked را صدا میزند
+_VOTE_LOCK = threading.RLock()
+
+# (۴) سقف بدنهٔ درخواستها (۴۱۳)
+BODY_LIMIT_JSON = int(os.environ.get("CH_BODY_JSON", str(2 * 1024 * 1024)))
+BODY_LIMIT_UPLOAD = int(os.environ.get("CH_BODY_UPLOAD", str(30 * 1024 * 1024)))
+BODY_LIMIT_AUDIO = int(os.environ.get("CH_BODY_AUDIO", str(12 * 1024 * 1024)))
+
+# (۵) /resolve: اجازهنامهٔ سخت دامنه + منع IP خصوصی/loopback/link-local
+RESOLVE_ALLOW_HOSTS = {"www.clubhouse.com", "clubhouse.com"}
+RESOLVE_MAX_BYTES = 2 * 1024 * 1024
+
+
+class _ResolveRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _valid_resolve_url(newurl):
+            raise urllib.error.HTTPError(req.full_url, code, "blocked redirect target", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+def _fetch_resolve_page(url):
+    if not _valid_resolve_url(url):
+        raise ValueError("unsupported resolve URL")
+    opener = urllib.request.build_opener(_ResolveRedirectHandler())
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with opener.open(req, timeout=12) as response:
+        raw = response.read(_RESOLVE_MAX_BYTES + 1)
+    if len(raw) > _RESOLVE_MAX_BYTES:
+        raise ValueError("resolve response too large")
+    return raw.decode("utf-8", "replace")
+
+def diag(line):
+    LOG.append(f"[{time.strftime('%H:%M:%S')}] {line}")
+    del LOG[:-400]
+
+# ── افزودنی: کاهش محدودیت سمت relay (کارفرما: محدودیتها به حداقل برسد) ──
+# (۱) صف جهانی: بین هر دو درخواست متوالی به upstream حداقل CH_MIN_INTERVAL ثانیه فاصله
+#     — الگوی burst حذف میشود؛ اسلات از زمان صفشدن رزرو میشود نه زمان شلیک (ضد همزمانی).
+#     timeout کوتاه: اگر نوبت بیش از CH_QUEUE_MAX_WAIT دور باشد، منتظر نمیمانیم (درخواست فعلی رد نمیشود).
+RATE_MIN_INTERVAL = float(os.environ.get("CH_MIN_INTERVAL", "0.35"))
+RATE_QUEUE_MAX_WAIT = float(os.environ.get("CH_QUEUE_MAX_WAIT", "3.0"))
+_RATE_LOCK = threading.Lock()
+_RATE_NEXT = [0.0]
+
+def rate_gate():
+    """اسلات بعدی را رزرو میکند و تا آن زمان (با سقف کوتاه) میخوابد — همیشه قبل از urlopen صدا زده شود."""
+    with _RATE_LOCK:
+        now = time.time()
+        target = max(now, _RATE_NEXT[0])
+        if target - now > RATE_QUEUE_MAX_WAIT:
+            target = now  # صف خیلی طولانی: درخواست بدون انتظار میرود، صف برای بقیه جلو نمیافتد
+        _RATE_NEXT[0] = target + RATE_MIN_INTERVAL
+        wait = target - now
+    if wait > 0:
+        time.sleep(wait)
+
+# (۳) backoff هر endpoint: روی 429/503 برای BACKOFF_S ثانیه upstream اصلاً صدا زده نمیشود
+#     — تکرار درخواست throttle را تمدید میکند؛ پاسخ کش کهنه/پیام صادقانه بهجایش.
+BACKOFF_S = int(os.environ.get("CH_BACKOFF_S", "45"))
+BACKOFF = {}  # (uid, ep_name) → until_ts; one account's 429 must not throttle other accounts.
+BACKOFF_LOCK = threading.Lock()
+
+def in_backoff(ep_name, uid):
+    key = (str(uid or "<0>"), ep_name)
+    with BACKOFF_LOCK:
+        return time.time() < BACKOFF.get(key, 0.0)
+
+def set_backoff(ep_name, uid):
+    key = (str(uid or "<0>"), ep_name)
+    with BACKOFF_LOCK:
+        BACKOFF[key] = time.time() + BACKOFF_S
+
+# (۵) متریک داخلی: شمارندهٔ پاسخها — در /stats و /healthz برای اندازهگیری اثر بهبود
+METRICS = {"up_200": 0, "up_429": 0, "up_503": 0, "up_5xx": 0, "up_err": 0,
+           "cache_hit": 0, "stale_served": 0, "backoff_served": 0, "rate_waited": 0}
+METRICS_LOCK = threading.Lock()
+
+
+# ── Compatibility Registry (سند 08) — ثبت مشاهدهٔ هر endpoint+method و verdict با قاعدهٔ ≥۳ پراب ──
+REGISTRY = {}  # (ep_name, method) → {"observations": [(t, status, ok)], "first": t, "last": t}
+REG_LOCK = threading.Lock()
+REG_WINDOW_S = float(os.environ.get("CH_REG_WINDOW", "1800"))  # پنجرهٔ 30 دقیقه
+
+def registry_record(ep_name, method, status):
+    try:
+        now = time.time()
+        ok = 200 <= status < 300
+        with REG_LOCK:
+            r = REGISTRY.setdefault((ep_name, str(method).upper()), {"observations": [], "first": now, "last": now})
+            r["observations"].append((now, int(status), ok))
+            r["last"] = now
+            # سقف: فقط ۶۰ مشاهدهٔ آخر هر endpoint
+            if len(r["observations"]) > 60: r["observations"] = r["observations"][-60:]
+    except Exception: pass
+
+def registry_snapshot():
+    """خروجی صادقانه: هیچ status لحظهای verdict نیست؛ dead فقط با ≥۳ پراب شکست در پنجره و بدون هیچ موفقیت."""
+    now = time.time()
+    out = []
+    with REG_LOCK:
+        for (ep, meth), r in REGISTRY.items():
+            obs = [(t, st, ok) for (t, st, ok) in r["observations"] if now - t <= REG_WINDOW_S]
+            if not obs: continue
+            wins = sum(1 for _,_,ok in obs if ok)
+            fails = len(obs) - wins
+            if wins == 0 and fails >= 3: verdict = "dead-per-evidence"
+            elif wins and fails: verdict = "flaky"
+            elif wins: verdict = "healthy"
+            else: verdict = "observed-once"
+            last_st = obs[-1][1]
+            out.append({"endpoint": ep, "method": meth, "verdict": verdict,
+                        "ok": wins, "fail": fails, "probes": len(obs),
+                        "last_status": last_st, "last_seen": int(r["last"])})
+    out.sort(key=lambda x: (-x["probes"], x["endpoint"]))
+    return {"generated_at": int(now), "window_s": REG_WINDOW_S,
+            "rule": "dead-per-evidence فقط با ≥۳ پراب شکست و صفر موفقیت در پنجره؛ 503/5xx لحظهای هرگز مرگ نیست",
+            "entries": out}
+
+def metric(key):
+    with METRICS_LOCK:
+        METRICS[key] = METRICS.get(key, 0) + 1
+
+def metrics_snapshot():
+    with METRICS_LOCK:
+        m = dict(METRICS)
+    with BACKOFF_LOCK:
+        now = time.time()
+        # Aggregate by endpoint only; never expose account IDs through the public health metrics.
+        backoff_eps = {}
+        for (uid, ep_name), until in BACKOFF.items():
+            if until > now:
+                backoff_eps[ep_name] = max(backoff_eps.get(ep_name, 0), round(until - now))
+        m["backoff_eps"] = backoff_eps
+    m["rate_min_interval"] = RATE_MIN_INTERVAL
+    return m
+
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+    def end_headers(self):
+        # Browser-side defense in depth. These headers are safe for the app's
+        # current same-origin architecture and do not interfere with WebRTC.
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+        super().end_headers()
+
+    def _cors(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-CH-Token, X-Diag-Token")
+        self.send_header("Access-Control-Expose-Headers", "X-Cache, X-CH-Error-Class, Retry-After")
+
+    def _safe_write(self, data):
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def _read_request_body(self, limit):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            return _read_limited(self.rfile, length, limit)
+        except (ValueError, OverflowError):
+            self.send_response(413); self._cors(); self.end_headers()
+            return None
+
+    def _debate_vote(self, ch, body):
+        # Serialize read-modify-write and reads per process so concurrent votes cannot overwrite each other.
+        with _VOTE_LOCK:
+            return self._debate_vote_locked(ch, body)
+
+    def _debate_vote_locked(self, ch, body):
+        """رأیگیری A/B مناظره — فایل stt-live/<channel>/votes.json؛ هر uid یک رأی، تغییر رأی آزاد."""
+        ok_ch = bool(re.match(r"^[A-Za-z0-9]{5,32}$", ch))
+        path_v = os.path.join("stt-live", ch, "votes.json") if ok_ch else ""
+        if self.command == "GET":
+            vuid = authed_uid(self.headers)
+            if not vuid:
+                self.send_response(401); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps({"success": False, "auth_required": True,
+                                             "error_message": "برای دیدن رأیها باید با حساب خود وارد شده باشی"}).encode())
+                return
+            out = {"success": ok_ch, "a": 0, "b": 0, "total": 0, "pa": 0, "pb": 0, "mine": ""}
+            if ok_ch:
+                try:
+                    with open(path_v, encoding="utf-8") as f:
+                        votes = json.load(f)
+                    a = votes.get("a", {}); b = votes.get("b", {})
+                    out["a"] = len(a); out["b"] = len(b)
+                    tot = out["a"] + out["b"]
+                    out["total"] = tot
+                    if tot:
+                        out["pa"] = int(round(out["a"] * 100 / tot))
+                        out["pb"] = 100 - out["pa"]
+                    mine = str(self.headers.get("X-CH-UID") or "")
+                    if mine in a: out["mine"] = "a"
+                    elif mine in b: out["mine"] = "b"
+                except FileNotFoundError: pass
+                except Exception as e:
+                    diag("vote read " + ch + " → " + str(e)[:120])
+        elif not ok_ch:
+            out = {"success": False, "error_message": "کد اتاق نامعتبر است"}
+        else:
+            side = str(body.get("side") or "").lower()
+            if side not in ("a", "b"):
+                out = {"success": False, "error_message": "گزینهٔ رأی باید a یا b باشد"}
+            else:
+                try:
+                    os.makedirs(os.path.dirname(path_v), exist_ok=True)
+                    votes = {"a": {}, "b": {}}
+                    try:
+                        with open(path_v, encoding="utf-8") as f:
+                            old = json.load(f)
+                        if isinstance(old, dict):
+                            votes["a"] = old.get("a", {}) if isinstance(old.get("a", {}), dict) else {}
+                            votes["b"] = old.get("b", {}) if isinstance(old.get("b", {}), dict) else {}
+                    except Exception: pass
+                    # uid فقط از توکن معتبر — X-CH-UID/body.uid جعلپذیر است (حفرهٔ ممیزی)
+                    uid = str(authed_uid(self.headers) or "")
+                    if not uid:
+                        self.send_response(401); self._cors()
+                        self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                        self._safe_write(json.dumps({"success": False, "auth_required": True,
+                                                     "error_message": "برای رأیدادن باید با حساب خود وارد شده باشی — نشست معتبر پیدا نشد"}).encode())
+                        return
+                    if True:
+                        votes["a"].pop(uid, None); votes["b"].pop(uid, None)
+                        votes[side][uid] = {"name": str(body.get("name") or ""), "t": int(time.time())}
+                        with open(path_v, "w", encoding="utf-8") as f:
+                            json.dump(votes, f, ensure_ascii=False)
+                        a, b = len(votes["a"]), len(votes["b"])
+                        tot = a + b
+                        out = {"success": True, "a": a, "b": b, "total": tot, "mine": side,
+                               "pa": int(round(a * 100 / tot)) if tot else 0,
+                               "pb": (100 - int(round(a * 100 / tot))) if tot else 0}
+                        diag("vote " + ch + " → " + side)
+                except Exception as e:
+                    diag("vote write " + ch + " → " + str(e)[:120])
+                    out = {"success": False, "error_message": "ثبت رأی موقتاً ممکن نشد"}
+        self.send_response(200); self._cors()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store"); self.end_headers()
+        self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+
+    def do_OPTIONS(self):
+        self.send_response(204); self._cors(); self.end_headers()
+
+    def do_GET(self):
+        # ── پراکسی تصویر /img-proxy/<path> — فقط دامنهٔ کلودفرانت کلابهاوس، پارامتر فقط hash/path (بدون SSRF) ──
+        # کش دیسکی ساده با max-age؛ ریشهٔ مشکل: کلودفرانت برای مرورگر کاربر ایرانی باز نمیشود ولی از سرور ما سبز است
+        mip = re.match(r"^/img-proxy/([A-Za-z0-9._/-]+)$", self.path.split("?")[0])
+        if mip:
+            rel = mip.group(1).lstrip("/")
+            if ".." in rel:
+                self.send_response(400); self.end_headers(); return
+            url = "https://d14u0p1qkech25.cloudfront.net/" + rel
+            cdir = "img-cache"
+            os.makedirs(cdir, exist_ok=True)
+            key = hashlib.sha1(rel.encode()).hexdigest()
+            cpath = os.path.join(cdir, key)
+            ctype = "image/jpeg" if rel.endswith((".jpg", ".jpeg")) else ("image/png" if rel.endswith(".png") else "image/webp" if rel.endswith(".webp") else "binary/octet-stream")
+            body = None
+            if os.path.exists(cpath):
+                age = time.time() - os.path.getmtime(cpath)
+                if age < 7 * 86400:
+                    with open(cpath, "rb") as f: body = _response_read_limited(f, MAX_IMAGE_RESPONSE)
+            if body is None:
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                    r = urllib.request.urlopen(req, timeout=10)
+                    body = _response_read_limited(r, MAX_IMAGE_RESPONSE)
+                    if r.status == 200 and body:
+                        with open(cpath + ".tmp", "wb") as f: f.write(body)
+                        os.replace(cpath + ".tmp", cpath)
+                except Exception as e:
+                    # fallback: کلادفرانت برای مسیرهای _thumbnail_ ایندکس‌شده 403 میدهد؛ نسخهٔ کامل همان تصویر 200 است
+                    base_rel = re.sub(r"_thumbnail_\d*$", "", rel)
+                    if base_rel != rel:
+                        try:
+                            req = urllib.request.Request("https://d14u0p1qkech25.cloudfront.net/" + base_rel, headers={"User-Agent": "Mozilla/5.0"})
+                            r = urllib.request.urlopen(req, timeout=10)
+                            body = _response_read_limited(r, MAX_IMAGE_RESPONSE)
+                            if r.status == 200 and body:
+                                with open(cpath + ".tmp", "wb") as f: f.write(body)
+                                os.replace(cpath + ".tmp", cpath)
+                        except Exception:
+                            pass
+                    if body is None:
+                        diag("img-proxy " + rel[:80] + " → " + str(e)[:120])
+                        self.send_response(502); self.send_header("Content-Type", "text/plain; charset=utf-8"); self.end_headers()
+                        self._safe_write("تصویر در دسترس نیست".encode()); return
+            if not body:
+                self.send_response(502); self.end_headers(); return
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "public, max-age=604800, immutable")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        # ── ریپلی: پاس‌خام رسانهٔ HLS — پلیلیست (/rp/<uuid_key>) و قطعههای صدا (/ra/…) ──
+        # این مسیرها JSON نیستند و از گارد JSON پراکسی نمیگذرند؛ فایل صوتی جریانی است.
+        # هاوسهای مجاز فقط دامنههای ریپلی کلابهاوساند (پراکسی باز نمیشود).
+        mrp = re.match(r"^/rp/([A-Za-z0-9-]{8,64})$", self.path)
+        mra = re.match(r"^/ra/([^?#]+)(\?[^?#]*)?$", self.path)
+        if mrp or mra:
+            # نرمالسازی /ra/: مشتری گاهی URL کامل میفرستد (بعد از /ra/) — فقط مسیر پس از دامنهٔ ریپلی معتبر است
+            raw = (mra.group(1) or "") if mra else ""
+            raw = re.sub(r"^https?:/+replay-audio\.clubhouseapi\.com/", "", raw)
+            raw = re.sub(r"^https?:/+[^/]+/", "", raw) if raw.startswith("http") else raw
+            raw = re.sub(r"^/+", "", raw)
+            url = ("https://www.clubhouseapi.com/api/get_replay_playlist?uuid_key=" + mrp.group(1)) if mrp \
+                else ("https://replay-audio.clubhouseapi.com/" + raw + (mra.group(2) or ""))
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                r = urllib.request.urlopen(req, timeout=60)
+                body = _response_read_limited(r, MAX_REPLAY_RESPONSE)
+                if mrp:
+                    # خطهای پلیلیست: قطعههای ts به مسیر پراکسی خودمان بازنویسی میشوند
+                    lines = []
+                    for ln in body.decode("utf-8", "replace").splitlines():
+                        if ln.startswith("https://replay-audio.clubhouseapi.com/"):
+                            ln = "/ra/" + ln[len("https://replay-audio.clubhouseapi.com/"):]
+                        lines.append(ln)
+                    body = "\n".join(lines).encode()
+                    self.send_response(200); self.send_header("Content-Type", "application/vnd.apple.mpegurl")
+                else:
+                    self.send_response(200); self.send_header("Content-Type", "binary/octet-stream")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception as e:
+                diag("replay-media " + self.path.split("?")[0] + " → " + str(e)[:120])
+                self.send_response(502); self.send_header("Content-Type", "text/plain; charset=utf-8"); self.end_headers()
+                self.wfile.write("خطا در دریافت رسانهٔ ریپلی".encode())
+            return
+        # GET /stats — دادهٔ عملیاتی فقط با توکن تشخیصی خصوصی.
+        if self.path.split("?")[0] == "/stats":
+            expected = os.environ.get("CH_DIAG_TOKEN", "")
+            supplied = self.headers.get("X-Diag-Token", "")
+            import hmac
+            if not expected or not hmac.compare_digest(supplied, expected):
+                self.send_response(404); self.send_header("Cache-Control", "no-store"); self.end_headers(); return
+            self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8")
+            self._cors(); self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(metrics_snapshot(), ensure_ascii=False).encode())
+            return
+        # GET /registry — Compatibility Registry (سند 08): وضعیت مشاهدهشدهٔ endpointها با verdict قاعدهمند؛ همان گارد توکن.
+        if self.path.split("?", 1)[0] == "/registry":
+            expected = os.environ.get("CH_DIAG_TOKEN", "")
+            supplied = self.headers.get("X-Diag-Token", "")
+            import hmac
+            if not expected or not hmac.compare_digest(supplied, expected):
+                self.send_response(404); self.send_header("Cache-Control", "no-store"); self.end_headers(); return
+            self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8")
+            self._cors(); self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(registry_snapshot(), ensure_ascii=False).encode())
+            return
+        if self.path.split("?", 1)[0] == "/diag":
+            # Logs may contain operational metadata. Disable unless a private token is configured.
+            expected = os.environ.get("CH_DIAG_TOKEN", "")
+            supplied = self.headers.get("X-Diag-Token", "")
+            import hmac
+            if not expected or not hmac.compare_digest(supplied, expected):
+                self.send_response(404); self.send_header("Cache-Control", "no-store"); self.end_headers(); return
+            self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors()
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(LOG, ensure_ascii=False).encode())
+            return
+        # GET /af/health — endpoint سبک سلامت برای سوییچر ضدفیلتر (افزودنی؛ سبکترین پاسخ ممکن)
+        if self.path.split("?")[0] in ("/af/health", "/healthz"):  # /healthz هم همان endpoint سلامت است (بوت‌استرپ کلاینت)
+            # افزودنی: متریک داخلی داخل healthz — ok:true حفظ شده، فیلدهای تازه فقطافزودنی
+            body = json.dumps({"ok": True}, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self._cors()
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self._safe_write(body)
+            return
+        # GET /login — فرم ورود از authmod.render_login_form() (auth/auth.py)
+        if self.path.lstrip("/").split("?")[0] == "login":
+            body = authmod.render_login_form().encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(body)
+            return
+        if self.path.startswith("/api/web_listener/"):
+            return self._wl_gateway(None)  # فیبل: GET فقط state
+        if self.path.startswith("/api/"):
+            return self._proxy(self.path[5:], None, "GET")
+        # GET /debate/log?channel= — خواندن لاگ نوبتهای زمانسنج مناظره
+        if self.path.startswith("/debate/log"):
+            import urllib.parse as _upd
+            q_d = _upd.parse_qs(_upd.urlparse(self.path).query)
+            ch_d = str((q_d.get("channel") or [""])[0]).strip()
+            ok_d = bool(re.match(r"^[A-Za-z0-9]{5,32}$", ch_d))
+            out = {"success": ok_d, "lines": []}
+            if ok_d:
+                try:
+                    with open(os.path.join("stt-live", ch_d, "debate.jsonl"), encoding="utf-8") as f:
+                        out["lines"] = [json.loads(l) for l in f if l.strip()][-500:]
+                except FileNotFoundError: pass
+                except Exception as e:
+                    diag("debate read " + ch_d + " → " + str(e)[:120])
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+        # ── GET /debate/vote?channel= — شمارش زندهٔ رأی A/B تماشاچیها ──
+        if self.path.startswith("/debate/vote"):
+            import urllib.parse as _upv
+            q_v = _upv.parse_qs(_upv.urlparse(self.path).query)
+            ch_v = str((q_v.get("channel") or [""])[0]).strip()
+            self._debate_vote(ch_v, {})
+            return
+        # ── GET /roomlink?channel= — لینک معرفیشدهٔ مدیر اتاق (سرویس خودی) ──
+        if self.path.startswith("/roomlink"):
+            import urllib.parse as _upl
+            q_l = _upl.parse_qs(_upl.urlparse(self.path).query)
+            ch_l = str((q_l.get("channel") or [""])[0]).strip()
+            out = {"success": False, "url": ""}
+            if re.match(r"^[A-Za-z0-9]{5,32}$", ch_l):
+                try:
+                    with open(os.path.join("stt-live", ch_l, "roomlink.json"), encoding="utf-8") as f:
+                        d = json.load(f)
+                    out = {"success": True, "url": str(d.get("url") or ""), "by": str(d.get("uid") or ""), "t": d.get("t") or 0}
+                except (FileNotFoundError, ValueError): pass
+                except Exception as e:
+                    diag("roomlink read " + ch_l + " → " + str(e)[:120])
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+        # ── سرویس رونویسی ریپلی (/stt/…) — بدون عبور از پراکسی upstream؛ توکن درخواستدهنده ──
+        if self.path.startswith("/stt/"):
+            try:
+                import urllib.parse as _up
+                q = _up.parse_qs(_up.urlparse(self.path).query)
+                ep = self.path[5:].split("?")[0]
+                if ep == "status":
+                    out = stt_service.status((q.get("channel") or [""])[0])
+                elif ep == "transcript":
+                    out = stt_service.transcript((q.get("channel") or [""])[0])
+                elif ep == "live/lines":
+                    out = stt_live.lines((q.get("channel") or [""])[0],
+                                         int((q.get("since") or ["0"])[0] or 0))
+                else:
+                    out = {"success": False, "error_message": "درخواست رونویسی ناشناخته"}
+                    self.send_response(404)
+                    self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                    self._safe_write(json.dumps(out).encode())
+                    return
+                self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            except Exception as e:
+                diag("stt GET " + self.path.split("?")[0] + " → " + str(e)[:120])
+                self.send_response(502); self._cors()
+                self.send_header("X-CH-Error-Class", classify_network_error(e))
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps({"success": False, "error_message": "سرویس رونویسی موقتاً در دسترس نیست"}).encode())
+            return
+        if self.path.startswith("/resolve?"):
+            q = up.parse_qs(up.urlsplit(self.path).query)
+            target = (q.get("url") or [""])[0]
+            code = ""
+            status = 200
+            try:
+                html = _fetch_resolve_page(target)
+                m = re.search(r'"channel":"([A-Za-z0-9]+)"', html)
+                code = m.group(1) if m else ""
+            except ValueError:
+                status = 400
+            except Exception as e:
+                diag("resolve rejected/failed: " + type(e).__name__)
+                status = 502
+            self.send_response(status); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors()
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps({"channel": code, "success": status == 200}).encode())
+            return
+        # ── مسیرهای عمومی کلاب‌وب (بدون login): /r/<کد> اتاق · /h/<id> هاوس · /u/<id> پروفایل ──
+        # صفحهٔ کوچکی سرو میشود که نوع و شناسه را در localStorage میگذارد و به وباپ میرود؛
+        # وباپ پس از login مصرف میکند (اتاق = join بعد از login).
+        mdp = re.match(r"^/(r|h|u)/([A-Za-z0-9_-]{3,64})$", self.path.split("?")[0])
+        if mdp:
+            t, ident = mdp.group(1), mdp.group(2)
+            # OGP فارسی برای اشتراکگذاری در پیامرسانها: تیتر/توضیح + عکس مطلق از هدر Host
+            ogt = {"r": "ورود به اتاق زنده در کلاب‌وب",
+                   "h": "هاوس در کلاب‌وب",
+                   "u": "نمایه کاربر در کلاب‌وب"}[t]
+            ogd = {"r": "این لینک اتاق زنده را مستقیم در کلاب‌وب باز میکند — بدون VPN",
+                   "h": "این لینک صفحهٔ هاوس را در کلاب‌وب باز میکند — بدون VPN",
+                   "u": "این لینک نمایهٔ کاربر را در کلاب‌وب باز میکند — بدون VPN"}[t]
+            host = (self.headers.get("Host") or "").strip()
+            # Host is untrusted input; never interpolate arbitrary bytes into an HTML attribute.
+            safe_host = host if re.fullmatch(r"[A-Za-z0-9.-]{1,253}(?::[0-9]{1,5})?", host) else ""
+            ogimg = f"https://{safe_host}/static/og.png" if safe_host and safe_host != "localhost" else "/static/og.png"
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            page = ("<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><meta charset=\"utf-8\">"
+                    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+                    "<meta property=\"og:title\" content=\"" + ogt + "\">"
+                    "<meta property=\"og:description\" content=\"" + ogd + "\">"
+                    "<meta property=\"og:image\" content=\"" + ogimg + "\">"
+                    "<meta property=\"og:site_name\" content=\"کلاب‌وب\">"
+                    "<meta name=\"theme-color\" content=\"#F2F2F7\">"
+                    "<title>" + ogt + "</title></head><body style=\"background:#f2f2f7;font-family:sans-serif;color:#333;text-align:center;padding-top:40vh\">در حال باز کردن کلاب‌وب…</body>"
+                    "<script>try{localStorage.setItem('ch_deeplink',JSON.stringify({type:'" + t + "',id:'" + ident + "',t:Date.now()}))}catch(e){}location.replace('/');</script></html>")
+            self._safe_write(page.encode())
+            return
+        name = self.path.lstrip("/").split("?")[0].split("#")[0]
+        if not name:
+            name = "index.html"
+        p = os.path.join(STATIC, os.path.basename(name)) if name != "index.html" else os.path.join(STATIC, "index.html")
+        if os.path.isfile(p):
+            ct = {"html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8"}.get(name.rsplit(".", 1)[-1], "application/octet-stream")
+            body = open(p, "rb").read()
+            self.send_response(200); self.send_header("Content-Type", ct)
+            has_bust = "v=" in (self.path.split("?", 1)[1] if "?" in self.path else "")
+            if name == "index.html" or not has_bust:
+                # HTML و فایل بدون bust همیشه تازه؛ فایل bustدار (js/css/کتابخانه) کش طولانی‌مدت چون bust نسخه را عوض میکند
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.send_header("Pragma", "no-cache")
+            else:
+                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            # فشردهسازی: app.js/hls.min.js متنی و بزرگاند — بدون gzip بیش از ~1.2MB منتقل میشد
+            if "gzip" in (self.headers.get("Accept-Encoding") or "") and ct.endswith(("javascript; charset=utf-8", "css; charset=utf-8")):
+                body = gzip.compress(body, 6)
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            self.send_response(404); self.end_headers(); self.wfile.write(b"404")
+
+    def do_POST(self):
+        # ── آپلود multipart گفتگو (پیام صوتی) — بدنهٔ raw با Content-Type مرکل خودش به upstream پاس میشود ──
+        if self.path.startswith("/api/upload/"):
+            try:
+                ln = int(self.headers.get("Content-Length") or 0)
+                raw = _read_limited(self.rfile, ln, MAX_UPLOAD_BODY)
+            except (ValueError, OverflowError):
+                self.send_response(413); self._cors(); self.end_headers(); return
+            ep = self.path[len("/api/upload/"):]
+            diag(f"upload multipart {ep} حجم={len(raw)}")
+            req = urllib.request.Request(UP + ep, data=raw, method="POST")
+            req.add_header("Content-Type", self.headers.get("Content-Type") or "multipart/form-data")
+            req.add_header("User-Agent", "clubhouse/android")
+            req.add_header("CH-AppVersion", "0.1.8"); req.add_header("CH-AppBuild", "2576")
+            req.add_header("CH-Locale", "en_US"); req.add_header("CH-Languages", "en-US;q=1")
+            req.add_header("CH-DeviceId", ch_device_for(self.headers.get("X-CH-UID") or "", self.headers.get("X-CH-DeviceId")))
+            req.add_header("CH-UserID", self.headers.get("X-CH-UID") or "<0>")
+            sess = ch_session_for(self.headers.get("X-CH-UID") or "")
+            if sess: req.add_header("CH-Session-Id", sess)
+            tok = self.headers.get("X-CH-Token") or ""
+            if tok: req.add_header("Authorization", f"Token {tok}")
+            try:
+                r = urllib.request.urlopen(req, timeout=60)
+                body = _response_read_limited(r, MAX_PROXY_RESPONSE)
+                if r.headers.get("Content-Encoding") == "gzip": body = _gzip_decompress_limited(body, MAX_PROXY_RESPONSE)
+                if not is_json_bytes(body):
+                    body = json.dumps({"success": False, "error_message": fa_upstream_msg(r.status)}).encode()
+                diag(f"upload {ep} → {r.status}")
+                self.send_response(r.status); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(body)
+            except urllib.error.HTTPError as e:
+                raw2 = e.read(MAX_PROXY_RESPONSE + 1)
+                if len(raw2) > MAX_PROXY_RESPONSE: raw2 = b""
+                try:
+                    if e.headers.get("Content-Encoding") == "gzip": raw2 = _gzip_decompress_limited(raw2, MAX_PROXY_RESPONSE)
+                except Exception: pass
+                if not is_json_bytes(raw2):
+                    raw2 = json.dumps({"success": False, "error_message": fa_upstream_msg(e.code)}).encode()
+                diag(f"upload {ep} → {e.code}")
+                self.send_response(e.code); self._cors()
+                self.send_header("X-CH-Error-Class", classify_http_status(e.code))
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(raw2)
+            except Exception as e:
+                diag(f"upload {ep} → شکست: {e}")
+                self.send_response(502); self._cors()
+                self.send_header("X-CH-Error-Class", classify_network_error(e))
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps({"success": False, "error_message": fa_upstream_msg(502)}).encode())
+            return
+        # ── endpointهای auth خودمان (/auth/…) — ماژول مستقل auth/auth.py، بیرون از پراکسی ──
+        if self.path.startswith("/auth/"):
+            raw = self._read_request_body(MAX_JSON_BODY)
+            if raw is None: return
+            try: body = json.loads(raw.decode("utf-8", "replace"))
+            except ValueError: body = {}
+            status, payload = authmod.handle(self.path, body, diag)
+            diag(f"auth {self.path.split('?')[0]} → {status}")
+            self.send_response(status); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self._safe_write(json.dumps(payload, ensure_ascii=False).encode())
+            return
+        if not self.path.startswith("/api/"):
+            # ── POST /stt/live — چانک صوتی لایو هر گوینده → صف مشترک رونویسی ──
+            if self.path.startswith("/stt/live"):
+                raw_l = self._read_request_body(8 * 1024 * 1024)
+                if raw_l is None: return
+                try: live_body = json.loads(raw_l.decode("utf-8", "replace"))
+                except ValueError: live_body = {}
+                if not isinstance(live_body, dict): live_body = {}
+                if self.path.startswith("/stt/live/end"):
+                    out = stt_live.end(live_body.get("channel") or "")
+                else:
+                    out = stt_live.submit(live_body.get("channel") or "",
+                                          live_body.get("uid") or "",
+                                          live_body.get("name") or "",
+                                          live_body.get("audio") or "",
+                                          live_body.get("fmt") or "webm")
+                diag(f"stt live {live_body.get('channel')} → queued={out.get('queued')}")
+                self.send_response(200); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+                return
+            # ── POST /stt/queue — صف رونویسی ریپلی (توکن درخواستدهنده برای join سمت سرور) ──
+            if self.path.startswith("/stt/queue"):
+                raw_stt = self._read_request_body(MAX_JSON_BODY)
+                if raw_stt is None: return
+                try: stt_body = json.loads(raw_stt.decode("utf-8", "replace"))
+                except ValueError: stt_body = {}
+                if not isinstance(stt_body, dict): stt_body = {}
+                tok = self.headers.get("X-CH-Token") or ""
+                out = stt_service.enqueue(stt_body.get("channel") or "", tok,
+                                          self.headers.get("X-CH-UID") or "<0>",
+                                          stt_body.get("dur_ms") or 0,
+                                          bool(stt_body.get("full")))
+                diag(f"stt queue {stt_body.get('channel')} → {out.get('state')}")
+                self.send_response(200); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+                return
+            # ── POST /debate/log — لاگ نوبتهای زمانسنج مناظره، فقط-افزودنی در stt-live/<channel>/debate.jsonl ──
+        if self.path.startswith("/debate/log"):
+            raw_d = self._read_request_body(MAX_JSON_BODY)
+            if raw_d is None: return
+            try: dbt_body = json.loads(raw_d.decode("utf-8", "replace"))
+            except ValueError: dbt_body = {}
+            if not isinstance(dbt_body, dict): dbt_body = {}
+            ch_d = str(dbt_body.get("channel") or "").strip()
+            ok_ch = bool(re.match(r"^[A-Za-z0-9]{5,32}$", ch_d))
+            if self.command == "GET" or self.headers.get("X-DBT-READ") == "1":
+                out = {"success": ok_ch, "lines": []}
+                if ok_ch:
+                    try:
+                        with open(os.path.join("stt-live", ch_d, "debate.jsonl"), encoding="utf-8") as f:
+                            out["lines"] = [json.loads(l) for l in f if l.strip()][-500:]
+                    except FileNotFoundError: pass
+                    except Exception as e:
+                        diag("debate read " + ch_d + " → " + str(e)[:120])
+            elif not ok_ch:
+                out = {"success": False, "error_message": "کد اتاق نامعتبر است"}
+            else:
+                try:
+                    d = os.path.join("stt-live", ch_d)
+                    os.makedirs(d, exist_ok=True)
+                    rec = {"t": int(time.time()), "uid": str(dbt_body.get("uid") or ""), "name": str(dbt_body.get("name") or ""),
+                           "dur_s": dbt_body.get("dur_s") or 0, "by": str(dbt_body.get("by") or ""), "kind": str(dbt_body.get("kind") or "turn")}
+                    with open(os.path.join(d, "debate.jsonl"), "a", encoding="utf-8") as f:
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    out = {"success": True, "saved": True}
+                except Exception as e:
+                    diag("debate append " + ch_d + " → " + str(e)[:120])
+                    out = {"success": False, "error_message": "ذخیرهٔ لاگ نوبتها موقتاً ممکن نشد"}
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+        # ── POST /roomlink — ثبت/حذف لینک معرفی فقط توسط توکن معتبر (مدیر بودن سمت کلاینت چک میشود) ──
+        if self.path.startswith("/roomlink"):
+            raw_l = self._read_request_body(MAX_JSON_BODY)
+            if raw_l is None: return
+            try: rl_body = json.loads(raw_l.decode("utf-8", "replace"))
+            except ValueError: rl_body = {}
+            if not isinstance(rl_body, dict): rl_body = {}
+            ch_l = str(rl_body.get("channel") or "").strip()
+            url_l = str(rl_body.get("url") or "").strip()
+            uid_l = authed_uid(self.headers)
+            if not uid_l:
+                out = {"success": False, "error_message": "برای گذاشتن لینک باید وارد حساب شده باشی"}
+            elif not re.match(r"^[A-Za-z0-9]{5,32}$", ch_l):
+                out = {"success": False, "error_message": "کد اتاق نامعتبر است"}
+            elif url_l and not re.match(r"^https?://[^\s]{4,500}$", url_l):
+                out = {"success": False, "error_message": "لینک باید با http/https شروع شود"}
+            else:
+                try:
+                    d = os.path.join("stt-live", ch_l)
+                    os.makedirs(d, exist_ok=True)
+                    if url_l:
+                        with open(os.path.join(d, "roomlink.json"), "w", encoding="utf-8") as f:
+                            json.dump({"url": url_l, "uid": uid_l, "t": int(time.time())}, f, ensure_ascii=False)
+                        out = {"success": True, "saved": True}
+                    else:
+                        try: os.remove(os.path.join(d, "roomlink.json"))
+                        except FileNotFoundError: pass
+                        out = {"success": True, "cleared": True}
+                except Exception as e:
+                    diag("roomlink write " + ch_l + " → " + str(e)[:120])
+                    out = {"success": False, "error_message": "ذخیرهٔ لینک موقتاً ممکن نشد"}
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+        # ── POST /debate/vote — رأی A/B شنونده (هر شناسه یک رأی، تغییر رأی آزاد) ──
+        if self.path.startswith("/debate/vote"):
+            raw_v = self._read_request_body(MAX_JSON_BODY)
+            if raw_v is None: return
+            try: v_body = json.loads(raw_v.decode("utf-8", "replace"))
+            except ValueError: v_body = {}
+            if not isinstance(v_body, dict): v_body = {}
+            self._debate_vote(str(v_body.get("channel") or "").strip(), v_body)
+            return
+            self.send_response(404); self.end_headers(); return
+        try:
+            ln = int(self.headers.get("Content-Length") or 0)
+            body = _read_limited(self.rfile, ln, MAX_JSON_BODY) if ln else b"{}"
+        except (ValueError, OverflowError):
+            self.send_response(413); self._cors(); self.end_headers(); return
+        ep = self.path[5:]
+        if self.path.startswith("/api/web_listener/"):
+            try: wl_body = json.loads(body.decode("utf-8", "replace")) if body else {}
+            except ValueError: wl_body = {}
+            if not isinstance(wl_body, dict): wl_body = {}
+            return self._wl_gateway(wl_body)  # فیبل: درگاه شنوندهٔ وب — قبل از پراکسی عمومی
+        name = ep.split("?")[0]
+        # endpointهای GET-فقط: با POST فرستاده شده باشند خودکار به GET با همان querystring تبدیل میشوند
+        if name in GET_ONLY:
+            diag(f"تبدیل POST→GET: {name}")
+            return self._proxy(ep, None, "GET")
+        return self._proxy(ep, body, "POST")
+
+    def _proxy(self, ep, body, method, _retried=False, base=None):
+        self._wl_status = 0  # فیبل: کد واقعی upstream برای درگاه web_listener ثبت میشود
+        tok = self.headers.get("X-CH-Token") or ""
+        # additive: زنجیرهٔ تهران→اصلی — وقتی تهران خودش Authorization: Token میفرستد، آن را بپذیر
+        if not tok:
+            auth = self.headers.get("Authorization") or ""
+            tok = auth[6:].strip() if auth.lower().startswith("token ") else (auth.strip() if auth and not auth.lower().startswith(("bearer", "basic")) else "")
+        uid = self.headers.get("X-CH-UID") or "<0>"
+        url = (base + ep) if base else (UP + ep)  # فیبل: درگاه web_listener روی پایهٔ web_api/ وب
+        ep_name = ep.split("?")[0]
+        # Always let Clubhouse decide endpoint availability; do not shadow upstream 404/403.
+        req = urllib.request.Request(url, data=body, method=method)
+        req.add_header("Content-Type", "application/json")
+        # هدرهای اپ اندروید کلاب‌وب — ترکیب تأییدشدهٔ لاگین (نسخهٔ قدیمی از گِیت ریسک رد نمی‌شود)
+        req.add_header("User-Agent", "clubhouse/android")
+        req.add_header("CH-AppVersion", "0.1.8"); req.add_header("CH-AppBuild", "2576")
+        req.add_header("CH-Locale", "en_US"); req.add_header("CH-Languages", "en-US;q=1")
+        # DeviceId per-account — سیگنال اصلی تشخیص انبوهلاگین (tests/rea-clubhouse/07):
+        # درخواست authed → UUID ماندگار per-uid از ch-devices.json؛ pre-auth (لاگین) →
+        # مقدار کلاینت (در وباپ per-تلاش تصادفی است) یا UUID تازه.
+        req.add_header("CH-DeviceId", ch_device_for(uid, self.headers.get("X-CH-DeviceId")))
+        req.add_header("CH-UserID", uid)
+        sess = ch_session_for(uid)
+        if sess: req.add_header("CH-Session-Id", sess)
+        if tok: req.add_header("Authorization", f"Token {tok}")
+        # ── REA web_listener: درخواست به پایهٔ web_api → هدرهای وب رسمی + سشن کوکیی در صورت وجود ──
+        if base:
+            req.add_header("CH-Web-AppVersion", "0.1.8")
+            req.add_header("CH-Web-Version", "2026.12.20")
+            ws = wl_web_session()
+            if ws["cookies"]:
+                req.add_header("Cookie", ws["cookies"])
+            if ws["csrf"]:
+                req.add_header("X-CSRFToken", ws["csrf"])
+        # ── کش فقط-خواندنی: درخواست تکراری در TTL به upstream نمی‌رسد (ضد ۴۲۹ برای همهٔ کاربران)
+        ep_name = ep.split("?")[0]
+        # کلید کش شامل مسیر، کاربر، متد و بدنه است.
+        ck = cache_key(ep, uid, method, body)
+        ttl = CACHE_TTL.get(ep_name)
+        if ttl:
+            hit = cache_get(ck)
+            if hit and time.time() - hit[0] < ttl:
+                diag(f"کش {ep} → 200 (TTL {ttl}s)")
+                metric("cache_hit")
+                self.send_response(200); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("X-Cache", "hit")
+                self.end_headers(); self._safe_write(hit[2]); return
+        # افزودنی: backoff — این endpoint اخیراً 429/503 خورده؛ برای 45s upstream اصلاً صدا زده نمیشود
+        # (تکرار درخواست throttle را تمدید میکند). پاسخ کش کهنه یا پیام صادقانه فارسی.
+        if in_backoff(ep_name, uid):
+            stale = cache_stale_exact(ck)
+            diag(f"{ep} → در دورهٔ backoff، بدون upstream")
+            metric("backoff_served")
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            if stale:
+                self.send_header("X-Cache", "backoff-stale")
+                metric("stale_served")
+                self.end_headers(); self._safe_write(stale[2]); return
+            self.send_header("X-Cache", "backoff")
+            self.end_headers()
+            self._safe_write(json.dumps({"success": False, "rate_limited": True,
+                                         "error_message": fa_upstream_msg(429)}).encode())
+            return
+        t0 = time.time()
+        try:
+            rate_gate()  # افزودنی: صف جهانی — حداقل فاصلهٔ 350ms بین درخواستهای upstream (ضد burst)
+            metric("rate_waited")
+            r = urllib.request.urlopen(req, timeout=45)
+            raw = _response_read_limited(r, MAX_PROXY_RESPONSE)
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = _gzip_decompress_limited(raw, MAX_PROXY_RESPONSE)
+            code, ms, size = r.status, int((time.time()-t0)*1000), len(raw)
+            self._wl_status = code
+            metric("up_200" if code == 200 else ("up_429" if code == 429 else ("up_503" if code == 503 else "up_5xx")))
+            registry_record(ep_name, method, code)
+            # اعداد بزرگ (>15 رقم) را رشته کن تا JS دقت int را خراب نکند (social_club_id/event_id)
+            try:
+                raw = re.sub(rb'(:\s*)(\d{16,})\b', lambda m: m.group(1) + b'"' + m.group(2) + b'"', raw)
+            except Exception:
+                pass
+            diag(f"{method} {ep} → {code} در {ms}ms حجم={size}")
+            # گارد JSON: پاسخ غیرJSON upstream (صفحهٔ HTML کلودفلر/خطای متن) هرگز به کلاینت نمیرود
+            if not is_json_bytes(raw):
+                diag(f"{method} {ep} → پاسخ غیرJSON upstream — پوشش پیام فارسی")
+                raw = json.dumps({"success": False, "error_message": fa_upstream_msg(code)}).encode()
+            if code == 200 and ttl and is_json_bytes(raw):
+                # پاسخهای خالی/کوچک (مثل get_recent_channels_speakers لحظهای خالی upstream) کش نمیشوند
+                _too_small = ep_name == "get_recent_channels_speakers" and len(raw) < 500
+                if not _too_small:
+                    try: cache_put(ck, 200, raw)
+                    except Exception: pass
+            # ابطال کش بعد از هر عمل mutating موفق (فالو، join/leave هاوس، ویرایش پروفایل،
+            # رأی نظرسنجی، اعلانها و…) — کل کش همان user خالی میشود؛ پینگها استثنا
+            if method == "POST" and ep_name not in PING_EPS and code == 200:
+                cache_purge_uid(uid)
+                diag(f"ابطال کش {uid} بعد از {ep_name}")
+            self.send_response(code); self._cors()
+            # گذر کامل هدرهای upstream (rate-limit / Retry-After / …) تا کلاینت بداند کی صبر کند
+            for k, v in r.headers.items():
+                if k.lower() not in SKIP_RESP_HEADERS:
+                    try: self.send_header(k, v)
+                    except Exception: pass
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(raw)
+        except urllib.error.HTTPError as e:
+            raw = e.read(MAX_PROXY_RESPONSE + 1)
+            if len(raw) > MAX_PROXY_RESPONSE:
+                raw = b""
+            try:
+                if e.headers.get("Content-Encoding") == "gzip": raw = _gzip_decompress_limited(raw, MAX_PROXY_RESPONSE)
+            except Exception: pass
+            diag(f"{method} {ep} → upstream HTTP {e.code}")
+            self._wl_status = e.code
+            metric("up_429" if e.code == 429 else ("up_503" if e.code == 503 else "up_5xx"))
+            registry_record(ep_name, method, e.code)
+            # افزودنی: backoff روی 429/503 — 45s این endpoint upstream نمیرود (تکرار throttle را تمدید میکند)
+            if e.code in (429, 503):
+                set_backoff(ep_name, uid)
+                diag(f"backoff {BACKOFF_S}s برای {ep_name} (کد {e.code})")
+            # گارد JSON: بدنهٔ خطای غیرJSON (HTML کلودفلر/متن خام) → پوشتاژ فارسی؛ کاربر هرگز متن انگلیسی/HTML نمیبیند
+            if not is_json_bytes(raw):
+                raw = json.dumps({"success": False, "error_message": fa_upstream_msg(e.code)}).encode()
+            # ضد ۴۲۹ و ضد خطای موقت سرور: پاسخ کش کهنهٔ همین endpoint برسان تا کاربر بلاک/خالی نشود
+            if e.code in (429, 500, 502, 503, 504) and ttl:
+                stale = cache_stale_exact(ck)
+                if stale:
+                    diag(f"{e.code} → پاسخ کش کهنهٔ {ep_name}")
+                    self.send_response(200); self._cors()
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("X-Cache", "stale-429")
+                    self.end_headers(); self._safe_write(stale[2]); return
+            # فالبک پویا: اگر upstream برای POST گفت 405 یعنی GET-فقط است — یک‌بار با GET همان querystring تلاش کن
+            if e.code == 405 and method == "POST" and not _retried and ep.split("?")[0] not in GET_ONLY:
+                name = ep.split("?")[0]
+                if name not in GET_ONLY: GET_ONLY.add(name)
+                diag(f"کشف خودکار GET-فقط: {name}")
+                return self._proxy(ep, None, "GET", _retried=True)
+            self.send_response(e.code); self._cors()
+            self.send_header("X-CH-Error-Class", classify_http_status(e.code))
+            for k, v in (e.headers or {}).items():
+                if k.lower() not in SKIP_RESP_HEADERS:
+                    try: self.send_header(k, v)
+                    except Exception: pass
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self._safe_write(raw if isinstance(raw, bytes) else raw.encode())
+        except Exception as e:
+            diag(f"{method} {ep} → شکست: {type(e).__name__}: {e}")
+            metric("up_err")
+            # تایماوت/شکست شبکه هم کش کهنهٔ همین endpoint را برمیگرداند تا کاربر خالی نماند
+            if ttl and not _retried:
+                try:
+                    stale = cache_stale_exact(ck)
+                    if stale:
+                        diag(f"شکست → پاسخ کش کهنهٔ {ep_name}")
+                        self.send_response(200); self._cors()
+                        self.send_header("Content-Type", "application/json; charset=utf-8")
+                        self.send_header("X-Cache", "stale-err")
+                        self.end_headers(); self._safe_write(stale[2]); return
+                except Exception: pass
+            self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+            self._safe_write(json.dumps({"success": False, "error_message": fa_upstream_msg(502)}).encode())
+
+    # ── فیبل درگاه web_listener — سه‌گانهٔ شنوندهٔ وب + وضعیت صادقانه ──
+    # مسیرها: POST /api/web_listener/join|ping|leave , GET /api/web_listener/state
+    # join/ping/leave دقیقاً همان درخواست را با ep رسمی upstream (web_listener_*) به _proxy میسپارند؛
+    # پاسخ واقعی (۲۰۰/۴۰۱/۴۰۳/۵۰۳…) دستنخورده به کلاینت میرسد و فقط در دفترچه ثبت میشود.
+    def _wl_gateway(self, body):
+        route = self.path.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+        code = str((body.get("channel") if isinstance(body, dict) else "") or "").strip()
+        # REA: کد اتاق رسمی شامل نقطه هم هست (channel_id و کد پورمالینک) — فقط کاراکترهای امن مسیر
+        code = code if re.match(r"^[A-Za-z0-9._-]{5,80}$", code) else ""
+        tok = self.headers.get("X-CH-Token") or ""
+        uid = self.headers.get("X-CH-UID") or "<0>"
+
+        # ── تزریق/وضعیت سشن وب (گارد توکن تشخیصی) — REA web_listener ──
+        if route == "session":
+            import hmac as _hmac
+            expected = os.environ.get("CH_DIAG_TOKEN", "")
+            supplied = self.headers.get("X-Diag-Token", "")
+            if not expected or not _hmac.compare_digest(supplied, expected):
+                self.send_response(404); self._cors(); self.end_headers(); return
+            if self.command == "POST" and isinstance(body, dict):
+                ck = body.get("cookies") or {}
+                cs = str(body.get("csrf") or "")
+                if not ck:
+                    self.send_response(400); self._cors()
+                    self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                    self._safe_write(json.dumps({"success": False, "error_message": "کوکیهای سشن وب لازم است"}).encode())
+                    return
+                saved = wl_web_session_save(ck, cs)
+                diag("WL web-session تزریق شد (csrf=%s)" % ("دارد" if cs else "ندارد"))
+                out = {"success": True, "cookies_masked": len(str(saved["cookies"])), "csrf": bool(cs)}
+            else:
+                ws = wl_web_session()
+                out = {"success": True, "web_session": {"present": bool(ws["cookies"]),
+                       "cookies_masked": (str(ws["cookies"])[:8] + "…") if ws["cookies"] else "",
+                       "csrf": bool(ws["csrf"]), "age_s": int(time.time() - ws["t"]) if ws["t"] else None}}
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+
+        # GET /api/web_listener/state — دفترچهٔ نشستها؛ session_id ماسک میشود
+        if self.command == "GET" or route == "state":
+            masked = {}
+            for u, v in wl_state_all().items():
+                mv = dict(v)
+                sid = str(mv.get("session_id") or "")
+                mv["session_id"] = (sid[:6] + "…") if sid else ""
+                masked[u] = mv
+            out = {"success": True, "sessions": masked, "count": len(masked), "ttl": WL_TTL}
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store"); self.end_headers()
+            self._safe_write(json.dumps(out, ensure_ascii=False).encode())
+            return
+
+        if not tok:
+            self.send_response(401); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+            self._safe_write(json.dumps({"success": False, "error_message": "برای شنیدن بدون ورود باید وارد شده باشی"}).encode())
+            return
+        if not code:
+            self.send_response(400); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+            self._safe_write(json.dumps({"success": False, "error_message": "کد اتاق نامعتبر است"}).encode())
+            return
+
+        cur = wl_get(uid)
+        if route == "join":
+            sid = uuid.uuid4().hex
+            self._wl_status = 0
+            self._proxy("web_listener_join/" + urllib.parse.quote(code, safe="") + "/", json.dumps({"session_id": sid}).encode(), "POST", base=WL_UP)
+            st = self._wl_status or 0
+            wl_record(uid, code, sid, "active" if st == 200 else "failed", st)
+            diag(f"WL join uid={uid} ch={code} → upstream {st}")
+        elif route == "ping":
+            if not cur or cur.get("channel") != code:
+                self.send_response(200); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps({"success": False, "error_message": "نشست شنیدنی برای این اتاق ثبت نشده است"}).encode())
+                return
+            self._wl_status = 0
+            self._proxy("web_listener_active_ping/", json.dumps({"channel": code, "session_id": cur["session_id"]}).encode(), "POST", base=WL_UP)
+            st = self._wl_status or 0
+            wl_record(uid, code, cur["session_id"], "active" if st == 200 else "failed", st)
+            diag(f"WL ping uid={uid} ch={code} → upstream {st}")
+        elif route == "leave":
+            if cur and cur.get("channel") == code:
+                self._wl_status = 0
+                self._proxy("web_listener_leave/", json.dumps({"channel": code, "session_id": cur["session_id"]}).encode(), "POST", base=WL_UP)
+                st = self._wl_status or 0
+                wl_record(uid, code, cur["session_id"], "left", st)
+                diag(f"WL leave uid={uid} ch={code} → upstream {st}")
+            else:
+                self.send_response(200); self._cors()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+                self._safe_write(json.dumps({"success": True, "note": "نشستی برای این اتاق ثبت نشده بود"}).encode())
+        else:
+            self.send_response(404); self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8"); self.end_headers()
+            self._safe_write(json.dumps({"success": False, "error_message": "مسیر درگاه شنوندهٔ وب ناشناخته است"}).encode())
+
+class S(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+
+if __name__ == "__main__":
+    diag("وب‌اپ راه افتاد")
+    S(("0.0.0.0", int(os.environ.get("CH_PORT", "3210"))), H).serve_forever()  # additive: تهران روی CH_PORT=3211

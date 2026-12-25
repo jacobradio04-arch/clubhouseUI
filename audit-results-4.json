@@ -1,0 +1,50 @@
+[
+ {
+  "item": "2-banner-mobile",
+  "status": "CHECK",
+  "evidence": "{\"hasBadge\": true, \"hasTitle\": true, \"hasImg\": true, \"badgeAboveTitle\": true, \"overlaps\": [{\"abs\": \"db-img\", \"over\": \"House of R&B\"}, {\"abs\": \"db-img\", \"over\": \"۱۰ تا ۲۵ اتاق در هفته · ۲۰ اتا\"}], \"rect\": {\"w\": 362, \"h\": 142}}",
+  "defect": ""
+ },
+ {
+  "item": "6-header-mobile",
+  "status": "CHECK",
+  "evidence": "{\"elems\": [{\"cls\": \"top-acts\", \"x\": 58, \"w\": 124}, {\"cls\": \"top-ic\", \"x\": 58, \"w\": 36}, {\"cls\": \"top-ic\", \"x\": 102, \"w\": 36}, {\"cls\": \"top-ic\", \"x\": 146, \"w\": 36}], \"gaps\": [-124, 8, 8]}",
+  "defect": ""
+ },
+ {
+  "item": "12-touch2-mobile",
+  "status": "CHECK",
+  "evidence": "[{\"t\": \"دعوت\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"تنظیمات\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"اعلانها\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"برای تو\", \"cls\": \"pill-t on\", \"w\": 65, \"h\": 36}, {\"t\": \"سرگرمی\", \"cls\": \"pill-t \", \"w\": 72, \"h\": 36}, {\"t\": \"سیاست\", \"cls\": \"pill-t \", \"w\": 73, \"h\": 36}, {\"t\": \"ایمان\", \"cls\": \"pill-t \", \"w\": 59, \"h\": 36}, {\"t\": \"اسلاید 1\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 2\", \"cls\": \"hs-dot on\", \"w\": 8, \"h\": 8}, {\"t\": \"اسلاید 3\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 4\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 5\", \"",
+  "defect": ""
+ },
+ {
+  "item": "8-profile-mobile",
+  "status": "CHECK",
+  "evidence": "{\"joinLine\": null, \"isJalali\": false}",
+  "defect": ""
+ },
+ {
+  "item": "2-banner-desktop",
+  "status": "CHECK",
+  "evidence": "{\"hasBadge\": true, \"hasTitle\": true, \"hasImg\": true, \"badgeAboveTitle\": true, \"overlaps\": [{\"abs\": \"db-img\", \"over\": \"Big Bitcoin And Stuff\"}, {\"abs\": \"db-img\", \"over\": \"۵ اتاق در هفته · ۲۰ اتاق در ای\"}], \"rect\": {\"w\": 490, \"h\": 151}}",
+  "defect": ""
+ },
+ {
+  "item": "6-header-desktop",
+  "status": "CHECK",
+  "evidence": "{\"elems\": [{\"cls\": \"top-acts\", \"x\": 439, \"w\": 124}, {\"cls\": \"top-ic\", \"x\": 439, \"w\": 36}, {\"cls\": \"top-ic\", \"x\": 483, \"w\": 36}, {\"cls\": \"top-ic\", \"x\": 527, \"w\": 36}], \"gaps\": [-124, 8, 8]}",
+  "defect": ""
+ },
+ {
+  "item": "12-touch2-desktop",
+  "status": "CHECK",
+  "evidence": "[{\"t\": \"دعوت\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"تنظیمات\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"اعلانها\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"برای تو\", \"cls\": \"pill-t on\", \"w\": 65, \"h\": 36}, {\"t\": \"سرگرمی\", \"cls\": \"pill-t \", \"w\": 72, \"h\": 36}, {\"t\": \"سیاست\", \"cls\": \"pill-t \", \"w\": 73, \"h\": 36}, {\"t\": \"ایمان\", \"cls\": \"pill-t \", \"w\": 59, \"h\": 36}, {\"t\": \"اسلاید 1\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 2\", \"cls\": \"hs-dot on\", \"w\": 8, \"h\": 8}, {\"t\": \"اسلاید 3\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 4\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"اسلاید 5\", \"",
+  "defect": ""
+ },
+ {
+  "item": "8-profile-desktop",
+  "status": "CHECK",
+  "evidence": "{\"joinLine\": null, \"isJalali\": false}",
+  "defect": ""
+ }
+]

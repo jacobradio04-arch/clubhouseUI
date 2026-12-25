@@ -1,0 +1,804 @@
+{"t": 1797769109.582115, "ev": "test", "status": 200, "uid": "123", "note": ""}
+{"t": 1797773963.8505006, "ev": "t", "status": 200, "uid": "1", "note": ""}
+{"t": 1797774074.0469093, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797774077.4202013, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797774079.031803, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797774133.1482227, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797774256.690078, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774257.5730774, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774263.0944796, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774264.4512684, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774267.417639, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774267.7636824, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774271.0545273, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774272.5121162, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774274.6777105, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774275.7094824, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774278.3225567, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774279.3488855, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774282.255663, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774282.617294, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774288.4723306, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774290.5284762, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774293.850119, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774294.3194928, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774295.376811, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774324.9332001, "ev": "keepalive_retry", "status": 0, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797774325.0459769, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774325.6040044, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797774329.327946, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774330.1815405, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774332.4301374, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774333.1261303, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774336.054328, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774336.3870618, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797774341.2366154, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797774341.9235275, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797775228.4365683, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797775230.6678145, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797775261.9055133, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797776584.8100028, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797776587.3860114, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797776691.3161504, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797776691.928343, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797776966.9902275, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797776968.5219631, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797777149.510156, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797777153.1043708, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797777155.3843138, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797777184.671909, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797777270.0982246, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797777279.2185378, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797777301.1150534, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797777608.1837597, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797777614.6339574, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797777916.4544878, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797777922.380278, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797777961.1488628, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797778075.6996777, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797778223.7722843, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797778308.1404603, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797778310.3262324, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797778322.0962064, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797778323.628942, "ev": "boot_valid", "status": 200, "uid": "", "note": ""}
+{"t": 1797778340.662649, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797778340.969206, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797778352.1724362, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797778353.7043803, "ev": "boot_valid", "status": 200, "uid": "", "note": ""}
+{"t": 1797778383.2827878, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797778684.5222259, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 1"}
+{"t": 1797778690.7387059, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 2"}
+{"t": 1797779046.0222237, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797779048.1726732, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797779077.7962537, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797779156.2166967, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797779156.8575866, "ev": "boot_uncertain", "status": 503, "uid": "1905996765", "note": "non-authoritative — session preserved"}
+{"t": 1797779186.6901429, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797779353.2943895, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797779353.9297583, "ev": "boot_uncertain", "status": 503, "uid": "1905996765", "note": "non-authoritative — session preserved"}
+{"t": 1797779377.4429471, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797779378.7510612, "ev": "boot_valid", "status": 200, "uid": "", "note": ""}
+{"t": 1797779383.696647, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797779408.3566647, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797779607.5221267, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797779610.9767742, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797779639.059256, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797779684.986754, "ev": "keepalive_retry", "status": 503, "uid": "1905996765", "note": "attempt 1"}
+{"t": 1797779690.6893644, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797779706.730186, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797779706.7557867, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797779737.9709337, "ev": "keepalive_retry", "status": 503, "uid": "1905996765", "note": "attempt 1"}
+{"t": 1797779743.8117266, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797779747.6595597, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797779748.8874717, "ev": "boot_valid", "status": 200, "uid": "", "note": ""}
+{"t": 1797779778.6170025, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797779849.9528248, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797779851.8310573, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797779881.0047996, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797779994.294238, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797779994.921674, "ev": "boot_uncertain", "status": 503, "uid": "1905996765", "note": "non-authoritative — session preserved"}
+{"t": 1797780024.6915846, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797780106.304053, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797780107.5124133, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797780137.440375, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797780438.411243, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797780748.777638, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797780749.084456, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797781020.9400892, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797781021.9169269, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797781113.0353591, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797781113.341144, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797781164.8825648, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797781165.5581205, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797781224.9149392, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797781225.3571286, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797782174.1474738, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797782176.738513, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797782205.7454941, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797782809.7112598, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797782811.1285243, "ev": "boot_uncertain", "status": 503, "uid": "1905996765", "note": "non-authoritative — session preserved"}
+{"t": 1797782822.7431788, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797782822.776175, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797782823.0020244, "ev": "keepalive_start", "status": null, "uid": "12345", "note": "interval=300000ms"}
+{"t": 1797782824.5533023, "ev": "boot_uncertain", "status": 503, "uid": "12345", "note": "non-authoritative — session preserved"}
+{"t": 1797782839.714632, "ev": "keepalive_ok", "status": 200, "uid": "12345", "note": ""}
+{"t": 1797782853.6905756, "ev": "keepalive_ok", "status": 200, "uid": "12345", "note": ""}
+{"t": 1797782875.1165767, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797782876.9553459, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797782906.3211124, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797782931.9629889, "ev": "keepalive_start", "status": null, "uid": "12345", "note": "interval=300000ms"}
+{"t": 1797782932.9574988, "ev": "boot_uncertain", "status": 503, "uid": "12345", "note": "non-authoritative — session preserved"}
+{"t": 1797782962.6939108, "ev": "keepalive_ok", "status": 200, "uid": "12345", "note": ""}
+{"t": 1797782966.9603987, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797782966.9779775, "ev": "boot_valid", "status": 200, "uid": "", "note": ""}
+{"t": 1797782993.7243001, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797782995.4068613, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797783024.6947289, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797783095.194445, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797783097.3366861, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797783123.912264, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797783206.9463167, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797783474.1273377, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797783510.0830028, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797783516.5064664, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797783657.59961, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797783658.6003528, "ev": "boot_uncertain", "status": 503, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797783659.1051576, "ev": "keepalive_start", "status": null, "uid": "12345", "note": "interval=300000ms"}
+{"t": 1797783662.1211712, "ev": "boot_uncertain", "status": 503, "uid": "12345", "note": "non-authoritative — session preserved"}
+{"t": 1797783689.092393, "ev": "keepalive_ok", "status": 200, "uid": "12345", "note": ""}
+{"t": 1797783775.1630943, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797783818.7786844, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797783825.4819136, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797784076.1848922, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797784127.455612, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797784133.548028, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797784436.2779255, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797784442.6482127, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797784744.6652627, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797784750.728645, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797784860.4633656, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797784928.7710605, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797784931.3084652, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797784980.0914617, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797785033.5313334, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797785036.597306, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797785054.07776, "ev": "keepalive_retry", "status": 503, "uid": "", "note": "attempt 1"}
+{"t": 1797785060.7968748, "ev": "keepalive_ok", "status": 200, "uid": "", "note": ""}
+{"t": 1797785065.0771298, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797785339.5400789, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797785339.999627, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797785385.88978, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797785433.4456754, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797785434.296266, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797785574.8563287, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797785577.1032155, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797785686.9037669, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797785987.8949494, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797786289.200955, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797786591.3260279, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797786892.7171183, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787032.8484523, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797787035.3769608, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787063.9568288, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787301.0747387, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797787302.9929502, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787354.6017783, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787655.567216, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787737.519096, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797787740.102299, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787769.6409397, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797787775.260711, "ev": "keepalive_start", "status": null, "uid": "", "note": "interval=300000ms"}
+{"t": 1797787775.8735335, "ev": "boot_uncertain", "status": 0, "uid": "", "note": "non-authoritative — session preserved"}
+{"t": 1797788937.3572896, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797788938.5253944, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797788984.292275, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797788988.2900703, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797789527.950197, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797789529.0606616, "ev": "boot_uncertain", "status": 503, "uid": "110170018", "note": "non-authoritative — session preserved"}
+{"t": 1797791816.2094617, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797791816.3065367, "ev": "boot_valid", "status": 200, "uid": "110170018", "note": ""}
+{"t": 1797791870.2436104, "ev": "keepalive_start", "status": null, "uid": "12345", "note": "interval=300000ms"}
+{"t": 1797791871.2521882, "ev": "boot_uncertain", "status": 503, "uid": "12345", "note": "non-authoritative — session preserved"}
+{"t": 1797791900.2462268, "ev": "keepalive_ok", "status": 200, "uid": "12345", "note": ""}
+{"t": 1797792067.160426, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797792067.1675172, "ev": "boot_valid", "status": 200, "uid": "110170018", "note": ""}
+{"t": 1797792101.080404, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797792101.157735, "ev": "boot_valid", "status": 200, "uid": "110170018", "note": ""}
+{"t": 1797792227.659547, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797792227.7210102, "ev": "boot_valid", "status": 200, "uid": "110170018", "note": ""}
+{"t": 1797792412.224813, "ev": "keepalive_start", "status": null, "uid": "110170018", "note": "interval=300000ms"}
+{"t": 1797792412.3035877, "ev": "boot_valid", "status": 200, "uid": "110170018", "note": ""}
+{"t": 1797793010.4313521, "ev": "keepalive_start", "status": null, "uid": "123", "note": "interval=300000ms"}
+{"t": 1797793011.0696557, "ev": "boot_uncertain", "status": 503, "uid": "123", "note": "non-authoritative — session preserved"}
+{"t": 1797793048.4024947, "ev": "keepalive_start", "status": null, "uid": "123", "note": "interval=300000ms"}
+{"t": 1797793048.4221976, "ev": "boot_valid", "status": 200, "uid": "123", "note": ""}
+{"t": 1797793072.7227607, "ev": "keepalive_start", "status": null, "uid": "123", "note": "interval=300000ms"}
+{"t": 1797793073.495056, "ev": "boot_uncertain", "status": 503, "uid": "123", "note": "non-authoritative — session preserved"}
+{"t": 1797793181.353284, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793183.198351, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793379.2140355, "ev": "keepalive_start", "status": null, "uid": "123", "note": "interval=300000ms"}
+{"t": 1797793380.6794374, "ev": "boot_uncertain", "status": 503, "uid": "123", "note": "non-authoritative — session preserved"}
+{"t": 1797793416.1144397, "ev": "keepalive_retry", "status": 0, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1797793425.8438113, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793427.703428, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793465.2952478, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793466.892705, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793497.5034113, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793557.6382997, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793559.2575343, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793579.2655776, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793581.4007695, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797793601.603492, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797793604.359664, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797796946.1445296, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797796948.4601943, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797796977.414918, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797797069.9383771, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797797096.1042612, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797797098.9074755, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797797179.2474282, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797797181.1788962, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797797401.376734, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797797402.6575663, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797799065.2184181, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797799067.4308314, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797799096.4084778, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797799626.2354596, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797800573.5999937, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797800576.2198415, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797800605.137911, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797800808.5415428, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797800831.4981997, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797800852.4477975, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797800913.3183625, "ev": "keepalive_retry", "status": 0, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1797800913.3180113, "ev": "boot_uncertain", "status": 0, "uid": "1721659832", "note": "non-authoritative — session preserved"}
+{"t": 1797800919.616895, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797800936.6282752, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797800938.5486803, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797800978.506401, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801174.821599, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797801177.705692, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801243.3365552, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801400.3252556, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797801402.2181292, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801477.1396832, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797801479.7433395, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801507.9323454, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801820.8207252, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797801821.5757916, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797801824.9636593, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797801825.7426925, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797801869.8300536, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801884.1582866, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797801885.4815598, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797801888.1932423, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797801888.9880357, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797801962.0048308, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797801963.8719764, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797801994.1925578, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802000.7982678, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802002.7225697, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802041.47229, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802042.2900023, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802045.4719734, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802047.018702, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802063.6397164, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802095.0112343, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802095.9706583, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802099.0714498, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802100.2065039, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802124.8515928, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802126.1087532, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802129.0072112, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802129.7866213, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802325.0346286, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802325.8499856, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802329.169992, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802329.9348874, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802365.2467828, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802444.6399786, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802446.541212, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802476.3694804, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802476.4463286, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802478.5212371, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802481.911707, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802483.4370148, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802509.4795108, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802510.5346007, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802513.2015414, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802530.0214014, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802532.3579159, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802538.8881643, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802540.7165668, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802557.745138, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802558.5562313, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802569.9581227, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802582.6747434, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802584.0499315, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802584.8867788, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802585.699819, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802619.7614303, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797802620.4952116, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797802629.5877771, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802645.3642359, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802647.1948435, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802760.5999115, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802766.025736, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802767.8526797, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802784.7710388, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797802786.9883778, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797802816.5900583, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797803086.935453, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797803089.1644034, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803120.0289075, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803422.1598237, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803481.507005, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797803483.6399791, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803513.4287803, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803630.1234481, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797803632.2950704, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797803661.6375434, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797804926.3112028, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797804933.0632348, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797804934.6517797, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797804940.10614, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797804942.6626816, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797804972.5830944, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797805041.4228823, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797805043.2519374, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797805072.7868803, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797805142.7950487, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797805185.8562229, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797805187.3773348, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797805217.1264372, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797805888.0443082, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797805891.5959444, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797805894.211762, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797805922.8899379, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797807935.268773, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797807940.8270326, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797807943.02995, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797807972.5700579, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808184.4600403, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797808186.9223073, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808215.3467069, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808254.0431976, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797808256.732616, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808285.0333579, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808963.721067, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797808972.0030882, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797808975.09888, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797809005.2157161, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797809628.3750405, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797809640.7847805, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797809643.8807044, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797809671.46946, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797812899.7956214, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797812902.3169272, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797812931.8710895, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797883383.6566226, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797883673.4457319, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797883673.8595328, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797883685.331965, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797883690.7182252, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797883703.6564832, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797883706.7203221, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797883708.698504, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797883723.970076, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797883737.7265697, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797883754.5534213, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797883832.8206377, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797883833.1832328, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797883862.8587542, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797883867.9394703, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797883882.9795654, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797883901.0971982, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797883901.6593206, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797883931.1790812, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797883940.1477, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797883963.6166492, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797883964.0341573, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797883993.613998, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797883998.6741927, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884015.9536169, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797884039.4113348, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797884044.8000407, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884056.4854226, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797884060.805319, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797884091.8123744, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797884393.4944596, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797884398.8817022, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884414.8879852, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797884445.893086, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797884581.3776588, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797884586.9577177, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884601.9976807, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797884632.074241, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797884666.54552, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797884666.939082, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797884696.597924, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797884701.6583369, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884747.572723, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797884752.9531646, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797884768.9593036, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797884799.9704854, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797885101.6682713, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797885107.0498548, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797885123.0645888, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797885154.06789, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797885455.750208, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797885461.1344008, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797885477.1351528, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797885508.1437426, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797885811.5191917, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797886114.5687068, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797886417.1313276, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797886719.7835233, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797887022.8495166, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797887326.7769241, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797887629.8735096, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797887932.3059473, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797888235.1548352, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797888537.4704819, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797888839.546059, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797889142.8219142, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797889447.625952, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797889749.712483, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797890052.1730964, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797890357.0662546, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797890660.5929382, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797890963.0170407, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797891265.8199785, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797891568.1062667, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797891871.7446477, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797892175.0474083, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797892478.4680295, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797892780.3946624, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893082.4454722, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893244.507396, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797893248.737928, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893277.355268, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893384.485382, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893686.552295, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797893989.3263092, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797894291.7005541, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797894296.0656111, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797894299.2436826, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797894327.812217, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797894596.0330853, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797894901.1785235, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797895205.939304, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797895508.9738863, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797895813.9829473, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797896116.0750158, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797896418.1803982, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797896721.010174, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797897024.1180677, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797897327.2765865, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797897629.6672604, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797897931.8205001, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797898239.1798348, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797898541.9110694, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797898750.9506488, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797898753.4002442, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797898782.8331325, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797898845.0110643, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797899147.3184931, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797899449.4756997, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797899755.9503286, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797900059.0889056, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797900361.7052705, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797900663.7620456, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1797936676.2889717, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797936677.788268, "ev": "boot_uncertain", "status": 502, "uid": "1721659832", "note": "non-authoritative — session preserved"}
+{"t": 1797936706.8741555, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1797936712.486475, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 2"}
+{"t": 1797936728.0550942, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 3"}
+{"t": 1797936758.6718357, "ev": "keepalive_giveup_round", "status": 502, "uid": "1721659832", "note": "back to normal cadence"}
+{"t": 1797936789.8923416, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797936790.7908106, "ev": "boot_uncertain", "status": 502, "uid": "1721659832", "note": "non-authoritative — session preserved"}
+{"t": 1797936822.088264, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1797936827.6383755, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 2"}
+{"t": 1797936843.2325804, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 3"}
+{"t": 1797938070.545022, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797938071.7663777, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797938075.6886442, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797938077.633191, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797938106.9933236, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797938113.3452294, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797938133.494063, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797939712.8291488, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797939747.6523652, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797939748.5843797, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797941713.3267157, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797941715.227128, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797941744.3275805, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797941749.8258674, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797941766.354504, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 3"}
+{"t": 1797941796.8870904, "ev": "keepalive_giveup_round", "status": 502, "uid": "", "note": "back to normal cadence"}
+{"t": 1797941909.504059, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797941912.1242359, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797941941.481014, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797941949.0044515, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797941965.9376771, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797942131.6062827, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797942609.6310892, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1797942616.4467943, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1797942632.9910896, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1797942664.9790604, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1797947364.0108397, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1797947364.8058324, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1797947395.512233, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 1"}
+{"t": 1797947401.033225, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 2"}
+{"t": 1797947416.288906, "ev": "keepalive_retry", "status": 502, "uid": "", "note": "attempt 3"}
+{"t": 1797965991.4798777, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797965992.7477925, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966022.7089999, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966104.7328465, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966106.9078302, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966111.3653452, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966113.4873044, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966118.0666373, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966120.192002, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966124.837101, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966126.9722838, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966139.5951962, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966141.3550441, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966151.5993853, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966154.0751565, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966161.7558258, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966163.8768098, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966169.7477567, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966171.8277075, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966180.1998816, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966182.4667468, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966188.2774348, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966189.7613842, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966220.2152262, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966265.695501, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966267.802818, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966296.8876648, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966343.3918953, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966345.8892822, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966375.3155992, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966463.0016687, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966465.1129696, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966472.741496, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966475.2274845, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966504.7846951, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966599.6020503, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966920.2148778, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966924.8573928, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966939.466632, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797966941.5785177, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966952.0507612, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797966971.0192769, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967254.6099381, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967273.7940342, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967315.9712794, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967318.4656973, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967329.1377907, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967331.2469451, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967612.9118938, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967614.917647, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967638.8074005, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967641.6472704, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967670.0265005, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967889.869392, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967891.8866425, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967921.6863768, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967948.0560362, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797967949.3035657, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797967980.1130123, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968223.3222542, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968515.5839214, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797968517.7519581, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968547.0618947, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968697.6977367, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797968699.8302393, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968728.870414, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968790.8066974, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797968792.7809105, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797968822.3362474, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969227.4689052, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797969230.3299348, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969258.6802557, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969474.7465029, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797969477.633819, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969506.2529552, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969602.4433715, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797969604.64384, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969634.769666, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969645.2608824, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797969647.2052186, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969677.052837, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969747.9583125, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797969750.106226, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969780.0489414, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797969807.4527807, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797970082.1727152, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797970249.1002634, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797970252.0272474, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797970280.3097413, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797970581.5145264, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797970983.6882534, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797970984.8909109, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797971014.869831, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797971020.5928955, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797971022.537167, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797971051.7935095, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797971335.9596453, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797971338.364044, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797971367.8498921, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797972838.8220682, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797972841.0573325, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797972870.828861, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797973537.9734955, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797973540.124361, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797973569.5440958, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797974061.9611835, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1797974064.851341, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797974093.5267591, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1797986132.4516842, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797986133.599036, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797986166.120327, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797986245.696285, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797986248.8787668, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797986280.2600193, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797986582.654522, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987051.0029044, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987112.8018975, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797987114.3050163, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987145.2304666, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987220.08909, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797987222.5326958, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987254.4518538, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987525.8499227, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1797987528.2816246, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987557.3978934, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797987858.9270234, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797988160.5445085, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797988462.2207885, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797988764.4240904, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797989067.6196678, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797989369.3000042, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797989670.9139469, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797989972.7232406, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1797990275.782646, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798023313.6319299, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1798023314.8375497, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798023334.7525916, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1798023338.0551565, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798023365.9875183, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798023391.6478713, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798023395.2826025, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798023419.9001334, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798023423.6954741, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798023451.3308594, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798023977.5769792, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798024536.467786, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1798024539.2495735, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798024568.0977275, "ev": "keepalive_ok", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798024672.5205522, "ev": "keepalive_retry", "status": 0, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1798024676.1321497, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798024680.2204564, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798024709.6858459, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798024859.0145118, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798024859.6430326, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798024889.7216516, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025193.161002, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025330.5189896, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798025332.7097983, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025362.981514, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025642.2460196, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798025645.6363735, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025674.2300348, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798025979.3793821, "ev": "keepalive_retry", "status": 0, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1798025982.2340581, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026003.3286364, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798026004.866222, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026034.324614, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026336.7926476, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026639.3412344, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026654.1029694, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798026656.600204, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026687.566425, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798026989.9359837, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027337.0377553, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027361.0707052, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798027364.1816666, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027393.1726515, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027696.010796, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027832.3000915, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798027833.8139277, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798027865.600777, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798028167.0583575, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798028253.9292626, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798028256.0816123, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798028289.634547, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798028657.9338746, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798028963.887611, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798030826.777902, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1798030830.1340945, "ev": "boot_valid", "status": 200, "uid": "1905996765", "note": ""}
+{"t": 1798030844.9219098, "ev": "keepalive_start", "status": null, "uid": "1905996765", "note": "interval=300000ms"}
+{"t": 1798030846.6656656, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798030849.6910663, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798030858.0108788, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798030878.2756588, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798030923.388786, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798030925.6916313, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798030955.1086156, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031159.6799097, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031257.865079, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031462.592598, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031550.7980692, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798031553.3176029, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031582.1135788, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031762.9289448, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031798.4221358, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798031801.6380196, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798031830.079016, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798032064.206368, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798032133.3358061, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798032239.509565, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798032242.2122958, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798032273.2445452, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798032366.5002358, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798034821.319917, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798034824.9285371, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798034852.501738, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798035251.7074883, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798035255.2543302, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798035283.000363, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798035584.2718012, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798035894.2430837, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798035895.8285072, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798035899.2169638, "ev": "boot_valid", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798035927.1117618, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798036228.4119322, "ev": "keepalive_ok", "status": 200, "uid": "780017883", "note": ""}
+{"t": 1798053099.918867, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798053103.6893084, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798053131.7773378, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798054533.085879, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056028.314269, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798056033.3579438, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056060.2914557, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056224.2000847, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798056226.31543, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056256.2250144, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056516.1940894, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798056518.7220547, "ev": "boot_valid", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056549.1135027, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798056855.8104908, "ev": "keepalive_ok", "status": 200, "uid": "1721659832", "note": ""}
+{"t": 1798080037.2623909, "ev": "keepalive_start", "status": null, "uid": "1721659832", "note": "interval=300000ms"}
+{"t": 1798080038.1615946, "ev": "boot_uncertain", "status": 502, "uid": "1721659832", "note": "non-authoritative — session preserved"}
+{"t": 1798080068.8900447, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 1"}
+{"t": 1798080075.5998116, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 2"}
+{"t": 1798080090.2063978, "ev": "keepalive_retry", "status": 502, "uid": "1721659832", "note": "attempt 3"}
+{"t": 1798080121.3995485, "ev": "keepalive_giveup_round", "status": 502, "uid": "1721659832", "note": "back to normal cadence"}
+{"t": 1798080369.4650764, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798080371.3869643, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1798080400.4675488, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1798080406.467799, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1798080422.4790761, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1798080725.1707988, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1798080731.951059, "ev": "keepalive_start", "status": null, "uid": "780017883", "note": "interval=300000ms"}
+{"t": 1798080732.796642, "ev": "boot_uncertain", "status": 502, "uid": "780017883", "note": "non-authoritative — session preserved"}
+{"t": 1798080762.5768404, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 1"}
+{"t": 1798080769.0367913, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 2"}
+{"t": 1798080784.904095, "ev": "keepalive_retry", "status": 502, "uid": "780017883", "note": "attempt 3"}
+{"t": 1798080816.7135952, "ev": "keepalive_giveup_round", "status": 502, "uid": "780017883", "note": "back to normal cadence"}
+{"t": 1798156522.2189662, "ev": "keepalive_start", "status": null, "uid": "638209280", "note": "interval=300000ms"}
+{"t": 1798156523.2403643, "ev": "boot_valid", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798156553.5279906, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798156856.0960217, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798168869.6960385, "ev": "keepalive_start", "status": null, "uid": "638209280", "note": "interval=300000ms"}
+{"t": 1798168872.8322647, "ev": "boot_valid", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798168901.3354833, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798169510.0110683, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798169956.3735065, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798169995.5333014, "ev": "keepalive_start", "status": null, "uid": "638209280", "note": "interval=300000ms"}
+{"t": 1798169998.7426999, "ev": "boot_valid", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798170028.5988133, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798170498.6719515, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}
+{"t": 1798170801.601666, "ev": "keepalive_ok", "status": 200, "uid": "638209280", "note": ""}

@@ -1,0 +1,183 @@
+{
+ "findings": [
+  {
+   "sev": "مهم",
+   "screen": "home",
+   "item": "کنتراست ضعیف: 8",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"کلاب‌وب\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"شب بخیر، Ai Agent\", \"cls\": \"hg-t\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(2"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "مهم",
+   "screen": "search",
+   "item": "کنتراست ضعیف: 7",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"کلاب‌وب\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"شب بخیر، Ai Agent\", \"cls\": \"hg-t\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(2"
+  },
+  {
+   "sev": "مهم",
+   "screen": "profile",
+   "item": "کنتراست ضعیف: 4",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"پروفایل\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"Ai Agent\", \"cls\": \"t\"}, {\"color\": \"rgba(255, 255, 255, 0.88)\", \"bg\": \"rgb(242, 24"
+  },
+  {
+   "sev": "مهم",
+   "screen": "settings",
+   "item": "کنتراست ضعیف: 1",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"پروفایل\", \"cls\": \"top-title\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "notifications",
+   "item": "کنتراست ضعیف: 2",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"اعلانها\", \"cls\": \"top-title\"}, {\"color\": \"rgb(0, 98, 204)\", \"bg\": \"rgba(120, 120, 128, 0.12)\", \"ratio\": 1.33, \"text\": \"علامتگذاری همهٔ اعلانها خوانده\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "chats",
+   "item": "کنتراست ضعیف: 2",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"چتها\", \"cls\": \"top-title\"}, {\"color\": \"rgb(0, 98, 204)\", \"bg\": \"rgba(120, 120, 128, 0.12)\", \"ratio\": 1.33, \"text\": \"پنل گفتگوی گروهی\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "جزئی",
+   "screen": "boot",
+   "item": "لود اولیه 955ms",
+   "detail": "390x844 light"
+  },
+  {
+   "sev": "مهم",
+   "screen": "home",
+   "item": "کنتراست ضعیف: 5",
+   "detail": "[{\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(255, 255, 255, 0.22)\", \"ratio\": 1, \"text\": \"ورود به اتاقهای زنده\", \"cls\": \"hg-btn\"}, {\"color\": \"rgb(242, 242, 247)\", \"bg\": \"rgba(120, 120, 128, 0.24)\", \"ratio\": 3.92, \"text\": \"سرگرمی\", \"cls\": \"pill-t \"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(255, 25"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "مهم",
+   "screen": "search",
+   "item": "کنتراست ضعیف: 5",
+   "detail": "[{\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(255, 255, 255, 0.22)\", \"ratio\": 1, \"text\": \"ورود به اتاقهای زنده\", \"cls\": \"hg-btn\"}, {\"color\": \"rgb(242, 242, 247)\", \"bg\": \"rgba(120, 120, 128, 0.24)\", \"ratio\": 3.92, \"text\": \"سرگرمی\", \"cls\": \"pill-t \"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(255, 25"
+  },
+  {
+   "sev": "مهم",
+   "screen": "profile",
+   "item": "کنتراست ضعیف: 1",
+   "detail": "[{\"color\": \"rgb(122, 184, 255)\", \"bg\": \"rgba(120, 120, 128, 0.24)\", \"ratio\": 2.11, \"text\": \"تنظیمات حساب\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "notifications",
+   "item": "کنتراست ضعیف: 1",
+   "detail": "[{\"color\": \"rgb(122, 184, 255)\", \"bg\": \"rgba(120, 120, 128, 0.24)\", \"ratio\": 2.11, \"text\": \"علامتگذاری همهٔ اعلانها خوانده\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "chats",
+   "item": "کنتراست ضعیف: 1",
+   "detail": "[{\"color\": \"rgb(122, 184, 255)\", \"bg\": \"rgba(120, 120, 128, 0.24)\", \"ratio\": 2.11, \"text\": \"پنل گفتگوی گروهی\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "جزئی",
+   "screen": "boot",
+   "item": "لود اولیه 1164ms",
+   "detail": "390x844 dark"
+  },
+  {
+   "sev": "مهم",
+   "screen": "home",
+   "item": "کنتراست ضعیف: 8",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"کلاب‌وب\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"شب بخیر، Ai Agent\", \"cls\": \"hg-t\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(2"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "بحران",
+   "screen": "home",
+   "item": "خطای JS",
+   "detail": "console:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "sev": "مهم",
+   "screen": "search",
+   "item": "کنتراست ضعیف: 7",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"کلاب‌وب\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"شب بخیر، Ai Agent\", \"cls\": \"hg-t\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgba(2"
+  },
+  {
+   "sev": "مهم",
+   "screen": "profile",
+   "item": "کنتراست ضعیف: 4",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"پروفایل\", \"cls\": \"top-title\"}, {\"color\": \"rgb(255, 255, 255)\", \"bg\": \"rgb(242, 242, 247)\", \"ratio\": 1.12, \"text\": \"Ai Agent\", \"cls\": \"t\"}, {\"color\": \"rgba(255, 255, 255, 0.88)\", \"bg\": \"rgb(242, 24"
+  },
+  {
+   "sev": "مهم",
+   "screen": "settings",
+   "item": "کنتراست ضعیف: 1",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"پروفایل\", \"cls\": \"top-title\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "notifications",
+   "item": "کنتراست ضعیف: 2",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"اعلانها\", \"cls\": \"top-title\"}, {\"color\": \"rgb(0, 98, 204)\", \"bg\": \"rgba(120, 120, 128, 0.12)\", \"ratio\": 1.33, \"text\": \"علامتگذاری همهٔ اعلانها خوانده\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "مهم",
+   "screen": "chats",
+   "item": "کنتراست ضعیف: 2",
+   "detail": "[{\"color\": \"rgb(0, 0, 0)\", \"bg\": \"color(srgb 0.94902 0.94902 0.968627 / 0.72)\", \"ratio\": 1.01, \"text\": \"چتها\", \"cls\": \"top-title\"}, {\"color\": \"rgb(0, 98, 204)\", \"bg\": \"rgba(120, 120, 128, 0.12)\", \"ratio\": 1.33, \"text\": \"پنل گفتگوی گروهی\", \"cls\": \"btn gray\"}]"
+  },
+  {
+   "sev": "جزئی",
+   "screen": "boot",
+   "item": "لود اولیه 1108ms",
+   "detail": "1280x800 light"
+  }
+ ],
+ "loads": [
+  955,
+  1164,
+  1108
+ ]
+}

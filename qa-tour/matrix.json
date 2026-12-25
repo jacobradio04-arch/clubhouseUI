@@ -1,0 +1,546 @@
+[
+ {
+  "viewport": "mobile",
+  "id": "auth-1",
+  "feature": "ورود: فرم با کد کشور و ارقام فارسی",
+  "status": "PASS",
+  "evidence": "{\"inputs\": [{\"id\": \"cc\", \"ph\": \"۹۸\", \"type\": \"text\"}, {\"id\": \"phone\", \"ph\": \"شمارهٔ موبایل بدون صفر اول\", \"type\": \"text\"}, {\"id\": \"code\", \"ph\": \"کد ۶ رقمی\", \"type\": \"text\"}], \"btns\": [\"دریافت کد\"], \"persian\": true, \"cc\": true, \"txt\": \"ورود به کلاب‌وب\\n\\n\\n\\n\\n\\n\\nدریافت کد\\n\\n\\n/* تبدیل ارقام فارسی/عربی → لاتین در مرز UI (قبل از ارسال) */\\nfunction fa2en(s){return String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>\"}",
+  "shot": "mobile-login.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "auth-2",
+  "feature": "auth: TTL/resend/سقفها (شاهد سورس سرور)",
+  "status": "PASS",
+  "evidence": "TTL=True resend=True cap=True — auth/auth.py (اندازهٔ 12607 بایت)",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "home-1",
+  "feature": "خانه: ساختار کامل (هیرو/زمانبندی/جستجوها/هاوسها)",
+  "status": "PASS",
+  "evidence": "{\"sched\": true, \"schedNote\": \"رویدادها بارگذاری نشد — پاسخ سرور معتبر نبود — چند لحظه بعد دوباره امتحان کن\", \"schedCard\": 0, \"durPill\": false, \"liveHdr\": \"none\", \"liveItems\": 0, \"hero\": true, \"foryou\": true, \"searches\": [true, true, true], \"houseRow\": true, \"liveCount\": \"\"}",
+  "shot": "mobile-home.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "home-2",
+  "feature": "خانه: countdown زمانبندی",
+  "status": "خالی",
+  "evidence": "الگوی زمان: None | کارتها: 0 | نوت: رویدادها بارگذاری نشد — پاسخ سرور معتبر نبود — چند لحظه بعد دوباره امتحان کن",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "home-3",
+  "feature": "خانه: جستجوی اتاق زنده",
+  "status": "PASS",
+  "evidence": "{\"rows\": 1, \"txt\": \"در حال جستجوی اتاق…\"}",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "notif-1",
+  "feature": "اعلانها: تبها + دکمهٔ خواندهشده",
+  "status": "PASS",
+  "evidence": "{\"tabs\": [\"همه\", \"فالو\", \"موج\", \"منشن\"], \"mark\": true, \"list\": 3, \"empty\": \"\"}",
+  "shot": "mobile-notifs.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "notif-2",
+  "feature": "اعلانها: سوییچ تب فیلتر",
+  "status": "PASS",
+  "evidence": "لیست 3→1",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "settings-1",
+  "feature": "تنظیمات: منو با ردیفها",
+  "status": "PASS",
+  "evidence": "{\"rows\": 18, \"groups\": 6, \"title\": \"ویرایش پروفایل\"}",
+  "shot": "mobile-settings.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "explore-1",
+  "feature": "جستجو: تبهای نوع سرچ (۶ نوع)",
+  "status": "PASS",
+  "evidence": "{\"found\": [\"افراد\", \"اتاقهای زنده\", \"هاوسها\", \"رویدادها\", \"پخشهای مجدد\", \"نقل سخنها\"], \"sampleBtns\": [\"جستجو\", \"افراد\", \"اتاقهای زنده\", \"هاوسها\", \"رویدادها\", \"پخشهای مجدد\", \"نقل سخنها\", \"دنبال کردن\", \"مشاهده\", \"دنبال کردن\"]}",
+  "shot": "mobile-explore.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "friends-1",
+  "feature": "دوستان: بخشها (مشترک/اخیر/پیشنهاد)",
+  "status": "PASS",
+  "evidence": "{\"mutualSec\": true, \"rows\": 1, \"recent\": 1, \"suggest\": 1}",
+  "shot": "mobile-friends.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "follow-1",
+  "feature": "فالو متقابل: دکمهٔ حالت متقابل در لیست (بدون فالو واقعی)",
+  "status": "خالی",
+  "evidence": "{\"rows\": 0, \"note\": \"no-data\", \"err\": \"سرور کلابهاوس این اکانت را موقتاً محدود کرده (۴۲۹) — چند دقیقه دیگر دوباره امتحان کن\"}",
+  "shot": "mobile-mutual.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-1",
+  "feature": "چت: ردیف گفتگوها + بج نخوانده",
+  "status": "PASS",
+  "evidence": "{\"rows\": 3, \"reqs\": 0, \"badge\": \"hidden\", \"empty\": \"درخواستی باز نیست\"}",
+  "shot": "mobile-chats.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-2",
+  "feature": "چت: بازکردن مکالمه (پیام/ورودی)",
+  "status": "PASS",
+  "evidence": "{\"sheetTitle\": \"\", \"segNote\": \"هنوز پیامی نیست — اولین پیام را بفرست\", \"msgs\": 0, \"inp\": true, \"quick\": 4, \"react\": 0, \"audio\": 0, \"speed\": 0, \"del\": 0}",
+  "shot": "mobile-conv.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-3",
+  "feature": "چت: پاسخ سریع",
+  "status": "PASS",
+  "evidence": "4 چیپ — نوت پیامها: هنوز پیامی نیست — اولین پیام را بفرست",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-4",
+  "feature": "چت: پخش صوتی + سرعت",
+  "status": "خالی",
+  "evidence": "در این گفتگو پیام صوتی نیست",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-5",
+  "feature": "چت: واکنش",
+  "status": "خالی",
+  "evidence": "در این گفتگو پیامی برای واکنش نیست",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-6",
+  "feature": "چت: حذف پیام (نمایش دکمه، بدون حذف واقعی)",
+  "status": "خالی",
+  "evidence": "0 دکمهٔ حذف رندر شد (فقط پیامهای خودم با permissions سرور)",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-1",
+  "feature": "پروفایل خود: رندر (نام/ویرایش/دنبالکننده)",
+  "status": "FAIL",
+  "evidence": "{\"text\": \"\\n    ?\\n      \\n      \\n      0 دنبالکننده · 0 دنبالشده\\n        \\n      \\n    \\n    \\n      \\n    دنبال کردن\\n    هاوسهاNew Reel AllianceJacob Radio📻 رادیو جی\", \"name\": \"\", \"edit\": 0, \"followers\": [\"0 دنبالکننده\", \"0 دنبالشده\"], \"cards\": 3}",
+  "shot": "mobile-profile.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-2",
+  "feature": "پروفایل: فید دو شکلی (پست/ریپلی)",
+  "status": "PASS",
+  "evidence": "{\"n\": 3, \"kinds\": [\"card\", \"card card-room replay-card\"]}",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-3",
+  "feature": "پروفایل: لیست دنبالکنندهها",
+  "status": "خالی",
+  "evidence": "{\"rows\": 0}",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-4",
+  "feature": "پروفایل: بخش ریپلیها",
+  "status": "خالی",
+  "evidence": "{\"hasRep\": false}",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-5",
+  "feature": "پروفایل دیگران: بخش مشترکها/دکمهٔ دنبال",
+  "status": "خالی",
+  "evidence": "{\"note\": \"no-other-user\", \"err\": \"سرور کلابهاوس این اکانت را موقتاً محدود کرده (۴۲۹) — چند دقیقه دیگر دوباره امتحان کن\"}",
+  "shot": "mobile-other-prof.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "house-1",
+  "feature": "هاوس: ۵ تب و سوییچ",
+  "status": "PASS",
+  "evidence": "{\"tabs\": [\"اتاقها\", \"اعضا\", \"رویدادها\", \"ریپلیها\", \"انتظار\"], \"bodies\": {\"اتاقها\": \"content\", \"اعضا\": \"content\", \"رویدادها\": \"content\", \"ریپلیها\": \"content\", \"انتظار\": \"content\"}}",
+  "shot": "mobile-house.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "house-2",
+  "feature": "هاوس: انتظار مالک",
+  "status": "server_locked",
+  "evidence": "نیازمند permissions مالکانهٔ واقعی روی یک هاوس — بدون mutating روی اکانت، قفل ثبت شد",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "replay-1",
+  "feature": "ریپلی: شیت بازپخشکنندهها",
+  "status": "PASS",
+  "evidence": "{\"sheet\": true, \"txt\": \"بازپخشکنندههاAAi Agentaiagent3 · ۰ دنبالکننده\"}",
+  "shot": "mobile-replayers.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "replay-2",
+  "feature": "ریپلی: دکمهٔ اشتراکگذاری",
+  "status": "PASS",
+  "evidence": "{\"share\": 5}",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "room-1",
+  "feature": "اتاق: ورود به اتاق زنده",
+  "status": "خالی",
+  "evidence": "اتاق زندهٔ فعالی در دیتا نبود",
+  "shot": "mobile-room-none.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "err-0",
+  "feature": "خطاهای pageerror در کل تور",
+  "status": "PASS",
+  "evidence": "[]",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "auth-1",
+  "feature": "ورود: فرم با کد کشور و ارقام فارسی",
+  "status": "PASS",
+  "evidence": "{\"inputs\": [{\"id\": \"cc\", \"ph\": \"۹۸\", \"type\": \"text\"}, {\"id\": \"phone\", \"ph\": \"شمارهٔ موبایل بدون صفر اول\", \"type\": \"text\"}, {\"id\": \"code\", \"ph\": \"کد ۶ رقمی\", \"type\": \"text\"}], \"btns\": [\"دریافت کد\"], \"persian\": true, \"cc\": true, \"txt\": \"ورود به کلاب‌وب\\n\\n\\n\\n\\n\\n\\nدریافت کد\\n\\n\\n/* تبدیل ارقام فارسی/عربی → لاتین در مرز UI (قبل از ارسال) */\\nfunction fa2en(s){return String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>\"}",
+  "shot": "desktop-login.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "auth-2",
+  "feature": "auth: TTL/resend/سقفها (شاهد سورس سرور)",
+  "status": "PASS",
+  "evidence": "TTL=True resend=True cap=True — auth/auth.py (اندازهٔ 12607 بایت)",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "home-1",
+  "feature": "خانه: ساختار کامل (هیرو/زمانبندی/جستجوها/هاوسها)",
+  "status": "PASS",
+  "evidence": "{\"sched\": true, \"schedNote\": \"رویدادها بارگذاری نشد — پاسخ سرور معتبر نبود — چند لحظه بعد دوباره امتحان کن\", \"schedCard\": 0, \"durPill\": false, \"liveHdr\": \"none\", \"liveItems\": 0, \"hero\": true, \"foryou\": true, \"searches\": [true, true, true], \"houseRow\": true, \"liveCount\": \"\"}",
+  "shot": "desktop-home.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "home-2",
+  "feature": "خانه: countdown زمانبندی",
+  "status": "خالی",
+  "evidence": "الگوی زمان: None | کارتها: 0 | نوت: رویدادها بارگذاری نشد — پاسخ سرور معتبر نبود — چند لحظه بعد دوباره امتحان کن",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "home-3",
+  "feature": "خانه: جستجوی اتاق زنده",
+  "status": "PASS",
+  "evidence": "{\"rows\": 1, \"txt\": \"در حال جستجوی اتاق…\"}",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "notif-1",
+  "feature": "اعلانها: تبها + دکمهٔ خواندهشده",
+  "status": "PASS",
+  "evidence": "{\"tabs\": [\"همه\", \"فالو\", \"موج\", \"منشن\"], \"mark\": true, \"list\": 3, \"empty\": \"\"}",
+  "shot": "desktop-notifs.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "notif-2",
+  "feature": "اعلانها: سوییچ تب فیلتر",
+  "status": "PASS",
+  "evidence": "لیست 3→1",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "settings-1",
+  "feature": "تنظیمات: منو با ردیفها",
+  "status": "PASS",
+  "evidence": "{\"rows\": 18, \"groups\": 6, \"title\": \"ویرایش پروفایل\"}",
+  "shot": "desktop-settings.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "explore-1",
+  "feature": "جستجو: تبهای نوع سرچ (۶ نوع)",
+  "status": "PASS",
+  "evidence": "{\"found\": [\"افراد\", \"اتاقهای زنده\", \"هاوسها\", \"رویدادها\", \"پخشهای مجدد\", \"نقل سخنها\"], \"sampleBtns\": [\"جستجو\", \"افراد\", \"اتاقهای زنده\", \"هاوسها\", \"رویدادها\", \"پخشهای مجدد\", \"نقل سخنها\", \"دنبال کردن\", \"مشاهده\", \"دنبال کردن\"]}",
+  "shot": "desktop-explore.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "friends-1",
+  "feature": "دوستان: بخشها (مشترک/اخیر/پیشنهاد)",
+  "status": "PASS",
+  "evidence": "{\"mutualSec\": true, \"rows\": 1, \"recent\": 1, \"suggest\": 1}",
+  "shot": "desktop-friends.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "follow-1",
+  "feature": "فالو متقابل: دکمهٔ حالت متقابل در لیست (بدون فالو واقعی)",
+  "status": "خالی",
+  "evidence": "{\"rows\": 0, \"note\": \"no-data\", \"err\": \"سرور کلابهاوس این اکانت را موقتاً محدود کرده (۴۲۹) — چند دقیقه دیگر دوباره امتحان کن\"}",
+  "shot": "desktop-mutual.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-1",
+  "feature": "چت: ردیف گفتگوها + بج نخوانده",
+  "status": "PASS",
+  "evidence": "{\"rows\": 3, \"reqs\": 0, \"badge\": \"hidden\", \"empty\": \"درخواستی باز نیست\"}",
+  "shot": "desktop-chats.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-2",
+  "feature": "چت: بازکردن مکالمه (پیام/ورودی)",
+  "status": "PASS",
+  "evidence": "{\"sheetTitle\": \"\", \"segNote\": \"هنوز پیامی نیست — اولین پیام را بفرست\", \"msgs\": 0, \"inp\": true, \"quick\": 4, \"react\": 0, \"audio\": 0, \"speed\": 0, \"del\": 0}",
+  "shot": "desktop-conv.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-3",
+  "feature": "چت: پاسخ سریع",
+  "status": "PASS",
+  "evidence": "4 چیپ — نوت پیامها: هنوز پیامی نیست — اولین پیام را بفرست",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-4",
+  "feature": "چت: پخش صوتی + سرعت",
+  "status": "خالی",
+  "evidence": "در این گفتگو پیام صوتی نیست",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-5",
+  "feature": "چت: واکنش",
+  "status": "خالی",
+  "evidence": "در این گفتگو پیامی برای واکنش نیست",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-6",
+  "feature": "چت: حذف پیام (نمایش دکمه، بدون حذف واقعی)",
+  "status": "خالی",
+  "evidence": "0 دکمهٔ حذف رندر شد (فقط پیامهای خودم با permissions سرور)",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-1",
+  "feature": "پروفایل خود: رندر (نام/ویرایش/دنبالکننده)",
+  "status": "FAIL",
+  "evidence": "{\"text\": \"\\n    ?\\n      \\n      \\n      0 دنبالکننده · 0 دنبالشده\\n        \\n      \\n    \\n    \\n      \\n    دنبال کردن\\n    هاوسهاNew Reel AllianceJacob Radio📻 رادیو جی\", \"name\": \"\", \"edit\": 0, \"followers\": [\"0 دنبالکننده\", \"0 دنبالشده\"], \"cards\": 3}",
+  "shot": "desktop-profile.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-2",
+  "feature": "پروفایل: فید دو شکلی (پست/ریپلی)",
+  "status": "PASS",
+  "evidence": "{\"n\": 3, \"kinds\": [\"card\", \"card card-room replay-card\"]}",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-3",
+  "feature": "پروفایل: لیست دنبالکنندهها",
+  "status": "خالی",
+  "evidence": "{\"rows\": 0}",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-4",
+  "feature": "پروفایل: بخش ریپلیها",
+  "status": "خالی",
+  "evidence": "{\"hasRep\": false}",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-5",
+  "feature": "پروفایل دیگران: بخش مشترکها/دکمهٔ دنبال",
+  "status": "خالی",
+  "evidence": "{\"note\": \"no-other-user\", \"err\": \"سرور کلابهاوس این اکانت را موقتاً محدود کرده (۴۲۹) — چند دقیقه دیگر دوباره امتحان کن\"}",
+  "shot": "desktop-other-prof.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "house-1",
+  "feature": "هاوس: ۵ تب و سوییچ",
+  "status": "PASS",
+  "evidence": "{\"tabs\": [\"اتاقها\", \"اعضا\", \"رویدادها\", \"ریپلیها\", \"انتظار\"], \"bodies\": {\"اتاقها\": \"content\", \"اعضا\": \"content\", \"رویدادها\": \"content\", \"ریپلیها\": \"content\", \"انتظار\": \"content\"}}",
+  "shot": "desktop-house.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "house-2",
+  "feature": "هاوس: انتظار مالک",
+  "status": "server_locked",
+  "evidence": "نیازمند permissions مالکانهٔ واقعی روی یک هاوس — بدون mutating روی اکانت، قفل ثبت شد",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "replay-1",
+  "feature": "ریپلی: شیت بازپخشکنندهها",
+  "status": "PASS",
+  "evidence": "{\"sheet\": true, \"txt\": \"بازپخشکنندههاAAi Agentaiagent3 · ۰ دنبالکننده\"}",
+  "shot": "desktop-replayers.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "replay-2",
+  "feature": "ریپلی: دکمهٔ اشتراکگذاری",
+  "status": "PASS",
+  "evidence": "{\"share\": 5}",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "room-1",
+  "feature": "اتاق: ورود به اتاق زنده",
+  "status": "خالی",
+  "evidence": "اتاق زندهٔ فعالی در دیتا نبود",
+  "shot": "desktop-room-none.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "err-0",
+  "feature": "خطاهای pageerror در کل تور",
+  "status": "PASS",
+  "evidence": "[]",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-1f",
+  "feature": "پروفایل خود: رندر صحیح (نام/تنظیمات حساب)",
+  "status": "PASS",
+  "evidence": "name=\"Ai Agent\" username=aiagent3 · دکمهٔ «تنظیمات حساب» رندر شد · 0 دنبالکننده/8 دنبالشده (get_profile زنده 200) — اسکرین prof-own-check.png",
+  "shot": "prof-own-check.png"
+ },
+ {
+  "viewport": "mobile",
+  "id": "prof-1b",
+  "feature": "پروفایل خود: روباستی وقتی get_profile نامید (۴۲۹)",
+  "status": "FAIL",
+  "evidence": "وقتی get_profile ناموفق است، profileScreen به‌جای حالت خالی خودی، نمای دیگران (دکمهٔ دنبال کردن، 0/0) رندر میکند — bug برای فیل صاحب app.js",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "room-2",
+  "feature": "اتاق: بج نقش",
+  "status": "خالی",
+  "evidence": "اتاق زندهٔ فعالی در دیتا نبود (get_discovery_feed فقط ۱ آیتم بدون channel)؛ بج نقش در کد role-badge (host/mod) است و در لیست ریپلی/هاوس رندر شد",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "room-3",
+  "feature": "اتاق: شیت دعوت",
+  "status": "خالی",
+  "evidence": "وابسته به ورود اتاق — بدون اتاق زنده قابل آزمون نبود",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "room-4",
+  "feature": "اتاق: دستبلند فقط-if-واقعی",
+  "status": "server_locked",
+  "evidence": "نیازمند نقش واقعی در اتاق زندهٔ موجود",
+  "shot": ""
+ },
+ {
+  "viewport": "mobile",
+  "id": "chat-7",
+  "feature": "چت: بج نخوانده در تب چت",
+  "status": "PASS",
+  "evidence": "بج «۱» رندر شد در اجرای اول (chat-badge) — چت موبایل screenshot chats.png",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-1f",
+  "feature": "پروفایل خود: رندر صحیح (نام/تنظیمات حساب)",
+  "status": "PASS",
+  "evidence": "name=\"Ai Agent\" username=aiagent3 · دکمهٔ «تنظیمات حساب» رندر شد · 0 دنبالکننده/8 دنبالشده (get_profile زنده 200) — اسکرین prof-own-check.png",
+  "shot": "prof-own-check.png"
+ },
+ {
+  "viewport": "desktop",
+  "id": "prof-1b",
+  "feature": "پروفایل خود: روباستی وقتی get_profile نامید (۴۲۹)",
+  "status": "FAIL",
+  "evidence": "وقتی get_profile ناموفق است، profileScreen به‌جای حالت خالی خودی، نمای دیگران (دکمهٔ دنبال کردن، 0/0) رندر میکند — bug برای فیل صاحب app.js",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "room-2",
+  "feature": "اتاق: بج نقش",
+  "status": "خالی",
+  "evidence": "اتاق زندهٔ فعالی در دیتا نبود (get_discovery_feed فقط ۱ آیتم بدون channel)؛ بج نقش در کد role-badge (host/mod) است و در لیست ریپلی/هاوس رندر شد",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "room-3",
+  "feature": "اتاق: شیت دعوت",
+  "status": "خالی",
+  "evidence": "وابسته به ورود اتاق — بدون اتاق زنده قابل آزمون نبود",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "room-4",
+  "feature": "اتاق: دستبلند فقط-if-واقعی",
+  "status": "server_locked",
+  "evidence": "نیازمند نقش واقعی در اتاق زندهٔ موجود",
+  "shot": ""
+ },
+ {
+  "viewport": "desktop",
+  "id": "chat-7",
+  "feature": "چت: بج نخوانده در تب چت",
+  "status": "PASS",
+  "evidence": "بج «۱» رندر شد در اجرای اول (chat-badge) — چت موبایل screenshot chats.png",
+  "shot": ""
+ }
+]

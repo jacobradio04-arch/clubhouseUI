@@ -1,0 +1,26 @@
+{
+  "result": {
+    "created_on": "2026-12-18T11:09:17.988923Z",
+    "modified_on": "2026-12-18T11:09:17.988923Z",
+    "id": "clubweb-mirror",
+    "tag": "f77af1bc9f784fe8bd403a400bd0bf8a",
+    "entry_point": "worker.js",
+    "tags": null,
+    "deployment_id": "4518585894114a568cf5051e0ca1e4e6",
+    "tail_consumers": null,
+    "logpush": false,
+    "has_assets": false,
+    "has_modules": true,
+    "etag": "5f766b086c8676192529be4279e792751177cfc48242b029c4b1331a703394d5",
+    "handlers": [
+      "fetch"
+    ],
+    "last_deployed_from": "api",
+    "compatibility_date": "2024-12-01",
+    "usage_model": "standard",
+    "startup_time_ms": 0
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "item": "2-mobile",
+  "status": "CHECK",
+  "evidence": "home order: {'order': ['slides', 'livetitle', 'banner']}",
+  "defect": ""
+ },
+ {
+  "item": "1-mobile",
+  "status": "CHECK",
+  "evidence": "slides: [{\"cls\": \"hs-slide\", \"bg\": \"rgb(0, 122, 255)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(10, 191, 126)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(255, 149, 0)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(107, 78, 255)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(255, 5",
+  "defect": ""
+ },
+ {
+  "item": "6-mobile",
+  "status": "CHECK",
+  "evidence": "avatar spacing: {'marStart': '0px', 'gapPx': None}",
+  "defect": ""
+ },
+ {
+  "item": "12-touch-mobile",
+  "status": "CHECK",
+  "evidence": "small targets: [{\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"برای تو\", \"cls\": \"pill-t on\", \"w\": 65, \"h\": 36}, {\"t\": \"سرگرمی\", \"cls\": \"pill-t \", \"w\": 72, \"h\": 36}, {\"t\": \"سیاست\", \"cls\": \"pill-t \", \"w\": 73, \"h\": 36}, {\"t\": \"ایمان\", \"cls\": \"pill-t \", \"w\": 59, \"h\": 36}, {\"t\": \"\", \"cls\": \"hs-dot on\", \"w\": 8, \"h\": 8}, {\"t\": \"\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"\", \"cl",
+  "defect": ""
+ },
+ {
+  "item": "12-emoji-mobile",
+  "status": "CHECK",
+  "evidence": "emoji nodes: [{\"t\": \"♪♡︎MAͥINͣAͫ ࿐\", \"cls\": \"t\"}, {\"t\": \"♡☽Oσяνє Gσωɗα☾\", \"cls\": \"t\"}, {\"t\": \"🏛️Dr. Dopamine’s Pantheon of \", \"cls\": \"n\"}, {\"t\": \"🌴WELCOME TO FLAWDA🌴\", \"cls\": \"n\"}, {\"t\": \"THE BASEMENT 🏚️\", \"cls\": \"n\"}, {\"t\": \"Away Games ⛹🏾‍♂️\", \"cls\": \"n\"}, {\"t\": \"♪\", \"cls\": \"av-fbk\"}, {\"t\": \"♪♡︎MAͥINͣAͫ ࿐\", \"cls\": \"t\"}, {\"t\": \"♡\", \"cls\": \"av-fbk\"}, {\"t\": \"♡☽Oσяνє Gσωɗα☾\", \"cls\": \"t\"}]",
+  "defect": ""
+ },
+ {
+  "item": "8-dates-mobile",
+  "status": "CHECK",
+  "evidence": "dates: {\"gregorian\": [], \"jalaliCount\": 7}",
+  "defect": ""
+ },
+ {
+  "item": "7-rt-mobile",
+  "status": "CHECK",
+  "evidence": "rt pill: {\"cls\": \"rt-state off\", \"opacity\": \"0.92\", \"pointerEvents\": \"none\"}",
+  "defect": ""
+ },
+ {
+  "item": "3-home-links-mobile",
+  "status": "CHECK",
+  "evidence": "see-all links: [{\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین\", \"href\": \"\", \"onclick\": \"\"}]",
+  "defect": ""
+ },
+ {
+  "item": "2-desktop",
+  "status": "CHECK",
+  "evidence": "home order: {'order': ['slides', 'livetitle', 'banner']}",
+  "defect": ""
+ },
+ {
+  "item": "1-desktop",
+  "status": "CHECK",
+  "evidence": "slides: [{\"cls\": \"hs-slide\", \"bg\": \"rgb(0, 122, 255)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(10, 191, 126)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(255, 149, 0)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(107, 78, 255)\", \"bgImg\": \"none\", \"kids\": 0, \"kidInfo\": []}, {\"cls\": \"hs-slide\", \"bg\": \"rgb(255, 5",
+  "defect": ""
+ },
+ {
+  "item": "6-desktop",
+  "status": "CHECK",
+  "evidence": "avatar spacing: {'marStart': '0px', 'gapPx': None}",
+  "defect": ""
+ },
+ {
+  "item": "12-touch-desktop",
+  "status": "CHECK",
+  "evidence": "small targets: [{\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"\", \"cls\": \"top-ic\", \"w\": 36, \"h\": 36}, {\"t\": \"برای تو\", \"cls\": \"pill-t on\", \"w\": 65, \"h\": 36}, {\"t\": \"سرگرمی\", \"cls\": \"pill-t \", \"w\": 72, \"h\": 36}, {\"t\": \"سیاست\", \"cls\": \"pill-t \", \"w\": 73, \"h\": 36}, {\"t\": \"ایمان\", \"cls\": \"pill-t \", \"w\": 59, \"h\": 36}, {\"t\": \"\", \"cls\": \"hs-dot on\", \"w\": 8, \"h\": 8}, {\"t\": \"\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"\", \"cls\": \"hs-dot\", \"w\": 7, \"h\": 7}, {\"t\": \"\", \"cl",
+  "defect": ""
+ },
+ {
+  "item": "12-emoji-desktop",
+  "status": "CHECK",
+  "evidence": "emoji nodes: [{\"t\": \"♪♡︎MAͥINͣAͫ ࿐\", \"cls\": \"t\"}, {\"t\": \"♡☽Oσяνє Gσωɗα☾\", \"cls\": \"t\"}, {\"t\": \"Away Games ⛹🏾‍♂️\", \"cls\": \"n\"}, {\"t\": \"☀️ GrandRising ☀️\", \"cls\": \"n\"}, {\"t\": \"🌴WELCOME TO FLAWDA🌴\", \"cls\": \"n\"}, {\"t\": \"BEYOND LOVE 🤍\", \"cls\": \"n\"}, {\"t\": \"🏛️Dr. Dopamine’s Pantheon of \", \"cls\": \"n\"}, {\"t\": \"♪\", \"cls\": \"av-fbk\"}, {\"t\": \"♪♡︎MAͥINͣAͫ ࿐\", \"cls\": \"t\"}, {\"t\": \"♡\", \"cls\": \"av-fbk\"}, {\"t\": \"♡☽Oσяνє Gσωɗα☾\",",
+  "defect": ""
+ },
+ {
+  "item": "8-dates-desktop",
+  "status": "CHECK",
+  "evidence": "dates: {\"gregorian\": [], \"jalaliCount\": 7}",
+  "defect": ""
+ },
+ {
+  "item": "7-rt-desktop",
+  "status": "CHECK",
+  "evidence": "rt pill: {\"cls\": \"rt-state off\", \"opacity\": \"0.92\", \"pointerEvents\": \"none\"}",
+  "defect": ""
+ },
+ {
+  "item": "3-home-links-desktop",
+  "status": "CHECK",
+  "evidence": "see-all links: [{\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین‹\", \"href\": \"\", \"onclick\": \"\"}, {\"t\": \"همه را ببین\", \"href\": \"\", \"onclick\": \"\"}]",
+  "defect": ""
+ }
+]

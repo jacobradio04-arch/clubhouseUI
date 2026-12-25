@@ -1,0 +1,78 @@
+room_active {"before": {"n": 237, "byEp": {"get_channel": 61, "get_channel_messages": 161, "active_ping": 10, "get_activities": 5}, "mode": "n/a"}, "after": {"n": 4, "byEp": {"get_activities": 4}, "mode": "n/a"}}
+home_active {"before": {"n": 5, "byEp": {"get_activities": 5}, "mode": "n/a"}, "after": {"n": 5, "byEp": {"get_activities": 5}, "mode": "n/a"}}
+home_idle {"before": {"n": 5, "byEp": {"get_activities": 5}, "mode": "n/a"}, "after": {"n": 4, "byEp": {"get_activities": 4}, "mode": "n/a"}}
+room_hidden_tab {"before": {"n": 230, "byEp": {"get_channel_messages": 160, "get_channel": 60, "active_ping": 10}, "mode": "n/a"}, "after": {"n": 230, "byEp": {"get_channel_messages": 160, "get_channel": 60, "active_ping": 10}, "mode": "n/a"}}
+=== SUMMARY ===
+{
+ "room_active": {
+  "before": {
+   "n": 237,
+   "byEp": {
+    "get_channel": 61,
+    "get_channel_messages": 161,
+    "active_ping": 10,
+    "get_activities": 5
+   },
+   "mode": "n/a"
+  },
+  "after": {
+   "n": 4,
+   "byEp": {
+    "get_activities": 4
+   },
+   "mode": "n/a"
+  }
+ },
+ "home_active": {
+  "before": {
+   "n": 5,
+   "byEp": {
+    "get_activities": 5
+   },
+   "mode": "n/a"
+  },
+  "after": {
+   "n": 5,
+   "byEp": {
+    "get_activities": 5
+   },
+   "mode": "n/a"
+  }
+ },
+ "home_idle": {
+  "before": {
+   "n": 5,
+   "byEp": {
+    "get_activities": 5
+   },
+   "mode": "n/a"
+  },
+  "after": {
+   "n": 4,
+   "byEp": {
+    "get_activities": 4
+   },
+   "mode": "n/a"
+  }
+ },
+ "room_hidden_tab": {
+  "before": {
+   "n": 230,
+   "byEp": {
+    "get_channel_messages": 160,
+    "get_channel": 60,
+    "active_ping": 10
+   },
+   "mode": "n/a"
+  },
+  "after": {
+   "n": 230,
+   "byEp": {
+    "get_channel_messages": 160,
+    "get_channel": 60,
+    "active_ping": 10
+   },
+   "mode": "n/a"
+  }
+ }
+}

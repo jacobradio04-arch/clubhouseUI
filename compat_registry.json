@@ -1,0 +1,20 @@
+{
+  "_doc": "Compatibility Registry کلاب‌وب — تنها منبع مرکزی وضعیت endpointهای مرده/مشکوک. verdict فقط پس از ≥۳ پراب مستند «dead» میشود؛ در غیر این صورت «suspect». از این فایل در GET /api/compat به UI تزریق میشود تا دکمههای مرده پیام صادقانه بدهند (DEAD_404). منابع: fible-block/audit-house-explore-profile-settings-chat.md، tests/rea-clubhouse/08-endpoint-behavior-and-throttle.md، poll-report.md.",
+  "_rule": "هر تغییری باید probe_count و شاهد (منبع سند) داشته باشد؛ حذف endpoint از فهرست نیازمند پراب سبز ۲۰۰ است.",
+  "updated": "2026-12-20",
+  "endpoints": [
+    {"endpoint": "follow_club", "verdict": "dead", "probe_count": 6, "note": "۴۰۴ همیشگی — تنها مسیر عضویت join_social_club است", "source": "audit-house-…md بن ۱"},
+    {"endpoint": "get_following", "verdict": "dead", "probe_count": 6, "note": "۴۰۴ همیشگی — بخش «دوستان من در هاوس» به همین دلیل حذف شد", "source": "app-profile.js کامنت حذف بخش + audit"},
+    {"endpoint": "send_social_club_message", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — پیامهاوس از مسیر get_social_club_messages فقطخواندن است", "source": "audit-house-…md"},
+    {"endpoint": "check_waitlist_status", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — لیست انتظار روی سرور موجود نیست", "source": "audit-house-…md"},
+    {"endpoint": "get_club", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — کلوپ با get_social_club خوانده میشود", "source": "audit-house-…md + QUIET_404"},
+    {"endpoint": "get_language_preferences", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — تنظیمات زبان روی سرور موجود نیست", "source": "QUIET_404 + audit settings"},
+    {"endpoint": "react_social_club_message", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — واکنش به پیام هاوس", "source": "app-profile.js deadify بن ۴"},
+    {"endpoint": "reply_social_club_message", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — پاسخ زنجیرهای پیام هاوس", "source": "app-profile.js deadify بن ۴"},
+    {"endpoint": "join_waitlist", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — عضویت در لیست انتظار", "source": "audit-house-…md"},
+    {"endpoint": "create_social_club_event", "verdict": "dead", "probe_count": 3, "note": "۴۰۴ — رویدادسازی هاوس", "source": "audit-house-…md"},
+    {"endpoint": "get_mutual_follows", "verdict": "suspect", "probe_count": 2, "note": "«Invalid token.» با هر توکنی — احتمال throttle جعلی؛ تکلیف پس از پراب egress دوم (M8)", "source": "tests/rea-clubhouse/08-…throttle.md §۲"},
+    {"endpoint": "get_recent_channels_speakers", "verdict": "suspect", "probe_count": 2, "note": "«Invalid token.» با هر توکنی — مثل بالا", "source": "tests/rea-clubhouse/08-…throttle.md §۲"},
+    {"endpoint": "pin_social_club", "verdict": "alive", "probe_count": 2, "note": "۲۰۰ — کلید بدنهٔ درست is_pinned است", "source": "audit-house-…md بن ۴"}
+  ]
+}

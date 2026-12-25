@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" id="meta-tc">
+<script>
+/* دارکمود خودکار با prefers-color-scheme + آپدیت متا theme-color — انتخاب صریح کاربر (ch_theme) مقدم است */
+(function () {
+  var m = document.getElementById("meta-tc");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var set = function (d) { document.documentElement.dataset.theme = d ? "dark" : "light"; if (m) m.setAttribute("content", d ? "#1C1C1E" : "#F2F2F7"); };
+  if (localStorage.getItem("ch_theme")) set(localStorage.getItem("ch_theme") === "dark");
+  else { set(mq.matches); if (mq.addEventListener) mq.addEventListener("change", function (e) { if (!localStorage.getItem("ch_theme")) set(e.matches); }); }
+})();
+</script>
+<title>جیکوب رادیو</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- فونت CDN غیرمسدودکننده: نباید اولین رندر را نگه دارد (کاربر ایران روی jsdelivr کند است) -->
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/style.css?v=202">
+<link rel="stylesheet" href="/polish.css?v=4">
+<link rel="stylesheet" href="/jr-theme.css?v=2">
+<script src="/perf-guard.js?v=202" defer></script>
+<script src="/af-switcher.js?v=202" defer></script>
+<script src="/realtime.js?v=202" defer></script>
+<script src="/hls.min.js" defer></script>
+<script src="/icons.js?v=202" defer></script>
+<script src="/hero-slides.js?v=202" defer></script>
+</head>
+<body>
+<!-- اسکلتون فوری: تا app.js بیاید کاربر صفحهٔ خالی نمیبیند -->
+<div id="app"><div class="topbar"><span class="top-title" style="flex:1">جیکوب رادیو</span></div><div class="page"><div class="card skel"><div class="skel-line w40"></div><div class="skel-line w80"></div><div class="skel-line w60"></div></div><div class="card skel"><div class="skel-line w40"></div><div class="skel-line w80"></div><div class="skel-line w60"></div></div><div class="card skel"><div class="skel-line w40"></div><div class="skel-line w80"></div><div class="skel-line w60"></div></div></div></div>
+<script src="/jalali.js?v=202"></script>
+<script src="/session-guard.js?v=202" defer></script>
+<script src="/session-keepalive.js?v=202" defer></script>
+<script src="/jr-ui.js?v=2" defer></script>
+<script src="/app.js?v=205" defer></script>
+</body>
+</html>

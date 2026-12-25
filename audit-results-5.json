@@ -1,0 +1,44 @@
+[
+ {
+  "item": "2-overlap-precise-mobile",
+  "status": "GREEN",
+  "evidence": "[{\"sel\": \".db-t\", \"dir\": \"rtl\", \"textContentL\": 126, \"textContentR\": 362, \"imgL\": 26, \"imgR\": 98, \"contentOverlap\": false}, {\"sel\": \".db-s\", \"dir\": \"rtl\", \"textContentL\": 126, \"textContentR\": 362, \"imgL\": 26, \"imgR\": 98, \"contentOverlap\": false}]",
+  "defect": ""
+ },
+ {
+  "item": "6-avatar-mobile",
+  "status": "CHECK",
+  "evidence": "{\"cls\": \"top-av\", \"avatarL\": 16, \"w\": 32, \"gapToNearestIcon\": -78}",
+  "defect": ""
+ },
+ {
+  "item": "8-profile2-mobile",
+  "status": "CHECK",
+  "evidence": "{\"line\": null}",
+  "defect": ""
+ },
+ {
+  "item": "2-overlap-precise-desktop",
+  "status": "GREEN",
+  "evidence": "[{\"sel\": \".db-t\", \"dir\": \"rtl\", \"textContentL\": 539, \"textContentR\": 869, \"imgL\": 413, \"imgR\": 505, \"contentOverlap\": false}, {\"sel\": \".db-s\", \"dir\": \"rtl\", \"textContentL\": 539, \"textContentR\": 869, \"imgL\": 413, \"imgR\": 505, \"contentOverlap\": false}]",
+  "defect": ""
+ },
+ {
+  "item": "6-avatar-desktop",
+  "status": "CHECK",
+  "evidence": "{\"cls\": \"top-av\", \"avatarL\": 397, \"w\": 32, \"gapToNearestIcon\": -78}",
+  "defect": ""
+ },
+ {
+  "item": "8-profile2-desktop",
+  "status": "CHECK",
+  "evidence": "{\"line\": null}",
+  "defect": ""
+ },
+ {
+  "item": "11-discovery-endpoint",
+  "status": "CHECK",
+  "evidence": "discovery endpoints requested: {'get_discovery_feed'} | total api calls boot: 11",
+  "defect": ""
+ }
+]

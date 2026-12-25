@@ -1,0 +1,279 @@
+/* PersianClub visual refinement layer — Apple-inspired, Persian-first responsive system. */
+:root {
+  --pc-accent: #5b62e8;
+  --pc-accent-2: #8589ff;
+  --pc-glow: rgba(91, 98, 232, .12);
+  --pc-outline: color-mix(in srgb, var(--blue) 34%, transparent);
+}
+html { scroll-behavior: smooth; }
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(900px 420px at 100% -180px, var(--pc-glow), transparent 68%),
+    var(--bg);
+}
+#app { min-height: 100dvh; }
+.topbar {
+  min-height: 54px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-inline: clamp(14px, 3vw, 24px);
+  border-bottom-color: color-mix(in srgb, var(--sep) 78%, transparent);
+}
+.topbar .top-title { letter-spacing: -.025em; }
+.page {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  padding-inline: clamp(14px, 3vw, 24px);
+}
+.card {
+  border-radius: 20px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-color: color-mix(in srgb, var(--sep) 78%, transparent);
+  box-shadow: var(--sh-card);
+}
+.card:active { transform: scale(.992); }
+.card .t { letter-spacing: -.012em; }
+.btn, .lg-go {
+  min-height: 46px;
+  border-radius: 15px;
+  font-weight: 750;
+  letter-spacing: -.012em;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.btn.gray { box-shadow: none; }
+.btn:disabled, button:disabled { cursor: not-allowed; opacity: .48; }
+input, textarea, select {
+  border-radius: 13px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px var(--pc-outline);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.pills { scroll-padding-inline: 12px; }
+.pill-t { min-height: 42px; }
+.tabbar {
+  padding: 6px 7px;
+  border-radius: 25px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.15), 0 2px 8px rgba(0,0,0,.07);
+}
+.tab { min-height: 50px; border-radius: 18px; }
+.tab.on { background: color-mix(in srgb, var(--blue) 10%, transparent); }
+.tab.on .tab-ic { transform: translateY(-1px) scale(1.06); }
+.skel, .skel-card {
+  background-image: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--label) 7%, transparent) 38%, transparent 58%);
+  background-size: 220% 100%;
+  animation: pcShimmer 1.5s ease-in-out infinite;
+}
+@keyframes pcShimmer { to { background-position-x: -220%; } }
+img { max-width: 100%; }
+[dir="ltr"], [dir="auto"] { unicode-bidi: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-1px); box-shadow: var(--sh-card-hover); }
+  .btn:hover { filter: brightness(1.035); }
+}
+@media (min-width: 900px) {
+  .page { padding-top: 20px; }
+  .card { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ── Persian-first visual system ───────────────────────────────────── */
+:root {
+  --pc-radius-card: 22px;
+  --pc-radius-control: 15px;
+  --pc-shadow-soft: 0 8px 28px rgba(20, 24, 38, .055), 0 1px 3px rgba(20, 24, 38, .035);
+  --pc-shadow-float: 0 18px 48px rgba(15, 20, 35, .14), 0 3px 10px rgba(15, 20, 35, .06);
+  --pc-surface-glass: color-mix(in srgb, var(--card) 84%, transparent);
+}
+html { -webkit-text-size-adjust: 100%; }
+body { font-feature-settings: "ss01" on; }
+button, input, textarea, select { font: inherit; }
+button { touch-action: manipulation; }
+::selection { background: color-mix(in srgb, var(--blue) 22%, transparent); color: var(--label); }
+
+/* App shell: preserve the mobile-native rhythm while giving desktop a calmer frame. */
+#app {
+  max-width: 560px;
+  border-inline: 1px solid color-mix(in srgb, var(--sep) 55%, transparent);
+  box-shadow: 0 0 72px rgba(15, 20, 35, .075);
+}
+.topbar {
+  min-height: 60px;
+  padding-inline: 16px;
+  background: var(--pc-surface-glass);
+  backdrop-filter: blur(26px) saturate(1.7);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+}
+.topbar .top-title { font-size: 17px; font-weight: 800; }
+.top-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fill) 78%, transparent);
+  transition: background .18s ease, transform .18s ease;
+}
+.top-ic:active { transform: scale(.94); }
+.page { padding-inline: clamp(14px, 3.5vw, 20px); }
+.sec-h {
+  margin: 20px 3px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sec);
+}
+.card {
+  border-radius: var(--pc-radius-card);
+  padding: 15px;
+  box-shadow: var(--pc-shadow-soft);
+  border-color: color-mix(in srgb, var(--sep) 72%, transparent);
+}
+.card .t { font-size: 14.5px; line-height: 1.65; }
+.card .s { line-height: 1.8; }
+.card-room { padding: 15px; }
+.btn, .lg-go, .join-btn {
+  min-height: 46px;
+  border-radius: var(--pc-radius-control);
+  font-weight: 800;
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), filter .16s ease, box-shadow .16s ease;
+}
+.btn:active, .lg-go:active, .join-btn:active { transform: scale(.975); }
+input, textarea, select {
+  min-height: 44px;
+  border-radius: var(--pc-radius-control);
+  background-color: color-mix(in srgb, var(--card2) 48%, var(--card));
+}
+input::placeholder, textarea::placeholder { color: var(--ter); opacity: .9; }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 17%, transparent);
+}
+.tabbar {
+  width: min(calc(100vw - 28px), 456px);
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--sep) 70%, transparent);
+  background: color-mix(in srgb, var(--bar) 88%, transparent);
+}
+.tab { min-height: 52px; border-radius: 19px; }
+.tab.on { color: var(--blue); }
+.tab.on .tab-ic { transform: translateY(-2px); }
+
+/* Login: a focused, premium surface with clear hierarchy and comfortable fields. */
+.lg {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding-inline: 8px;
+  min-height: 100dvh;
+  justify-content: center;
+}
+.lg-hero { padding: clamp(30px, 7vh, 58px) 20px 24px; }
+.lg-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--hero-b) 24%, transparent), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.lg-name { font-size: 27px; letter-spacing: 0; }
+.lg-tag { font-size: 13.5px; line-height: 1.9; }
+.lg-card {
+  width: min(calc(100% - 32px), 430px);
+  margin: 8px auto 0;
+  padding: 16px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow: var(--pc-shadow-float);
+}
+.lg-seg { border-radius: 14px; padding: 4px; }
+.lg-seg-btn { min-height: 44px; border-radius: 11px; }
+.lg input {
+  border: 1px solid color-mix(in srgb, var(--sep) 78%, transparent);
+  background: color-mix(in srgb, var(--card2) 42%, var(--card));
+  border-radius: 14px;
+}
+.lg-cc { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--sep) 65%, transparent); }
+.lg-go {
+  min-height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 88%, #5267e8), var(--blue));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--blue) 22%, transparent);
+}
+.lg-msg {
+  width: min(calc(100% - 32px), 430px);
+  margin: 0 auto 10px;
+}
+.lg-alt { margin-top: 16px; }
+.lg-foot { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+
+/* Room and live surfaces: keep controls readable during long sessions. */
+.room-dock {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  border: 1px solid color-mix(in srgb, var(--sep) 72%, transparent);
+  border-radius: 24px 24px 0 0;
+  background: color-mix(in srgb, var(--bar) 92%, transparent);
+  box-shadow: 0 -12px 34px rgba(0,0,0,.10);
+}
+.rd-act { min-height: 48px; border-radius: 15px; }
+.rd-leave { min-height: 50px; border-radius: 17px; }
+.sheet, .nt-modal, .as-group { box-shadow: var(--pc-shadow-float); }
+.note { line-height: 1.9; }
+.toast {
+  width: max-content;
+  max-width: min(88vw, 440px);
+  line-height: 1.65;
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Mixed Persian / Latin content must remain legible and directionally stable. */
+[dir="ltr"], [dir="auto"], .diagbox, code, pre, .mono {
+  unicode-bidi: isolate;
+}
+input[type="tel"], input[inputmode="numeric"], input[inputmode="decimal"] {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 700px) {
+  body { padding-block: 18px; }
+  #app {
+    min-height: calc(100dvh - 36px);
+    border-radius: 30px;
+  }
+  .lg { min-height: calc(100dvh - 36px); }
+}
+@media (max-width: 380px) {
+  .lg-hero { padding-top: 28px; }
+  .lg-card { width: calc(100% - 24px); padding: 13px; }
+  .lg-alt { gap: 1px; }
+  .lg-link { font-size: 12px; padding-inline: 4px; }
+}
+@media (prefers-contrast: more) {
+  .card, .lg-card, .set-card { border-color: var(--sec); }
+  .lg-hint, .card .s { color: var(--sec); }
+}
+/* ── یکپارچهسازی سیستم شیت/مودال/توست در همه صفحات (فرمان کارفرما ۱۵۴۴):
+   شیتهای ویژه (کارما/درآمد) دقیقاً روی همان اندازههای .sheet سراسری بنشینند؛
+   یک منبع حقیقت برای زاویه، عرض، انیمیشن و توست — هیچ صفحهٔ بیرون از سیستم نیست ── */
+.earn-sheet, .km-sheet { max-width: 480px; }
+.km-head { border-radius: 22px 22px 0 0; }
+.km-body { border-radius: 26px 26px 0 0; }
+.earn-sheet .btn, .km-sheet .btn { border-radius: 14px; font-weight: 800; }
+/* توست و مودال هم یک جا: همهٔ توستها از متغیرهای تم میخوانند */
+.toast { background: var(--card2, #1c1c1e); color: var(--text, #fff); border: 1px solid var(--sec, #333); }
+/* رفرش UI حرفهایتر: سایهٔ لطیف + تیزترشدن شیتها */
+.sheet, .as-sheet, .earn-sheet, .km-sheet { box-shadow: 0 -12px 40px rgba(0,0,0,.28); }

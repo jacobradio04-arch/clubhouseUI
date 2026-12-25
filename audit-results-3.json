@@ -1,0 +1,50 @@
+[
+ {
+  "item": "3-home-7",
+  "status": "CHECK",
+  "evidence": "{\"rcs\": 1, \"pinned\": 6, \"houses\": 0, \"sched\": 0, \"feedCards\": 1}",
+  "defect": ""
+ },
+ {
+  "item": "10-room-open",
+  "status": "CHECK",
+  "evidence": "{\"topic\": \"گفتمان دیماه (از هواپیمای اوکراینی تا ۱۸-۱۹ و جنگ رمضان)بازگشت\\n    \\n      \\n        \\n          گفتمان\", \"hasStage\": true, \"hasChat\": true, \"hasFoot\": 149}",
+  "defect": ""
+ },
+ {
+  "item": "3-topCreatorsAll-wait12",
+  "status": "CHECK",
+  "evidence": "{\"cards\": 0, \"rows\": 3, \"countEl\": \"مجموع ۳ نفر — نمایش ۳ نفر\", \"more\": false, \"skel\": 0}",
+  "defect": ""
+ },
+ {
+  "item": "3-popularHousesAll-wait12",
+  "status": "CHECK",
+  "evidence": "{\"cards\": 0, \"rows\": 5, \"countEl\": \"همهٔ هاوسها — ۵ مورد\", \"more\": false, \"skel\": 0}",
+  "defect": ""
+ },
+ {
+  "item": "3-liveSpeakersAll-wait12",
+  "status": "CHECK",
+  "evidence": "{\"cards\": 0, \"rows\": 20, \"countEl\": \"مجموع ۷۷ گویندهٔ زندهٔ جهانی\", \"more\": true, \"skel\": 0}",
+  "defect": ""
+ },
+ {
+  "item": "3-liveRoomsAll-wait12",
+  "status": "CHECK",
+  "evidence": "{\"cards\": 0, \"rows\": 0, \"countEl\": \"مجموع ۰ اتاق زندهٔ همین حالا\", \"more\": false, \"skel\": 0}",
+  "defect": ""
+ },
+ {
+  "item": "7-rt-long",
+  "status": "CHECK",
+  "evidence": "[{\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}, {\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}, {\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}, {\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}, {\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}, {\"cls\": \"rt-state off\", \"op\": \"0.92\", \"txt\": \"polling\"}]",
+  "defect": ""
+ },
+ {
+  "item": "5-follow-btns",
+  "status": "CHECK",
+  "evidence": "[{\"t\": \"دنبالشده\", \"cls\": \"mini fb-follow \"}, {\"t\": \"دنبالشده\", \"cls\": \"mini fb-follow \"}, {\"t\": \"دنبالشده\", \"cls\": \"mini fb-follow \"}]",
+  "defect": ""
+ }
+]

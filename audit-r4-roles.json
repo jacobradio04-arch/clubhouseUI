@@ -1,0 +1,378 @@
+{
+ "findings": [
+  {
+   "role": "mod",
+   "item": "dock sizes ≥44px",
+   "ok": true,
+   "detail": "{\"b-mute\": [50, 49], \"b-hand\": [50, 49], \"b-react\": [53, 49], \"b-mod\": [57, 49], \"b-leave\": [87, 48]}"
+  },
+  {
+   "role": "mod",
+   "item": "دکمهٔ مدیر فقط برای نقش مدیر",
+   "ok": true,
+   "detail": "[\"b-mute\", \"b-hand\", \"b-react\", \"b-mod\", \"b-leave\"]"
+  },
+  {
+   "role": "mod",
+   "item": "میک شنونده حالت غیرفعال صادقانه",
+   "ok": true,
+   "detail": "rd-dim=False"
+  },
+  {
+   "role": "mod",
+   "item": "قطع صدا: کلاس rd-off + توست فارسی",
+   "ok": true,
+   "detail": "off=True toast='صدای اتاق قطع شد'"
+  },
+  {
+   "role": "mod",
+   "item": "دست بالا: حالت rd-hand-up",
+   "ok": true,
+   "detail": "rd-hand-up=True"
+  },
+  {
+   "role": "mod",
+   "item": "صف دست: ردیف «دست تو» جدا از دیگران",
+   "ok": true,
+   "detail": "شنونده یک دعوت به صحنه رد کردن خودم — دست تو بالاست، منتظر دعوت مدیر"
+  },
+  {
+   "role": "mod",
+   "item": "شیت ریاکشن: ۴ گزینهٔ سرور",
+   "ok": true,
+   "detail": "count=4"
+  },
+  {
+   "role": "mod",
+   "item": "emoji_reaction POST {channel, emoji}",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "mod",
+   "item": "ریاکشن شناور روی صحنه",
+   "ok": true,
+   "detail": "float=1"
+  },
+  {
+   "role": "mod",
+   "item": "شیت اطلاعات: تاپیک + شمارش واقعی",
+   "ok": true,
+   "detail": "'اتاق آزمون سه نقش' '۳ روی صحنه · ۲ شنونده · میزبان: میزبان اتاق'"
+  },
+  {
+   "role": "mod",
+   "item": "کپی دعوت: توست فارسی",
+   "ok": true,
+   "detail": "'متن دعوت کپی شد'"
+  },
+  {
+   "role": "mod",
+   "item": "شیت دعوت: فرد واقعی از سرور",
+   "ok": true,
+   "detail": "دعوت دوستان به اتاق د دوست آزمون fr1 دعوت بستن"
+  },
+  {
+   "role": "mod",
+   "item": "نظرسنجی: سوال + گزینهها از سرور",
+   "ok": true,
+   "detail": "سوال آزمون نظرسنجی ۹ رأی گزینهٔ الف — ۷۸٪ (۷ رأی) گزینهٔ ب — ۲۲٪ (۲ رأی)"
+  },
+  {
+   "role": "mod",
+   "item": "گزینهٔ نظرسنجی لمس ≥44px",
+   "ok": true,
+   "detail": "[362, 53]"
+  },
+  {
+   "role": "mod",
+   "item": "شمارندهٔ پیام واقعی (۲۷)",
+   "ok": true,
+   "detail": "'۲۷ پیام'"
+  },
+  {
+   "role": "mod",
+   "item": "شمارندهٔ تماشاچیها درست برای نقش",
+   "ok": true,
+   "detail": "'۲ نفر'"
+  },
+  {
+   "role": "mod",
+   "item": "فید چت رندر شد",
+   "ok": true,
+   "detail": "rows=6"
+  },
+  {
+   "role": "mod",
+   "item": "پنل مدیر: همهٔ ۹ ردیف حاضر",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "role": "mod",
+   "item": "گرید سریع مدیر ≥44px",
+   "ok": true,
+   "detail": "[[\"rm-q-promote\", 174, 70], [\"rm-q-block\", 174, 70], [\"rm-q-chatoff\", 174, 70], [\"rm-q-invite\", 174, 70]]"
+  },
+  {
+   "role": "mod",
+   "item": "فرم ساخت نظرسنجی باز شد",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "mod",
+   "item": "create_channel_user_poll از فرم میزبان",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "mod",
+   "item": "دکمهٔ خروج ≥44px",
+   "ok": true,
+   "detail": "[87, 48]"
+  },
+  {
+   "role": "spk",
+   "item": "dock sizes ≥44px",
+   "ok": true,
+   "detail": "{\"b-mute\": [50, 49], \"b-hand\": [50, 49], \"b-react\": [53, 49], \"b-leave\": [87, 48]}"
+  },
+  {
+   "role": "spk",
+   "item": "دکمهٔ مدیر فقط برای نقش مدیر",
+   "ok": true,
+   "detail": "[\"b-mute\", \"b-hand\", \"b-react\", \"b-leave\"]"
+  },
+  {
+   "role": "spk",
+   "item": "میک شنونده حالت غیرفعال صادقانه",
+   "ok": true,
+   "detail": "rd-dim=False"
+  },
+  {
+   "role": "spk",
+   "item": "قطع صدا: کلاس rd-off + توست فارسی",
+   "ok": true,
+   "detail": "off=True toast='صدای اتاق قطع شد'"
+  },
+  {
+   "role": "spk",
+   "item": "دست بالا: حالت rd-hand-up",
+   "ok": true,
+   "detail": "rd-hand-up=True"
+  },
+  {
+   "role": "spk",
+   "item": "صف دست: ردیف «دست تو» جدا از دیگران",
+   "ok": true,
+   "detail": "شنونده یک دعوت به صحنه خودم — دست تو بالاست، منتظر دعوت مدیر"
+  },
+  {
+   "role": "spk",
+   "item": "شیت ریاکشن: ۴ گزینهٔ سرور",
+   "ok": true,
+   "detail": "count=4"
+  },
+  {
+   "role": "spk",
+   "item": "emoji_reaction POST {channel, emoji}",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "spk",
+   "item": "ریاکشن شناور روی صحنه",
+   "ok": true,
+   "detail": "float=1"
+  },
+  {
+   "role": "spk",
+   "item": "شیت اطلاعات: تاپیک + شمارش واقعی",
+   "ok": true,
+   "detail": "'اتاق آزمون سه نقش' '۳ روی صحنه · ۲ شنونده · میزبان: میزبان اتاق'"
+  },
+  {
+   "role": "spk",
+   "item": "کپی دعوت: توست فارسی",
+   "ok": true,
+   "detail": "'متن دعوت کپی شد'"
+  },
+  {
+   "role": "spk",
+   "item": "شیت دعوت: فرد واقعی از سرور",
+   "ok": true,
+   "detail": "دعوت دوستان به اتاق د دوست آزمون fr1 دعوت بستن"
+  },
+  {
+   "role": "spk",
+   "item": "نظرسنجی: سوال + گزینهها از سرور",
+   "ok": true,
+   "detail": "سوال آزمون نظرسنجی ۹ رأی گزینهٔ الف — ۷۸٪ (۷ رأی) گزینهٔ ب — ۲۲٪ (۲ رأی)"
+  },
+  {
+   "role": "spk",
+   "item": "گزینهٔ نظرسنجی لمس ≥44px",
+   "ok": true,
+   "detail": "[362, 53]"
+  },
+  {
+   "role": "spk",
+   "item": "شمارندهٔ پیام واقعی (۲۷)",
+   "ok": true,
+   "detail": "'۲۷ پیام'"
+  },
+  {
+   "role": "spk",
+   "item": "شمارندهٔ تماشاچیها درست برای نقش",
+   "ok": true,
+   "detail": "'۲ نفر'"
+  },
+  {
+   "role": "spk",
+   "item": "فید چت رندر شد",
+   "ok": true,
+   "detail": "rows=6"
+  },
+  {
+   "role": "spk",
+   "item": "دکمهٔ خروج ≥44px",
+   "ok": true,
+   "detail": "[87, 48]"
+  },
+  {
+   "role": "lis",
+   "item": "dock sizes ≥44px",
+   "ok": true,
+   "detail": "{\"b-mute\": [50, 49], \"b-hand\": [50, 49], \"b-react\": [53, 49], \"b-leave\": [87, 48]}"
+  },
+  {
+   "role": "lis",
+   "item": "دکمهٔ مدیر فقط برای نقش مدیر",
+   "ok": true,
+   "detail": "[\"b-mute\", \"b-hand\", \"b-react\", \"b-leave\"]"
+  },
+  {
+   "role": "lis",
+   "item": "میک شنونده حالت غیرفعال صادقانه",
+   "ok": true,
+   "detail": "rd-dim=True"
+  },
+  {
+   "role": "lis",
+   "item": "شنونده: لمس میک توست راهنمای فارسی",
+   "ok": true,
+   "detail": "'میکروفون برای شنونده فعال نیست — دستت را بالا ببر تا مدیر تو را روی صحنه بیاورد'"
+  },
+  {
+   "role": "lis",
+   "item": "دست بالا: حالت rd-hand-up",
+   "ok": true,
+   "detail": "rd-hand-up=True"
+  },
+  {
+   "role": "lis",
+   "item": "صف دست: ردیف «دست تو» جدا از دیگران",
+   "ok": true,
+   "detail": "شنونده یک دعوت به صحنه خودم — دست تو بالاست، منتظر دعوت مدیر"
+  },
+  {
+   "role": "lis",
+   "item": "شیت ریاکشن: ۴ گزینهٔ سرور",
+   "ok": true,
+   "detail": "count=4"
+  },
+  {
+   "role": "lis",
+   "item": "emoji_reaction POST {channel, emoji}",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "lis",
+   "item": "ریاکشن شناور روی صحنه",
+   "ok": true,
+   "detail": "float=1"
+  },
+  {
+   "role": "lis",
+   "item": "شیت اطلاعات: تاپیک + شمارش واقعی",
+   "ok": true,
+   "detail": "'اتاق آزمون سه نقش' '۲ روی صحنه · ۳ شنونده · میزبان: میزبان اتاق'"
+  },
+  {
+   "role": "lis",
+   "item": "کپی دعوت: توست فارسی",
+   "ok": true,
+   "detail": "'متن دعوت کپی شد'"
+  },
+  {
+   "role": "lis",
+   "item": "شیت دعوت: فرد واقعی از سرور",
+   "ok": true,
+   "detail": "دعوت دوستان به اتاق د دوست آزمون fr1 دعوت بستن"
+  },
+  {
+   "role": "lis",
+   "item": "نظرسنجی: سوال + گزینهها از سرور",
+   "ok": true,
+   "detail": "سوال آزمون نظرسنجی ۹ رأی گزینهٔ الف — ۷۸٪ (۷ رأی) گزینهٔ ب — ۲۲٪ (۲ رأی)"
+  },
+  {
+   "role": "lis",
+   "item": "گزینهٔ نظرسنجی لمس ≥44px",
+   "ok": true,
+   "detail": "[362, 53]"
+  },
+  {
+   "role": "lis",
+   "item": "شمارندهٔ پیام واقعی (۲۷)",
+   "ok": true,
+   "detail": "'۲۷ پیام'"
+  },
+  {
+   "role": "lis",
+   "item": "شمارندهٔ تماشاچیها درست برای نقش",
+   "ok": true,
+   "detail": "'۳ نفر'"
+  },
+  {
+   "role": "lis",
+   "item": "فید چت رندر شد",
+   "ok": true,
+   "detail": "rows=6"
+  },
+  {
+   "role": "lis",
+   "item": "دکمهٔ خروج ≥44px",
+   "ok": true,
+   "detail": "[87, 48]"
+  }
+ ],
+ "shots": [
+  "r4_mod_dock.png",
+  "r4_mod_hand_up.png",
+  "r4_mod_reaction_sheet.png",
+  "r4_mod_info_sheet.png",
+  "r4_mod_invite_sheet.png",
+  "r4_mod_poll.png",
+  "r4_mod_chat.png",
+  "r4_mod_mod_panel.png",
+  "r4_mod_poll_form.png",
+  "r4_spk_dock.png",
+  "r4_spk_hand_up.png",
+  "r4_spk_reaction_sheet.png",
+  "r4_spk_info_sheet.png",
+  "r4_spk_invite_sheet.png",
+  "r4_spk_poll.png",
+  "r4_spk_chat.png",
+  "r4_lis_dock.png",
+  "r4_lis_hand_up.png",
+  "r4_lis_reaction_sheet.png",
+  "r4_lis_info_sheet.png",
+  "r4_lis_invite_sheet.png",
+  "r4_lis_poll.png",
+  "r4_lis_chat.png"
+ ],
+ "pageerrors": []
+}

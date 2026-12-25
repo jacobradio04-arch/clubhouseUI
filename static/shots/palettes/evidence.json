@@ -1,0 +1,55 @@
+{
+ "home_a_mobile": {
+  "palette": "a",
+  "hs_slides": 5,
+  "hs_rendered": true,
+  "hs_dots": 5,
+  "disc_banner": "Let's Talk In English",
+  "rcs_cards": 12,
+  "rcs_live": 12,
+  "ev_cards": 0,
+  "feed_widgets": 0
+ },
+ "switch_b": {
+  "clicked": true,
+  "palette": "b",
+  "blue": "#0ABF7E"
+ },
+ "switch_c": {
+  "clicked": true,
+  "palette": "c",
+  "blue": "#6B4EFF"
+ },
+ "switch_a": {
+  "clicked": true,
+  "palette": "a",
+  "blue": "#007AFF"
+ },
+ "dark_a": {
+  "palette": "a",
+  "theme": "dark",
+  "blue": "#0A84FF"
+ },
+ "dark_b": {
+  "palette": "b",
+  "theme": "dark",
+  "blue": "#12C98C"
+ },
+ "dark_c": {
+  "palette": "c",
+  "theme": "dark",
+  "blue": "#8E7BFF"
+ },
+ "home_c_mobile": {
+  "palette": "c",
+  "hs": true,
+  "rcs": 12,
+  "banner": true
+ },
+ "desktop_a": {
+  "palette": "c",
+  "hs": true,
+  "rcs": 12,
+  "banner": true
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "checks": [
+  {
+   "name": "شنوندهٔ بدون دعوت: دکمهٔ میک در داک ندارد",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "دکمهٔ میک تازه با حالت «میک بسته» (قرمز) ساخته شد",
+   "ok": true,
+   "detail": {
+    "exists": true,
+    "cls": "rd-act rd-mic-off",
+    "lbl": "میک بسته"
+   }
+  },
+  {
+   "name": "promoteMicToHost: setClientRole(\"host\") روی آگورا",
+   "ok": true,
+   "detail": [
+    [
+     "role",
+     "host"
+    ],
+    [
+     "createMic"
+    ],
+    [
+     "publish",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "promoteMicToHost: createMicrophoneAudioTrack + publish میک",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "پیل هدر: «میکروفون: باز»",
+   "ok": true,
+   "detail": "میکروفون: باز"
+  },
+  {
+   "name": "دکمهٔ داک حالت باز (سبز + موج)",
+   "ok": true,
+   "detail": "rd-act rd-mic-on"
+  },
+  {
+   "name": "نوار وضعیت: میکروفون باز",
+   "ok": true,
+   "detail": "میکروفون: باز — هر ۵ ثانیه"
+  },
+  {
+   "name": "کارت خود کاربر: نشانگر میکباز سبز",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "میک خاموش: پیل «میکروفون: بسته» + دکمهٔ قرمز خطخورده",
+   "ok": true,
+   "detail": {
+    "pill": "میکروفون: بسته",
+    "cls": "rd-act rd-mic-off",
+    "card": true,
+    "stat": "میکروفون: بسته — صدای بقیه وصل است",
+    "t": [
+     "میک بسته شد"
+    ]
+   }
+  },
+  {
+   "name": "میک خاموش: نشانگر میکبسته روی کارت خودم",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "میک خاموش: توست «میک بسته شد»",
+   "ok": true,
+   "detail": [
+    "میک بسته شد"
+   ]
+  },
+  {
+   "name": "میک خاموش: نوار وضعیت «میکروفون: بسته»",
+   "ok": true,
+   "detail": "میکروفون: بسته — صدای بقیه وصل است"
+  },
+  {
+   "name": "میک روشن دوباره: پیل باز + توست «میک باز شد»",
+   "ok": true,
+   "detail": {
+    "pill": "میکروفون: باز",
+    "cls": "rd-act rd-mic-on",
+    "card": true,
+    "t": [
+     "میک بسته شد",
+     "میک باز شد"
+    ]
+   }
+  },
+  {
+   "name": "نشانهٔ ✋ روی کارت کاربر دستبلند (مدیر میبیند)",
+   "ok": true,
+   "detail": {
+    "h888": true,
+    "h777": true
+   }
+  },
+  {
+   "name": "پذیرش دعوت: become_speaker → نقش آگورا host",
+   "ok": true,
+   "detail": [
+    [
+     "role",
+     "host"
+    ],
+    [
+     "publish",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "پذیرش دعوت: میک منتشر شد",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "پذیرش دعوت: پیل «میکروفون: باز» + دکمهٔ میک در داک",
+   "ok": true,
+   "detail": "میکروفون: باز"
+  },
+  {
+   "name": "رندر واقعی اتاق: دکمهٔ میک در داک (گوینده)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "دکمهٔ میک حالت باز (سبز + موج)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "اندازگر صدا: ۳۰ دندانه زیر داک",
+   "ok": true,
+   "detail": 30
+  },
+  {
+   "name": "میک باز: اندازگر سبز با موج (ارتفاع لحظهای)",
+   "ok": true,
+   "detail": {
+    "offCls": false,
+    "h": "18px",
+    "micBtnExists": true,
+    "micBtnOn": true
+   }
+  },
+  {
+   "name": "میک بسته: اندازگر قرمز ثابت",
+   "ok": true,
+   "detail": {
+    "offCls": true,
+    "h": "3px"
+   }
+  },
+  {
+   "name": "دکمهٔ «صدا» آیکن اسپیکر دارد (متمایز از میک)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "سخنران صحنه: نشانگر میکباز سبز",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "سخنران بیصدا: نشانگر میکبسته قرمز",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "پایین آوردن از صحنه: unpublish میک + حذف دکمه/پیل",
+   "ok": true,
+   "detail": {
+    "sp": false,
+    "pub": false,
+    "calls": [
+     [
+      "unpublish",
+      1
+     ]
+    ],
+    "pill": false,
+    "micBtn": false
+   }
+  }
+ ],
+ "screenshot": "shots/mic-speaker-activation.png"
+}

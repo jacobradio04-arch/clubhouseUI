@@ -1,0 +1,649 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59016)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 963, in do_POST
+    return self._proxy(ep, None, "GET")
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59026)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 963, in do_POST
+    return self._proxy(ep, None, "GET")
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59054)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 622, in do_GET
+    if self.path.startswith("/api/"):
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59042)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 963, in do_POST
+    return self._proxy(ep, None, "GET")
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59064)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 622, in do_GET
+    if self.path.startswith("/api/"):
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59092)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 1060, in _proxy
+    self.end_headers()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 963, in do_POST
+    return self._proxy(ep, None, "GET")
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1116, in _proxy
+    except Exception: pass
+                           
+  File "/root/ch-web-live/server.py", line 377, in end_headers
+    self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49926)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 916, in do_POST
+    if ln <= 0 or ln > RPDL_MAX_BODY:
+                       ^^^^^^^^^^^^^
+NameError: name 'RPDL_MAX_BODY' is not defined
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50498)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 916, in do_POST
+    if ln <= 0 or ln > RPDL_MAX_BODY:
+                       ^^^^^^^^^^^^^
+NameError: name 'RPDL_MAX_BODY' is not defined
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 47738)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 916, in do_POST
+    if ln <= 0 or ln > RPDL_MAX_BODY:
+                       ^^^^^^^^^^^^^
+NameError: name 'RPDL_MAX_BODY' is not defined
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46776)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 595, in do_GET
+    # نرمالسازی /ra/: مشتری گاهی URL کامل میفرستد (بعد از /ra/) — فقط مسیر پس از دامنهٔ ریپلی معتبر است
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 598, in do_GET
+    raw = re.sub(r"^https?:/+[^/]+/", "", raw) if raw.startswith("http") else raw
+                                                                                  
+  File "/root/ch-web-live/server.py", line 408, in end_headers
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39498)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 595, in do_GET
+    # نرمالسازی /ra/: مشتری گاهی URL کامل میفرستد (بعد از /ra/) — فقط مسیر پس از دامنهٔ ریپلی معتبر است
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 598, in do_GET
+    raw = re.sub(r"^https?:/+[^/]+/", "", raw) if raw.startswith("http") else raw
+                                                                                  
+  File "/root/ch-web-live/server.py", line 408, in end_headers
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45902)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1632, in do_POST
+    code_a, payload_a = _archive_enqueue(body_a)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 405, in _archive_enqueue
+    item = {"id": _uuid.uuid4().hex[:16], "channel": ch, "uuid_key": uk,
+                  ^^^^^
+NameError: name '_uuid' is not defined. Did you mean: 'uuid'? Or did you forget to import '_uuid'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45906)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1632, in do_POST
+    code_a, payload_a = _archive_enqueue(body_a)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 405, in _archive_enqueue
+    item = {"id": _uuid.uuid4().hex[:16], "channel": ch, "uuid_key": uk,
+                  ^^^^^
+NameError: name '_uuid' is not defined. Did you mean: 'uuid'? Or did you forget to import '_uuid'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45930)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1632, in do_POST
+    code_a, payload_a = _archive_enqueue(body_a)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 405, in _archive_enqueue
+    item = {"id": _uuid.uuid4().hex[:16], "channel": ch, "uuid_key": uk,
+                  ^^^^^
+NameError: name '_uuid' is not defined. Did you mean: 'uuid'? Or did you forget to import '_uuid'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46526)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1978, in do_POST
+    return self._proxy(ep, body, "POST")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50130)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1978, in do_POST
+    return self._proxy(ep, body, "POST")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50132)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1333, in do_GET
+    return self._proxy(self.path[5:], None, "GET")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 47494)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1333, in do_GET
+    return self._proxy(self.path[5:], None, "GET")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50724)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1333, in do_GET
+    return self._proxy(self.path[5:], None, "GET")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45290)
+Traceback (most recent call last):
+  File "/root/ch-web-live/server.py", line 2094, in _proxy
+    self.wfile.write(raw)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/root/ch-web-live/server.py", line 1978, in do_POST
+    return self._proxy(ep, body, "POST")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 2151, in _proxy
+    self.send_response(502); self.send_header("Content-Type", "application/json; charset=utf-8"); self._cors(); self.end_headers()
+                                                                                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/ch-web-live/server.py", line 1007, in end_headers
+    super().end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

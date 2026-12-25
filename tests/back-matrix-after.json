@@ -1,0 +1,279 @@
+{
+ "tag": "after",
+ "rows": [
+  {
+   "screen": "home",
+   "boot": null,
+   "cur": "homeScreen",
+   "backBtn": null,
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackErr": "Page.evaluate: Execution context was destroyed, most likely because of a navigation."
+  },
+  {
+   "screen": "explore",
+   "boot": null,
+   "cur": "exploreScreen",
+   "backBtn": null,
+   "histDepthBefore": 3,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "search_people",
+   "boot": null,
+   "cur": null,
+   "backBtn": null,
+   "histDepthBefore": 3,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackErr": "Page.evaluate: Execution context was destroyed, most likely because of a navigation."
+  },
+  {
+   "screen": "notifications",
+   "boot": null,
+   "cur": "notificationsScreen",
+   "backBtn": null,
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "chats",
+   "boot": null,
+   "cur": "chatsScreen",
+   "backBtn": null,
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "friends",
+   "boot": null,
+   "cur": "friendsScreen",
+   "backBtn": null,
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "replays",
+   "boot": null,
+   "cur": "replaysScreen",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "myClubs",
+   "boot": null,
+   "cur": "myClubsScreen",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "events",
+   "boot": null,
+   "cur": "eventsScreen",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "liveRoomsAll",
+   "boot": null,
+   "cur": "liveRoomsAll",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "popularHousesAll",
+   "boot": null,
+   "cur": "popularHousesAll",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "settings",
+   "boot": null,
+   "cur": null,
+   "backBtn": null,
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "accountSettings",
+   "boot": null,
+   "cur": "accountSettings",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "privacy",
+   "boot": null,
+   "cur": "setSubShell",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "lang",
+   "boot": null,
+   "cur": "setSubShell",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "about",
+   "boot": null,
+   "cur": "setSubShell",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":1}"
+  },
+  {
+   "screen": "profile_me",
+   "boot": null,
+   "cur": "profileScreen",
+   "backBtn": {
+    "text": "خانه",
+    "visible": true
+   },
+   "histDepthBefore": 2,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackTo": "profileScreen",
+   "histState": "{\"chNav\":2}"
+  },
+  {
+   "screen": "club",
+   "boot": null,
+   "cur": "clubScreen",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 3,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":2}"
+  },
+  {
+   "screen": "topic",
+   "boot": null,
+   "callErr": "Page.evaluate: TypeError: Cannot set properties of null (setting 'innerHTML')\n    at topicScreen (http://127.0.0.1:3210/",
+   "cur": "exploreScreen",
+   "backBtn": null,
+   "histDepthBefore": 4,
+   "inPageBackTo": "NO_BUTTON",
+   "histBackErr": "Page.evaluate: TypeError: Cannot set properties of null (setting 'innerHTML')\n    at topicScreen (http://127.0.0.1:3210/"
+  },
+  {
+   "screen": "peopleList",
+   "boot": null,
+   "cur": "peopleListScreen",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 7,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":6}"
+  },
+  {
+   "screen": "diag",
+   "boot": null,
+   "cur": "subShell",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 7,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":6}"
+  },
+  {
+   "screen": "room",
+   "boot": null,
+   "cur": "drawRoom",
+   "backBtn": {
+    "text": "بازگشت",
+    "visible": true
+   },
+   "histDepthBefore": 7,
+   "inPageBackTo": "homeScreen",
+   "inPageBackChanged": true,
+   "histBackTo": "homeScreen",
+   "histState": "{\"chNav\":6}"
+  }
+ ],
+ "pageerrors": []
+}

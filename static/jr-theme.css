@@ -1,0 +1,108 @@
+/* JACOBRADIO JR Theme v2 — lightweight, fast, RTL Persian
+   No web-fonts, no images, no CDN. One small CSS file.
+   Pairs with jr-ui.js (toasts, modals, loading, actions). */
+:root{
+  --jr-bg:#0f1115; --jr-panel:#171a21; --jr-panel2:#1e222c;
+  --jr-line:rgba(255,255,255,.09); --jr-txt:#f3f5f8; --jr-mut:#9aa3b2;
+  --jr-gold:#f5c04e; --jr-gold2:#e8a81c; --jr-red:#ff5a5a; --jr-grn:#39d98a;
+  --jr-blu:#5aa2ff; --jr-r:14px; --jr-r2:10px;
+  --jr-sh:0 18px 50px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+html.jr-theme{scrollbar-color:#3a4152 var(--jr-bg)}
+body.jr-theme{background:var(--jr-bg);color:var(--jr-txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+body.jr-theme :focus-visible{outline:2px solid var(--jr-gold);outline-offset:2px;border-radius:6px}
+body.jr-theme ::selection{background:rgba(245,192,78,.35)}
+
+/* ---------- buttons / actions ---------- */
+.jr-btn{appearance:none;border:1px solid var(--jr-line);background:var(--jr-panel2);
+  color:var(--jr-txt);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;
+  cursor:pointer;transition:transform .12s ease,background .15s,border-color .15s,opacity .15s;
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;white-space:nowrap}
+.jr-btn:hover{background:#262c3a;border-color:rgba(255,255,255,.18)}
+.jr-btn:active{transform:scale(.96)}
+.jr-btn:disabled{opacity:.55;cursor:wait}
+.jr-btn--gold{background:linear-gradient(135deg,var(--jr-gold),var(--jr-gold2));color:#1a1405;
+  border-color:transparent;font-weight:700}
+.jr-btn--gold:hover{background:linear-gradient(135deg,#ffd06b,var(--jr-gold))}
+.jr-btn--danger{background:rgba(255,90,90,.13);color:#ff8f8f;border-color:rgba(255,90,90,.35)}
+.jr-btn--danger:hover{background:rgba(255,90,90,.22)}
+.jr-btn--ghost{background:transparent}
+.jr-btn .jr-spin{width:14px;height:14px;flex:none}
+.jr-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px;border:1px solid var(--jr-line);border-radius:var(--jr-r);
+  background:linear-gradient(180deg,var(--jr-panel),#14171e);animation:jrIn .25s ease both}
+.jr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- inputs ---------- */
+.jr-field{width:100%;background:#0c0e12;border:1px solid var(--jr-line);color:var(--jr-txt);
+  border-radius:var(--jr-r2);padding:11px 12px;font:inherit;font-size:14px}
+.jr-field:focus{border-color:var(--jr-gold);outline:none}
+.jr-label{display:block;font-size:12px;color:var(--jr-mut);margin:0 0 6px}
+
+/* ---------- skeleton / loading ---------- */
+.jr-skel{border-radius:8px;background:linear-gradient(100deg,#1a1e27 30%,#262c3a 50%,#1a1e27 70%);
+  background-size:200% 100%;animation:jrShimmer 1.2s infinite linear;min-height:14px}
+.jr-spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--jr-gold);
+  border-radius:50%;animation:jrRot .7s linear infinite;flex:none}
+.jr-loadbar{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--jr-gold),var(--jr-blu));
+  z-index:9999;transition:width .25s ease;opacity:0;pointer-events:none}
+
+/* ---------- toasts ---------- */
+#jr-toasts{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;
+  z-index:10000;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,360px);pointer-events:none}
+.jr-toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;background:var(--jr-panel2);
+  border:1px solid var(--jr-line);border-inline-start:4px solid var(--jr-blu);color:var(--jr-txt);
+  border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;box-shadow:var(--jr-sh);
+  animation:jrToastIn .22s ease both;cursor:pointer}
+.jr-toast--ok{border-inline-start-color:var(--jr-grn)}
+.jr-toast--err{border-inline-start-color:var(--jr-red)}
+.jr-toast--warn{border-inline-start-color:var(--jr-gold)}
+.jr-toast.out{animation:jrToastOut .2s ease both}
+.jr-toast b{display:block;font-size:13px}
+.jr-toast span{color:var(--jr-mut)}
+.jr-toast .jr-x{margin-inline-start:auto;background:none;border:0;color:var(--jr-mut);cursor:pointer;font-size:15px;line-height:1}
+
+/* ---------- modal ---------- */
+.jr-backdrop{position:fixed;inset:0;background:rgba(4,6,10,.62);backdrop-filter:blur(3px);
+  z-index:10001;display:flex;align-items:flex-end;justify-content:center;animation:jrFade .18s ease both}
+@media(min-width:640px){.jr-backdrop{align-items:center;padding:20px}}
+.jr-modal{background:var(--jr-panel);border:1px solid var(--jr-line);border-radius:18px 18px 0 0;
+  width:100%;max-width:440px;max-height:88dvh;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--jr-sh);animation:jrSheet .24s cubic-bezier(.2,.9,.3,1.1) both}
+@media(min-width:640px){.jr-modal{border-radius:18px}}
+.jr-modal h3{margin:0 0 6px;font-size:17px}
+.jr-modal p{margin:0 0 14px;color:var(--jr-mut);font-size:13.5px;line-height:1.8}
+.jr-modal .jr-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:16px}
+.jr-modal .jr-actions .jr-btn{flex:1;justify-content:center}
+.jr-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:21px;margin-bottom:10px}
+.jr-icon--warn{background:rgba(245,192,78,.15)} .jr-icon--danger{background:rgba(255,90,90,.15)}
+.jr-icon--ok{background:rgba(57,217,138,.15)}
+
+/* ---------- sheets / lists / cards ---------- */
+.jr-card{background:var(--jr-panel);border:1px solid var(--jr-line);border-radius:var(--jr-r);padding:14px}
+.jr-list{display:flex;flex-direction:column;gap:2px}
+.jr-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px}
+.jr-item:hover{background:rgba(255,255,255,.04)}
+.jr-ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2b3244,#1a1e28);
+  display:grid;place-items:center;font-weight:700;color:var(--jr-gold);flex:none;overflow:hidden}
+.jr-ava img{width:100%;height:100%;object-fit:cover}
+.jr-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(245,192,78,.15);color:var(--jr-gold)}
+.jr-live{color:var(--jr-red);font-size:12px;font-weight:700}
+.jr-live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--jr-red);margin-inline-end:5px;animation:jrPulse 1.4s infinite}
+
+/* ---------- animations (cheap: transform/opacity only) ---------- */
+@keyframes jrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes jrFade{from{opacity:0}to{opacity:1}}
+@keyframes jrSheet{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes jrToastIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes jrToastOut{to{opacity:0;transform:translateY(6px)}}
+@keyframes jrRot{to{transform:rotate(360deg)}}
+@keyframes jrShimmer{to{background-position:-200% 0}}
+@keyframes jrPulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){
+  body.jr-theme *,body.jr-theme *::before,body.jr-theme *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

@@ -1,0 +1,12 @@
+{
+  "domains": [
+    "https://localhosts.cv",
+    "https://mirror.clubweb.cv",
+    "http://188.213.198.222"
+  ],
+  "tehran": "http://188.213.198.222",
+  "health_path": "/af/health",
+  "probe_timeout_ms": 4000,
+  "updated": "2026-12-18",
+  "note": "ترتیب: دامنهٔ اصلی (کلادفلر) → یدکی کلادفلری → localhosts.cv (تهران، HTTPS) → IP مستقیم تهران (HTTP). فایل را آپدیت کنید تا لیست عوض شود."
+}

@@ -1,0 +1,95 @@
+{
+ "checks": [
+  {
+   "name": "عنصر نگهدارنده ساخته و در DOM",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "نگهدارنده در حال پخش",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "نگهدارنده لوپشده + playsinline (گارد iOS/Safari)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "نگهدارنده سکوت عملی (volume 0.01)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "MediaSession موجود",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "متادیتا: تاپیک اتاق",
+   "ok": true,
+   "detail": "تاپیک اتاق تست"
+  },
+  {
+   "name": "متادیتا: نام هاوس در artist",
+   "ok": true,
+   "detail": "هاوس هاوس تست"
+  },
+  {
+   "name": "playbackState=playing",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "حلقهٔ keep-alive روشن",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Wake Lock برای گوینده گرفته شد (اگر پشتیبانی شود)",
+   "ok": true,
+   "detail": "wakeLock=False"
+  },
+  {
+   "name": "در hidden عنصر نگهدارنده به پخش ادامه میدهد",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "در hidden playbackState playing میماند",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "playbackState پس از re-arm هم playing",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "خروج: playbackState=paused",
+   "ok": true,
+   "detail": "paused"
+  },
+  {
+   "name": "خروج: عنصر نگهدارنده کامل تخلیه",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "خروج: Wake Lock آزاد شد",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "خروج: خروج اتاق (teardownRoomAudio) را هم میپوشاند",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "teardownRoomAudio پس از خروج بدون کرش",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "screenshot": "/root/clubweb-study/snap16b/ch-web/shots/room-bg-live-fix.png"
+}

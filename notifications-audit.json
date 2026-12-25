@@ -1,0 +1,30 @@
+{
+  "scope": "پاریتی اعلانها — وباپ کلاب‌وب در برابر اپ رسمی کلابهاوس",
+  "date": "2026-12-17",
+  "probe": "تست زنده با توکن /tmp/ch_agent_token (curl مستقیم clubhouseapi.com) + تست مرورگر واقعی",
+  "endpoints": [
+    {"endpoint": "get_activities", "method": "POST {}", "status": "implemented", "http": 200, "ui_location": "مودال زنگ هدر + notificationsScreen", "note": "activities[] با title/action.target/is_unread/timestamp/logging_context؛ next_cursor"},
+    {"endpoint": "expand_activities", "method": "GET ?expanded_activity_id=", "status": "server_locked", "http": "405 روی POST / 400 expanded activity id is required / 404 روی شناسهٔ واقعی", "ui_location": "دکمهٔ نوسازی مودال از get_activities استفاده میکند", "note": "پارامتر درست expanded_activity_id کشف شد؛ ولی سرور با شناسهٔ معتبر 404 میدهد — قفل سرور"},
+    {"endpoint": "update_notifications", "method": "POST {}", "status": "implemented", "http": 200, "ui_location": "دکمهٔ «خوانده شد» مودال + دکمهٔ صفحهٔ اعلانها", "note": "بدون prompt؛ پاسخ next_sequence:158 — نشانهگذاری جمعی خواندهشده سبز"},
+    {"endpoint": "get_notifications", "method": "POST/GET", "status": "internal_only", "http": 404, "note": "اندپوینت در سرور وجود ندارد — اپ رسمی از مسیر دیگری (احتمالاً PubNub/نسخهٔ متفاوت API) میخواند"},
+    {"endpoint": "get_actionable_notifications", "method": "POST/GET", "status": "internal_only", "http": 404, "note": "معادل UI آن با get_activities پوشش داده شد"},
+    {"endpoint": "accept_follow / ignore_follow / reject_follow", "method": "POST {user_id}", "status": "implemented", "ui_location": "فقط روی ردیف درخواست دنبال کردن (قانون ۱۱) — دکمهٔ بی‌دسترسی حذف شد"},
+    {"endpoint": "ignore_actionable_notification", "method": "POST {notification_id}", "status": "implemented", "note": "از رندر حذف شد چون شناسهٔ قابل‌حذف در پاسخ فعلی get_activities نیست — صداقت داده"},
+    {"endpoint": "get_received_waves", "method": "POST/GET", "status": "server_locked", "http": 401, "note": "اسکوپ توکن — اعلان موج به «مقصد باز نمیشود» صادقانه هندل میشود"},
+    {"endpoint": "get_settings (notifications_*)", "method": "POST {}", "status": "implemented", "http": 200, "ui_location": "تنظیمات اعلان (notifSettingsSheet) — از قبل موجود"},
+    {"endpoint": "update_notifications (pause_till/frequency)", "method": "POST", "status": "implemented", "ui_location": "همان شیت — از قبل موجود"}
+  ],
+  "ui_parity": [
+    {"feature": "شمارندهٔ نخوانده روی آیکن زنگ", "status": "implemented", "note": "بج قرمز با عدد فارسی، پول ۶۰ثانیهای + نوسازی بعد از بستن مودال"},
+    {"feature": "لینک عمیق اعلان (کلیک → پروفایل/دوستان/هاوس/اتاق)", "status": "implemented", "note": "پارس clubhouse://user|friend_requests|social_club|channel از action.target — تست مرورگر سبز (پروفایل silent H.H باز شد)"},
+    {"feature": "انواع اعلان (فالو/اضافهشدن/لایک/منشن/موج/دعوت)", "status": "implemented_display", "note": "همه از get_activities؛ الگوهای انگلیسی در لایهٔ نمایش فارسی میشوند، دیتا دستنخورده؛ الگوهای ترجمهشده: added you, added you back, liked what you posted in X, you were added to X, mentioned/commented/joined/invited, friend requests"},
+    {"feature": "مودال شیشهای iOS فنری بهجای صفحهٔ جدا", "status": "implemented", "note": "keyframe فنری با overshoot، فقط transform/opacity، backdrop blur، کشیدن به پایین + ضربهٔ بیرون برای بستن، prefers-reduced-motion رعایت شد"},
+    {"feature": "اسکلتون هنگام لود + رفرش بخشی (بدون رندر کل صفحه)", "status": "implemented"},
+    {"feature": "خواندهشده با prompt خام", "status": "removed", "note": "prompt(\"شمارهٔ ترتیب\") حذف — یک لمس مستقیم"}
+  ],
+  "gaps_remaining": [
+    "get_notifications/get_actionable_notifications روی این سرور وجود ندارند (internal_only) — پوشش با get_activities کامل است مگر شکلهای متفاوت اپ رسمی که در پاسخ فعلی نمیآیند (مثلاً لایک/منشن دیدیم که میآیند)",
+    "اعلان موج: سرور با توکن فعلی 401 اسکوپ میدهد — پس از لاگین اسکوپکامل اتصال داده میشود (کد لینک عمیق آماده است)",
+    "expand_activities با expanded_activity_id زنده 404 — صفحهبندی اعلانهای قدیمیتر فعلاً قفل سرور"
+  ]
+}

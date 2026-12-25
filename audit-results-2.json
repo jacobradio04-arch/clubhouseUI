@@ -1,0 +1,98 @@
+[
+ {
+  "item": "4-mobile",
+  "status": "CHECK",
+  "evidence": "سرشناسان visible 0.29679155349731445s, برای تو visible 1.198683261871338s",
+  "defect": ""
+ },
+ {
+  "item": "3-topCreatorsAll-mobile",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 1, \"tabs\": [\"همه\"], \"search\": true, \"pag\": false, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-popularHousesAll-mobile",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 3, \"tabs\": [\"همه\"], \"search\": true, \"pag\": false, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-liveSpeakersAll-mobile",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 1, \"tabs\": [\"همه\", \"نمایش بیشتر (از\"], \"search\": true, \"pag\": true, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-liveRoomsAll-mobile",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 4, \"tabs\": [\"همه\"], \"search\": true, \"pag\": true, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "5-mobile",
+  "status": "GREEN",
+  "evidence": "follow buttons: []",
+  "defect": ""
+ },
+ {
+  "item": "7-mobile",
+  "status": "YELLOW",
+  "evidence": "after 6s: {'cls': 'rt-state off', 'op': '0.92'}",
+  "defect": ""
+ },
+ {
+  "item": "10-mobile",
+  "status": "YELLOW",
+  "evidence": "اتاق زندهای برای باز کردن از فید پیدا نشد",
+  "defect": "شاهد اتاق تست لازم است"
+ },
+ {
+  "item": "4-desktop",
+  "status": "CHECK",
+  "evidence": "سرشناسان visible 0.1367018222808838s, برای تو visible 1.084489107131958s",
+  "defect": ""
+ },
+ {
+  "item": "3-topCreatorsAll-desktop",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 1, \"tabs\": [\"همه\"], \"search\": true, \"pag\": false, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-popularHousesAll-desktop",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 3, \"tabs\": [\"همه\"], \"search\": true, \"pag\": false, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-liveSpeakersAll-desktop",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 1, \"tabs\": [\"همه\", \"نمایش بیشتر (از\"], \"search\": true, \"pag\": true, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "3-liveRoomsAll-desktop",
+  "status": "YELLOW",
+  "evidence": "{\"cards\": 4, \"tabs\": [\"همه\"], \"search\": true, \"pag\": true, \"count\": []}",
+  "defect": "کارت کمتر از ۷ یا بدون جستجو"
+ },
+ {
+  "item": "5-desktop",
+  "status": "GREEN",
+  "evidence": "follow buttons: []",
+  "defect": ""
+ },
+ {
+  "item": "7-desktop",
+  "status": "YELLOW",
+  "evidence": "after 6s: {'cls': 'rt-state off', 'op': '0.92'}",
+  "defect": ""
+ },
+ {
+  "item": "10-desktop",
+  "status": "YELLOW",
+  "evidence": "اتاق زندهای برای باز کردن از فید پیدا نشد",
+  "defect": "شاهد اتاق تست لازم است"
+ }
+]

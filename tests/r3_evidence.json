@@ -1,0 +1,125 @@
+{
+  "generated": "فیبل R3",
+  "note": "هر endpoint یک curl تکی زنده از طریق پراکسی کلاب‌وب",
+  "results": {
+    "update_social_club_name": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "update_social_club_description": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "update_social_club_photo": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "get_social_club_members": {
+      "http": "503",
+      "method": "POST",
+      "status": "سرورقفل (۵۰۳ — دوبار با فاصله تکرار شد؛ مستقیم روی upstream هم ۵۰۳)",
+      "curl_err": ""
+    },
+    "add_social_club_member": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "remove_social_club_member": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "grant_social_club_invites": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "search_users_to_invite_to_social_club": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "get_social_club_messages": {
+      "http": "503",
+      "method": "POST",
+      "status": "سرورقفل (۵۰۳ — دوبار با فاصله تکرار شد)",
+      "curl_err": ""
+    },
+    "send_social_club_message": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "get_social_club_message_thread": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "create_chat": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "get_chats": {
+      "http": "401",
+      "method": "GET",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "get_chat_messages": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "send_chat_message": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "add_chat_member": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "remove_chat_member": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "archive_chat": {
+      "http": "404",
+      "method": "POST",
+      "status": "مرده (سرور ندارد)",
+      "curl_err": ""
+    },
+    "invite_to_conversation": {
+      "http": "401",
+      "method": "POST",
+      "status": "قفل احراز (توکن نامعتبر)",
+      "curl_err": ""
+    },
+    "add_conversation_segment (پیوست، multipart)": {
+      "http": "503",
+      "method": "POST multipart",
+      "status": "سرورقفل (۵۰۳ — دوبار با فاصله تکرار شد)"
+    }
+  }
+}
