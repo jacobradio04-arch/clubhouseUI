@@ -138,3 +138,24 @@
 
 ## ۱۰) کامیتها تا امروز
 bb639dd (camelCase phoneNumber، v203) → e4bd821 (DeviceId ثابت، v204) → 6a3f12e (مسیر استاتیک درست، v205) — ریپو: github.com/jacobradio04-arch/chweb-backup (پرایوت)
+
+## ۱۱) قابلیتهای کشفشدهٔ دور آخر (audit-GAPS 2026-12-25) — پیادهسازی features-20261226
+
+### قابلیتها (شاهد از APK/باندل وب — جزئیات در docs/audit-GAPS.md ریپو clubhouseUI)
+- **Magical Room** — ماژول اندروید com/clubhouse/channels/ui/magicalroom/*: چت، transcript قبلی، اکشنبار ناشناس، CTA دعوت. endpoint سروری: شناسایی نشده — UNVERIFIED.
+- **Backchannel** — UI مستقل اندروید (fragment_backchannel_chat/members). endpoint سروری: شناسایی نشده — UNVERIFIED. (enum source: 24)
+- **کپشن کانورسیشن** — TranscriptCaptionsKt اندروید؛ معادل وب: کلید تنظیمات ch_closed_captioning_preference. **پیادهسازی شد**: سوییچ «زیرنویس گفتگو (کپشن)» در تنظیمات وباپ (app-profile.js) با ذخیرهٔ محلی st_caption؛ sync با کلید رسمی روی سرور UNVERIFIED — پس از پراب سبز باید api("update_...") اضافه شود.
+- **Hallway Topics** — HALLWAY_TOPIC_CARD/TAB اندروید؛ UNVERIFIED، فقط فلگ.
+- **Featured Moments** — دیوار هاوس (EdgeStory)؛ UNVERIFIED، پیادهسازی نشد.
+- **۴ مسیر router وب**: /ch/convos، /ch/convos/private، /ch/houses، /beta/pwa — رشتههای literal باندل وب؛ behavior UNVERIFIED.
+- **تنظیمات کاربر**: ch_closed_captioning_preference، ch_convo_autoplay، ch_convo_playback_rate — کلیدهای رسمی کلاینت؛ endpoint خواندن/نوشتن سمت سرور UNVERIFIED.
+
+### endpoint
+- `/web_api/web_listener_leave` — POST {session_id, staff_token?} (بدون احراز کاربر؛ از باندل وب WEB_LISTENER_LEAVE). پیادهسازی: تابع webListenerLeave در app-room.js، گیت فلگ enableGuestJoin + وجود S.webListenerSessionId؛ چون join مهمان وب هنوز پیاده نشده، عملاً بیاثر تا فاز guest join — UNVERIFIED روی تونل (پس از باز شدن تونل تست زنده لازم است).
+
+### فلگهای pc-flags.js (پیشفرض)
+enableClosedCaptions=true (کپشن روشن)، enableBackchannel=false، enableHallwayTopics=false، enableConvoSettings=false.
+Bump کش: pc-flags.js?v=2، app.js?v=218، CH_BUST=187.
+
+### شمارش پوشش کاتالوگ (FULL-CATALOG بخش ۶)
+endpointهای تازهپوششدادهشده: ۱ (web_listener_leave — فلگگیت) + ۳ کلید تنظیمات کاربر بهعنوان preference-key (sync UNVERIFIED). کل endpointهای شناساییشده در کاتالوگ: ۵۳۴؛ پوشش ما بعد این دور: ۱۳۹ داریم (۱۳۸ + web_listener_leave).

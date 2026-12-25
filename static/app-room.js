@@ -339,9 +339,25 @@ function drawRoom(ch, rtcToken, joinResp) {
   const _wireClapAfterLoad = setInterval(() => { if (document.getElementById("reactions") && Array.isArray(S.emojiOptions) && S.emojiOptions.includes("👏")) { if (!document.getElementById("reactions").querySelector(".rd-clap")) wireClap(); clearInterval(_wireClapAfterLoad); } }, 1500);
   setTimeout(() => clearInterval(_wireClapAfterLoad), 15000);
   /* پسزمینهٔ صدا: هندل سراسری در app.js — در اینجا هر رندر اتاق لیسنسر تکراری ثبت نمیشود */
-  document.getElementById("b-leave").onclick = async () => {
+  
+/* ── web_listener_leave — خروج نشست شنوندهٔ وب ──
+   منبع: باندل رسمی وب (WEB_LISTENER_LEAVE) — POST {session_id, staff_token?} — endpoint UNVERIFIED روی تونل ما.
+   گیت فلگ: enableGuestJoin (خانوادهٔ web listening مهمان). session فقط وقتی نشست مهمان وب خودمان ثبت شده باشد فرستاده میشود. */
+function webListenerLeave(code) {
+  try {
+    if (!(window.__pc_flags && window.__pc_flags.enableGuestJoin)) return;
+    const sid = S.webListenerSessionId;
+    if (!sid) return; /* نشست وب-لیسنر ثبت نشده — تماس بیهوده نمیزنیم */
+    S.webListenerSessionId = null;
+    api("web_listener_leave", { channel: code, session_id: sid }, { quiet: true }).catch(() => {});
+  } catch (e) { /* خروج UI نباید بهخاطر leave کمکی بشکند */ }
+}
+window.webListenerLeave = webListenerLeave;
+
+document.getElementById("b-leave").onclick = async () => {
     const lr = await leaveChannelSafe(code, "b-leave").catch(() => null);
     if (lr.success === false) toast("خروج از اتاق ثبت نشد — " + (lr.error_message || "ناموفق"));
+    webListenerLeave(code); /* خروج شنوندهٔ وب — فلگ-گیت */
     S.roomCode = ""; S.roomTopic = "";
     roomKeeperDisarm(); /* نگهدارنده + MediaSession paused + Wake Lock — قبل از تخلیهٔ کامل */
     try { localStorage.removeItem("ch_room"); localStorage.removeItem("ch_room_t"); } catch (e) {} /* خروج واقعی = کلید بازیابی هم پاک شود */

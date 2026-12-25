@@ -4,7 +4,7 @@
 let CH_THEME = localStorage.getItem("ch_theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); /* دارکمود خودکار با prefers-color-scheme — انتخاب صریح کاربر در ch_theme مقدم است */
 
 /* ── لود تنبل چانکهای سنگین (app-room / app-profile) — retry + فالبک صادقانه + prefetch پس از لمس ── */
-const CH_BUST = 186;
+const CH_BUST = 187; /* features-20261226: کپشن تنظیمات + web_listener_leave */
 window.__chunkDone = {};
 function __chunkLoad(file) {
   if (window.__chunkDone[file]) return Promise.resolve();

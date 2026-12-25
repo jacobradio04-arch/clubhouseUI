@@ -17,5 +17,13 @@ window.__pc_flags = {
   /* فالبک آگورا: اگر پاسخ join_channel شناسهٔ اپ (appid) نداد، از AppID شناختهشدهٔ وب استفاده میشود */
   enableAgoraFallback: true,
   /* ابزارهای میزبان: پایان دادن به اتاق و میوت بقیهٔ گویندهها در پنل مدیر */
-  enableHostHub: false
+  enableHostHub: false,
+  /* کپشن/زیرنویس گفتگو (معادل ch_closed_captioning_preference اندروید) — پیشفرض روشن؛ ذخیرهٔ محلی st_caption؛ sync سمت سرور UNVERIFIED */
+  enableClosedCaptions: true,
+  /* بکچنل (چت مستقل fragment_backchannel_chat اندروید) — فقط فلگ؛ endpoint سروری شناسایی نشده UNVERIFIED */
+  enableBackchannel: false,
+  /* تب موضوعی هالوی (HALLWAY_TOPIC_CARD/TAB اندروید) — فقط فلگ؛ UNVERIFIED */
+  enableHallwayTopics: false,
+  /* تنظیمات کانورسیشن (ch_convo_autoplay / ch_convo_playback_rate) — فقط فلگ؛ UNVERIFIED */
+  enableConvoSettings: false
 };

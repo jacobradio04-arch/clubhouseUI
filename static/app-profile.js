@@ -181,7 +181,7 @@ async function othersProfileScreen(uid) {
           const cid = String(c.social_club_id || c.club_id || c.id || c.slug || "");
           const isMem = myIds.has(cid);
           const el = $(`<div class="card op-club" style="cursor:pointer">
-            <div class="op-club-av">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div>
+            <div class="op-club-av">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div>
             <div class="op-club-tx"><div class="t">${esc(c.name || "")}</div><div class="s">${toFaDigits(c.num_members ?? c.member_count ?? "?")} عضو</div></div>
             <button class="mini op-club-f" data-cid="${esc(cid)}">${isMem ? "آنفالو هاوس" : "فالو هاوس"}</button>
           </div>`);
@@ -471,7 +471,7 @@ async function profileScreen(uid) {
     };
   };
   const h = document.getElementById("houses");
-  (clubsR.social_clubs || []).forEach(c => { const el = $(`<div class="house" style="cursor:pointer"><div class="sq">${c.photo_url ? `<img src="${escImg(c.photo_url)}" loading="lazy" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div></div>`); el.onclick = () => clubScreen(c.social_club_id || c.slug || c.club_id || c.name); h.appendChild(el); });
+  (clubsR.social_clubs || []).forEach(c => { const el = $(`<div class="house" style="cursor:pointer"><div class="sq">${c.photo_url ? `<img alt="" src="${escImg(c.photo_url)}" loading="lazy" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div></div>`); el.onclick = () => clubScreen(c.social_club_id || c.slug || c.club_id || c.name); h.appendChild(el); });
   if (!(clubsR.social_clubs || []).length) h.innerHTML = `<div class="note" style="flex:1">هنوز عضو هاوسی نشده‌ای — از کاوش هاوسها را پیدا کن</div>`;
 
   const pf = document.getElementById("pfeed");
@@ -544,7 +544,7 @@ function replayCardFull(r, showHouse) {
   const code = typeof ch === "string" ? ch : (ch.channel || "");
   const el = $(`<div class="card rp-full" style="cursor:pointer">
     <div class="rpf-head"><div class="rpf-title">${esc(src.topic || "ریپلی")}</div><div class="rpf-icons">${priv ? `<span class="rpf-lock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>` : ""}<button class="rpf-more" aria-label="گزینهها"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div></div>
-    <div class="rpf-body">${avPh ? `<img loading="lazy" class="rpf-av" src="${escImg(avPh)}">` : ""}<div class="rpf-sps">${sps.slice(0, 6).map(u => `<span class="rpf-sp">${esc(u.name || (u.user_profile || {}).name || "")}${bubble}</span>`).join("")}</div></div>
+    <div class="rpf-body">${avPh ? `<img alt="" loading="lazy" class="rpf-av" src="${escImg(avPh)}">` : ""}<div class="rpf-sps">${sps.slice(0, 6).map(u => `<span class="rpf-sp">${esc(u.name || (u.user_profile || {}).name || "")}${bubble}</span>`).join("")}</div></div>
     <div class="rpf-stats"><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> ${toFaDigits(src.num_all ?? r.num_all ?? src.num_listeners ?? 0)}</span><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg> ${toFaDigits(src.num_comments ?? src.num_handraises ?? 0)}</span></div>
     <div class="rpf-foot">${dateTxt}${durEn ? " · " + esc(durEn) : ""}</div></div>`);
   el.onclick = rowNav(() => joinReplay(src, src === r ? null : r));
@@ -763,11 +763,11 @@ function replayCard(r, showHouse) {
   const extra = Math.max(0, sps.length - Math.max(avs.length, 4));
   const collage = avs.length ? `<div class="rp-collage">${avs.slice(0, 4).map((s, i) => {
     const ph = s.photo_url || (s.user_profile || {}).photo_url;
-    return `<span class="rp-av${i === 3 && extra > 0 ? " rp-more" : ""}"><img loading="lazy" src="${escImg(ph)}">${i === 3 && extra > 0 ? `<b>+${toFaDigits(extra)}</b>` : ""}</span>`;
-  }).join("")}</div>` : (club.photo_url ? `<div class="rp-collage rp-single"><span class="rp-av"><img loading="lazy" src="${escImg(club.photo_url)}"></span></div>` : "");
+    return `<span class="rp-av${i === 3 && extra > 0 ? " rp-more" : ""}"><img alt="" loading="lazy" src="${escImg(ph)}">${i === 3 && extra > 0 ? `<b>+${toFaDigits(extra)}</b>` : ""}</span>`;
+  }).join("")}</div>` : (club.photo_url ? `<div class="rp-collage rp-single"><span class="rp-av"><img alt="" loading="lazy" src="${escImg(club.photo_url)}"></span></div>` : "");
   const el = $(`<div class="card card-room replay-card rp-card" style="cursor:pointer">
     <div class="rp-left">
-      <div class="room-head"><span class="club-line">${showHouse !== false && club.photo_url ? `<img loading="lazy" src="${escImg(club.photo_url)}">` : ""}${showHouse !== false ? esc(club.name || "") : ""}</span></div>
+      <div class="room-head"><span class="club-line">${showHouse !== false && club.photo_url ? `<img alt="" loading="lazy" src="${escImg(club.photo_url)}">` : ""}${showHouse !== false ? esc(club.name || "") : ""}</span></div>
       <div class="t">${esc(src.topic || "ریپلی")}</div>
       <div class="rp-foot">${dateTxt ? `<b>${esc(dateTxt)}</b>` : ""}${durEn ? `<span class="dur-pill">${esc(durEn)}</span>` : ""}</div>
     </div>${collage}</div>`);
@@ -836,7 +836,7 @@ function joinReplay(ch, meta) {
     try { localStorage.setItem("ch_replay", code); localStorage.setItem("ch_replay_t", String(Date.now())); } catch (e) {}
     page.innerHTML = `
       <div class="card rp-player">
-        <div class="rp-top"><span class="club-line">${club.photo_url ? `<img loading="lazy" src="${escImg(club.photo_url)}">` : ""}${esc(club.name || "")}</span><span class="dur-pill">مدت ${fmtDur(durMs) || "نامشخص"}</span></div>
+        <div class="rp-top"><span class="club-line">${club.photo_url ? `<img alt="" loading="lazy" src="${escImg(club.photo_url)}">` : ""}${esc(club.name || "")}</span><span class="dur-pill">مدت ${fmtDur(durMs) || "نامشخص"}</span></div>
         <div class="rp-title">${esc(src.topic || ch.topic || "ریپلی")}</div>
         <div class="s rp-sub">${r.num_ever != null ? toFaDigits(r.num_ever) + " شنونده تاکنون · " : ""}${r.time_live_started ? "زنده: " + esc(new Date(r.time_live_started).toLocaleDateString("fa-IR")) : ""}${r.time_live_ended ? " تا " + esc(new Date(r.time_live_ended).toLocaleDateString("fa-IR")) : ""}</div>
         <div class="rp-ctl">
@@ -1503,6 +1503,10 @@ async function settingsScreen() {
   const rowT = (id, label, on) => `<div class="st-r st-trow" id="${id}"><span class="st-l">${label}</span><button class="nf-switch${on ? " on" : ""}" role="switch" aria-checked="${on}"></button></div>`;
   const paused = localStorage.getItem("st_pause_notifs") === "1";
   const spatial = localStorage.getItem("st_spatial") !== "0";
+  /* کپشن گفتگو — فلگ enableClosedCaptions؛ پیشفرض روشن؛ ذخیرهٔ محلی st_caption
+     (sync با کلید رسمی ch_closed_captioning_preference: endpoint سرور UNVERIFIED — پس از پراب اضافه میشود) */
+  const capRow = (window.__pc_flags && window.__pc_flags.enableClosedCaptions)
+    ? rowT("st-caption", "زیرنویس گفتگو (کپشن)", localStorage.getItem("st_caption") !== "0") : "";
   p2.innerHTML = `
     <div class="set-card st-prof" id="st-prof">${avatarHtml(me, 52)}<div style="flex:1;min-width:0"><div class="t">${esc(me.name || "")}</div><div class="s">@${esc(me.username || "")}</div></div><span class="st-ic">${ar}</span></div>
     <div class="set-card">
@@ -1514,6 +1518,7 @@ async function settingsScreen() {
       ${rowN("st-lang", "زبانها")}
       ${rowN("st-dark", "حالت تیره")}
       ${rowT("st-spatial", "صدای فضایی", spatial)}
+      ${capRow}
       ${rowN("st-saved", "ریپلیهای ذخیرهشده")}
       ${rowN("st-arch", "گفتگوهای آرشیوشده")}
     </div>
@@ -1539,7 +1544,7 @@ async function settingsScreen() {
   bind("st-logout", () => iosModal("خروج از حساب", "از حساب پرشین کلاب خارج میشوی؟", [{ t: "انصراف", k: "gray" }, { t: "خروج", k: "red", f: () => { localStorage.removeItem("ch_token"); localStorage.removeItem("ch_uid"); localStorage.removeItem("ch_room"); localStorage.removeItem("ch_room_t"); location.reload(); } }]));
   const wireT = (id, key, def) => { const el = document.getElementById(id); if (!el) return; const sw = el.querySelector(".nf-switch");
     sw.onclick = () => { const on = !sw.classList.contains("on"); sw.classList.toggle("on", on); localStorage.setItem(key, on ? "1" : "0"); toast("ذخیره شد (محلی)"); }; };
-  wireT("st-pause", "st_pause_notifs"); wireT("st-spatial", "st_spatial");
+  wireT("st-pause", "st_pause_notifs"); wireT("st-spatial", "st_spatial"); if (capRow) wireT("st-caption", "st_caption");
 }
 /* زیرصفحهٔ ۱ — حساب: ویرایش پروفایل + مشخصات حساب + خروج با مودال تأیید */
 async function accountSection() {
@@ -2231,7 +2236,7 @@ function clubSettingsSheet(id, c, ctx) {
   const sh = document.createElement("div"); sh.className = "sheet";
   const nMem = Number(c.num_members ?? c.num_followers ?? 0);
   sh.innerHTML = `<div class="rd-pop-head"><span class="sheet-title">تنظیمات هاوس</span><button class="rd-pop-x" id="hs-x" aria-label="بستن"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="ld-banner" style="justify-content:center"><div style="text-align:center"><div class="snap-hero-av" style="margin:0 auto 8px">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><b>${esc(c.name || "")}</b></div></div>
+    <div class="ld-banner" style="justify-content:center"><div style="text-align:center"><div class="snap-hero-av" style="margin:0 auto 8px">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><b>${esc(c.name || "")}</b></div></div>
     <div class="ld-group">
       <button class="ld-row" id="hs-members"><span class="ld-t"><span class="ld-title">اعضا</span></span><span class="chp-count">${toFaDigits(nMem)} ›</span></button>
       <button class="ld-row" id="hs-notifs"><span class="ld-t"><span class="ld-title">اعلانهای هاوس</span></span><span class="chp-count" id="hs-nf-st">${(localStorage.getItem("hh_notif_" + id) || "1") === "1" ? "روشن" : "خاموش"}</span></button>
@@ -2278,7 +2283,7 @@ async function clubScreen(id) {
   const badgeTxt = isAdmin ? "سازنده / مدیر" : isLeader ? "سرگروه" : isMember ? "عضو" : isWaitlisted ? "در لیست انتظار" : "غیروعضو";
   const hero = $(`<div class="card snap-hero">
     <div style="display:flex;align-items:center;gap:12px">
-      <div class="snap-hero-av">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div>
+      <div class="snap-hero-av">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div>
       <div style="flex:1;min-width:0">
         <div class="t" style="font-size:19px;font-weight:800">${esc(c.name || String(id))}</div>
         <div class="snap-hero-badge">${badgeTxt}</div>
@@ -2345,7 +2350,7 @@ async function clubScreen(id) {
       const frN = Number(e.num_friends_going ?? (e.friends || []).length ?? 0);
       const el = $(`<div class="ev-grid-card"><div class="ev-gt">${esc(e.name || e.title || "رویداد")}</div>
         <div class="ev-gt2">${rel || (ts ? Jalali.long(ts) : "")}</div>
-        ${(evAvs.length || frN) ? `<div class="ev-gfr">${evAvs.map(x => { const ph = x.photo_url || (x.user_profile || {}).photo_url; return `<img loading="lazy" src="${escImg(ph)}">`; }).join("")}${frN ? `<span>${toFaDigits(frN)} دوست</span>` : ""}</div>` : ""}
+        ${(evAvs.length || frN) ? `<div class="ev-gfr">${evAvs.map(x => { const ph = x.photo_url || (x.user_profile || {}).photo_url; return `<img alt="" loading="lazy" src="${escImg(ph)}">`; }).join("")}${frN ? `<span>${toFaDigits(frN)} دوست</span>` : ""}</div>` : ""}
         <button class="ev-rem-btn ev-rem">${rsvpIds.has(eid) ? "یادآوری شد" : "🔔 یادآوری"}</button></div>`);
       const rb = el.querySelector(".ev-rem");
       if (rb) rb.onclick = async (ev2) => {
@@ -2893,7 +2898,7 @@ async function housesScreen() {
     add.onclick = () => { const f = typeof createHouseScreen === "function" ? createHouseScreen : null; if (f) f(); else toast("ساخت هاوس فعلاً فقط در اپ موبایل در دسترس است"); };
     grid.appendChild(add);
     list.forEach(c => {
-      const el = $(`<div class="hs-tile"><div class="hs-sq">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div></div>`);
+      const el = $(`<div class="hs-tile"><div class="hs-sq">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}" onerror="imgFail(this)">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div></div>`);
       el.onclick = rowNav(() => clubScreen(c.social_club_id || c.slug || c.club_id || c.name));
       grid.appendChild(el);
     });
