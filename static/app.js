@@ -4,7 +4,7 @@
 let CH_THEME = localStorage.getItem("ch_theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); /* دارکمود خودکار با prefers-color-scheme — انتخاب صریح کاربر در ch_theme مقدم است */
 
 /* ── لود تنبل چانکهای سنگین (app-room / app-profile) — retry + فالبک صادقانه + prefetch پس از لمس ── */
-const CH_BUST = 185;
+const CH_BUST = 186;
 window.__chunkDone = {};
 function __chunkLoad(file) {
   if (window.__chunkDone[file]) return Promise.resolve();
@@ -529,7 +529,7 @@ async function _apiCore(ep, body = null, opts = {}) {
      get_profile از کش (TTL ۹۰ ثانیه، single-flight) میگذرد؛ همهٔ درخواستها از throttle
      سراسری (حداکثر ۶ همزمان با صف) میگذرند؛ ۴۲۹ فقط پیام صادقانه — بدون retry خودکار. */
   const QUIET_404 = new Set(["get_following", "get_club", "get_language_preferences", "me", "get_channel_messages", "validate_phone_number"]);
-  const GET_ONLY = new Set(["get_recent_channels_speakers", "get_language_preferences", "get_chats", "get_handraise_queue", "get_channel_replayers", "get_replays", "get_initiated_waves", "get_saved_replays", "get_received_waves", "get_channel_messages", "get_followers", "get_following",
+  const GET_ONLY = new Set(["get_recent_channels_speakers", "get_language_preferences", "get_chats", "get_handraise_queue", "get_channel_replayers", "get_replays", "get_initiated_waves", "get_saved_replays", "get_received_waves", "get_channel_messages", "get_followers", "get_following", "get_channel_reactions",
     /* پراب زندهٔ تهران ۱۴۰۵/۱۰/۰۱ اکانت ۲: POST get_channel_message_likes با بدنهٔ JSON →
        400 «Channel is required.» (upstream بدنه را نمیخواند)؛ GET ?channel=&message_id= → 200.
        همین POST بیفایده + فالبک GET ریشهٔ موج مکرر «Channel is required» بود. */
@@ -939,7 +939,7 @@ function avatarHtml(u, size) {
   const ph = u.photo_url || u.photoUrl || "";
   const nm = u.name || u.username || "?";
   const ring = S.speaking.has(String(u.user_id)) ? " speaking" : "";
-  return `<div class="avatar${ring}" style="${size ? `width:${Math.round(size * 1.25)}px;height:${Math.round(size * 1.25)}px;font-size:${Math.round(size * 1.25 / 2.6)}px` : ""}"><span class="av-fbk">${esc(nm[0] || "?")}</span>${ph ? `<img src="${escImg(ph)}" loading="lazy" onerror="imgFail(this)">` : ""}</div>`;
+  return `<div class="avatar${ring}" style="${size ? `width:${Math.round(size * 1.25)}px;height:${Math.round(size * 1.25)}px;font-size:${Math.round(size * 1.25 / 2.6)}px` : ""}"><span class="av-fbk">${esc(nm[0] || "?")}</span>${ph ? `<img alt="" src="${escImg(ph)}" loading="lazy" onerror="imgFail(this)">` : ""}</div>`;
 }
 /* پرسش درونبرنامهای بهجای prompt() خام — مودال iOS با ورودی */
 function uiAsk(label, cb, opt) {
@@ -1841,7 +1841,7 @@ async function homeScreen() {
     if (ph && !ph.dataset.pinned) {
       ph.dataset.pinned = "1";
       PIN_HOUSES.slice().reverse().forEach(h => {
-        const el = $(`<div class="house" style="cursor:pointer"><div class="sq">${h.photo ? `<img loading="lazy" src="${escImg(h.photo)}">` : esc(h.name[0])}</div><div class="n">${esc(h.name)}</div><div class="s">${toFaDigits(h.members)} عضو</div></div>`);
+        const el = $(`<div class="house" style="cursor:pointer"><div class="sq">${h.photo ? `<img alt="" loading="lazy" src="${escImg(h.photo)}">` : esc(h.name[0])}</div><div class="n">${esc(h.name)}</div><div class="s">${toFaDigits(h.members)} عضو</div></div>`);
         el.onclick = rowNav(() => clubScreen(h.id));
         ph.prepend(el);
       });
@@ -1855,7 +1855,7 @@ async function homeScreen() {
     const pc = document.getElementById("pinned-creators"); if (!pc) return;
     const wire = (u, role, followers) => {
       const fline = (followers != null ? " · " + toFaDigits(followers) + " دنبالکننده" : "");
-      const el = $(`<div class="card creator-card dyn" data-uid="${esc(String(u.user_id || u.uid || ""))}" style="cursor:pointer"><div class="cav">${u.photo_url ? `<img loading="lazy" src="${escImg(u.photo_url)}">` : esc((u.name || "?")[0])}</div><div class="cbody"><div class="t">${esc(u.name || "")}</div><div class="s">${esc(u.username ? "@" + u.username : "")} · ${esc(role)}${fline}</div></div>${followBtnHtml(u, "creator-follow")}</div>`);
+      const el = $(`<div class="card creator-card dyn" data-uid="${esc(String(u.user_id || u.uid || ""))}" style="cursor:pointer"><div class="cav">${u.photo_url ? `<img alt="" loading="lazy" src="${escImg(u.photo_url)}">` : esc((u.name || "?")[0])}</div><div class="cbody"><div class="t">${esc(u.name || "")}</div><div class="s">${esc(u.username ? "@" + u.username : "")} · ${esc(role)}${fline}</div></div>${followBtnHtml(u, "creator-follow")}</div>`);
       el.onclick = rowNav(() => profileScreen(Number(u.user_id || u.uid)));
       pc.appendChild(el);
     };
@@ -1950,7 +1950,7 @@ async function homeScreen() {
               if (card) {
                 const img = card.querySelector(".cav img"); const cav = card.querySelector(".cav");
                 if (c.u.photo_url && img) { if (img.src !== c.u.photo_url) img.src = pimg(c.u.photo_url); }
-                else if (c.u.photo_url && cav && !cav.querySelector("img")) cav.innerHTML = `<img loading="lazy" src="${escImg(c.u.photo_url)}">`;
+                else if (c.u.photo_url && cav && !cav.querySelector("img")) cav.innerHTML = `<img alt="" loading="lazy" src="${escImg(c.u.photo_url)}">`;
                 const sEl = card.querySelector(".cbody .s");
                 if (sEl) sEl.textContent = `${c.u.username ? "@" + c.u.username : ""} · ${c.role}${c.followers != null ? " · " + toFaDigits(c.followers) + " دنبالکننده" : ""}`;
                 const tEl = card.querySelector(".cbody .t"); if (tEl && c.u.name) tEl.textContent = c.u.name;
@@ -2100,7 +2100,7 @@ async function homeScreen() {
     /* کارت رسمی فید: متن راست (چیپ هاوس + تیتر بزرگ)، چپ (پیلها + کلاژ +N) */
     const el = $(`<div class="card card-room hf-card">
       <div class="hf-text">
-        <div class="room-head">${clubName ? `<span class="club-line">${clubAv ? `<img loading="lazy" src="${escImg(clubAv)}">` : ""}${esc(clubName)}</span>` : `<span class="club-line">${esc(host.name || "")}</span>`}</div>
+        <div class="room-head">${clubName ? `<span class="club-line">${clubAv ? `<img alt="" loading="lazy" src="${escImg(clubAv)}">` : ""}${esc(clubName)}</span>` : `<span class="club-line">${esc(host.name || "")}</span>`}</div>
         <div class="topic">${esc(ch.topic || "اتاق بدون تیتر")}</div>
       </div>
       <div class="hf-side">
@@ -2211,7 +2211,7 @@ async function homeScreen() {
   const drawHouse = (c) => {
     const hBox = document.getElementById("disc-houses"); if (!hBox || !c) return;
     const cid = String(c.social_club_id || c.club_id || c.slug || c.name || "");
-    const el = $(`<div class="house" style="cursor:pointer;position:relative"><div class="sq">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div><button class="mini h-join" style="position:absolute;top:-6px;left:0;min-height:30px;font-size:11px;padding:0 8px">…</button></div>`);
+    const el = $(`<div class="house" style="cursor:pointer;position:relative"><div class="sq">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div><div class="n">${esc(c.name || "")}</div><button class="mini h-join" style="position:absolute;top:-6px;left:0;min-height:30px;font-size:11px;padding:0 8px">…</button></div>`);
     /* هاوس کلیکپذیر → صفحهٔ هاوس؛ دکمهٔ تکحالتی عضویت: عضو نیستی → «عضویت»، عضوی → «عضو» (لمس = خروج) */
     el.onclick = rowNav(() => clubScreen(String(c.social_club_id || c.club_id || c.slug || c.name)));
     const jb = el.querySelector(".h-join");
@@ -2341,7 +2341,7 @@ async function homeScreen() {
           clubQOut.innerHTML = `<div class="note">هاوسهایی که شبکهٔ تو دنبال میکند:</div>`;
           picks.forEach(c => {
             const cid = c.social_club_id || c.club_id;
-            const el = $(`<div class="row-cell clickable">${c.photo_url ? `<img loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : `<div class="rc-av-fbk">${esc((c.name || "?")[0])}</div>`}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}</div></div><button class="mini" data-f>عضویت</button></div>`);
+            const el = $(`<div class="row-cell clickable">${c.photo_url ? `<img alt="" loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : `<div class="rc-av-fbk">${esc((c.name || "?")[0])}</div>`}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}</div></div><button class="mini" data-f>عضویت</button></div>`);
             el.onclick = rowNav(() => clubScreen(String(cid)));
             el.querySelector("[data-f]").onclick = (e) => { e.stopPropagation(); joinHouseConfirm(cid, c.name, e.target); };
             clubQOut.appendChild(el);
@@ -2369,7 +2369,7 @@ function renderPopularHouseQ(outEl, picks2, noteTxt) {
   const note = document.createElement("div"); note.className = "note"; note.textContent = noteTxt + " — ۷ مورد نخست:";
   outEl.appendChild(note);
   picks2.slice(0, 7).forEach(c => {
-    const el = $(`<div class="row-cell clickable">${c.photo_url ? `<img loading="lazy" class="rc-av" src="${escImg(c.photo_url)}" onerror="imgFail(this)">` : `<div class="rc-av-fbk">${esc((c.name || "?")[0])}</div>`}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}${c.subtitle ? " · " + esc(c.subtitle) : ""}</div></div><span class="set-chev">‹</span></div>`);
+    const el = $(`<div class="row-cell clickable">${c.photo_url ? `<img alt="" loading="lazy" class="rc-av" src="${escImg(c.photo_url)}" onerror="imgFail(this)">` : `<div class="rc-av-fbk">${esc((c.name || "?")[0])}</div>`}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}${c.subtitle ? " · " + esc(c.subtitle) : ""}</div></div><span class="set-chev">‹</span></div>`);
     el.onclick = rowNav(() => clubScreen(String(c.social_club_id || c.slug || c.club_id || c.name)));
     outEl.appendChild(el);
   });
@@ -2958,10 +2958,10 @@ async function activitiesScreen() {
       const avs = (e.hosts || e.speakers || e.invited_user_profiles || []).filter(x => x && (x.photo_url || (x.user_profile || {}).photo_url)).slice(0, 4);
       const inv = e.num_invited ?? (e.invited_user_profiles || []).length;
       const eid = String(e.event_id || e.event_hashid || "");
-      const el = $(`<div class="card ev-off"><div class="ev-off-host">${e._house_ph ? `<img loading="lazy" src="${escImg(e._house_ph)}">` : ""}<b>${esc(e._house || "")}</b></div>
+      const el = $(`<div class="card ev-off"><div class="ev-off-host">${e._house_ph ? `<img alt="" loading="lazy" src="${escImg(e._house_ph)}">` : ""}<b>${esc(e._house || "")}</b></div>
         <div class="ev-off-title">${esc(e.name || e.title || "")}</div>
         <div class="ev-off-meta">${dayTxt}${e.is_repeating || e.repeats ? " · رویداد تکرارشو" : ""}</div>
-        ${(avs.length || inv) ? `<div class="ev-gfr">${avs.map(x => { const ph = x.photo_url || (x.user_profile || {}).photo_url; return `<img loading="lazy" src="${escImg(ph)}">`; }).join("")}${inv ? `<span>${toFaDigits(inv)} دعوتشده</span>` : ""}</div>` : ""}
+        ${(avs.length || inv) ? `<div class="ev-gfr">${avs.map(x => { const ph = x.photo_url || (x.user_profile || {}).photo_url; return `<img alt="" loading="lazy" src="${escImg(ph)}">`; }).join("")}${inv ? `<span>${toFaDigits(inv)} دعوتشده</span>` : ""}</div>` : ""}
         <button class="ev-off-rsvp ev-rsvp">${cal} rsvp</button></div>`);
       const rb = el.querySelector(".ev-rsvp");
       if (eid && rsvpIds.has(eid)) { rb.textContent = "یادآوری شد"; rb.style.opacity = ".6"; }
@@ -3460,7 +3460,7 @@ function inviteFriendsModal() {
       const joined = c.joined === true || c.user_id != null;
       const row = document.createElement("div");
       row.className = "card iv-row";
-      row.innerHTML = `<div class="sr-av">${c.photo_url ? `<img loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(c.name || "")}</div><div class="s">${esc(String(c.phone_number || ""))}</div></div>${joined ? `<span class="sr-badge" style="color:#34c759">✓ پیوسته</span>` : `<button class="iv-invbtn">${inv} دعوت</button>`}`;
+      row.innerHTML = `<div class="sr-av">${c.photo_url ? `<img alt="" loading="lazy" src="${escImg(c.photo_url)}">` : esc((c.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(c.name || "")}</div><div class="s">${esc(String(c.phone_number || ""))}</div></div>${joined ? `<span class="sr-badge" style="color:#34c759">✓ پیوسته</span>` : `<button class="iv-invbtn">${inv} دعوت</button>`}`;
       if (!joined) row.querySelector(".iv-invbtn").onclick = async () => {
         const b = row.querySelector(".iv-invbtn"); b.disabled = true; b.style.opacity = ".5";
         const r = await api("invite_to_app", { name: c.name || "دوست", phone_number: toEnDigits(String(c.phone_number || "")).replace(/\s/g, "") }).catch(e => ({ success: false, error_message: String(e) }));
@@ -3947,8 +3947,8 @@ async function exploreScreen() {
     let ents = []; try { ents = JSON.parse(localStorage.getItem(recentEntKey())) || []; } catch (e) {}
     if (!l.length && !ents.length) { box.innerHTML = ""; return; }
     const rows = ents.slice(0, 6).map(e2 => e2.kind === "club"
-      ? `<div class="card sr-recent" data-eid="${esc(String(e2.id))}" data-kind="club"><div class="sr-av">${e2.ph ? `<img loading="lazy" src="${escImg(e2.ph)}">` : esc((e2.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(e2.name || "")}</div>${e2.count ? `<div class="s">${esc(e2.count)}</div>` : ""}</div><span class="sr-badge">${e2.member ? "عضو" : ""}</span></div>`
-      : `<div class="card sr-recent" data-eid="${esc(String(e2.id))}" data-kind="user"><div class="sr-av">${e2.ph ? `<img loading="lazy" src="${escImg(e2.ph)}">` : esc((e2.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(e2.name || "")}</div>${e2.uname ? `<div class="s">@${esc(e2.uname)}</div>` : ""}</div></div>`).join("");
+      ? `<div class="card sr-recent" data-eid="${esc(String(e2.id))}" data-kind="club"><div class="sr-av">${e2.ph ? `<img alt="" loading="lazy" src="${escImg(e2.ph)}">` : esc((e2.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(e2.name || "")}</div>${e2.count ? `<div class="s">${esc(e2.count)}</div>` : ""}</div><span class="sr-badge">${e2.member ? "عضو" : ""}</span></div>`
+      : `<div class="card sr-recent" data-eid="${esc(String(e2.id))}" data-kind="user"><div class="sr-av">${e2.ph ? `<img alt="" loading="lazy" src="${escImg(e2.ph)}">` : esc((e2.name || "?")[0])}</div><div class="sr-mid"><div class="t">${esc(e2.name || "")}</div>${e2.uname ? `<div class="s">@${esc(e2.uname)}</div>` : ""}</div></div>`).join("");
     box.innerHTML = rows +
       (l.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">` + l.map(x => `<button class="snap-chip" data-q="${esc(x)}">${esc(x)}</button>`).join("") + `</div>` : "") +
       `<div style="margin-top:6px"><button class="sec-link" id="q-recent-clear">پاککردن همه</button></div>`;
@@ -4006,7 +4006,7 @@ async function exploreScreen() {
       }],
       ["user", "کاربران", users, u => userRow(u)],
       ["house", "هاوسها", bk.SocialClub.length ? bk.SocialClub : (r.social_clubs || r.clubs || []), c => {
-        const el = $(`<div class="row-cell">${c.photo_url ? `<img loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : ""}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${esc(c.subtitle || "") || toFaDigits(c.num_members ?? c.num_followers ?? 0) + " عضو"}</div></div><button class="mini">مشاهده</button></div>`);
+        const el = $(`<div class="row-cell">${c.photo_url ? `<img alt="" loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : ""}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${esc(c.subtitle || "") || toFaDigits(c.num_members ?? c.num_followers ?? 0) + " عضو"}</div></div><button class="mini">مشاهده</button></div>`);
         el.querySelector(".mini").onclick = () => { pushRecentEnt({ kind: "club", id: String(c.social_club_id || c.club_id || c.name), name: c.name, ph: c.photo_url, count: toFaDigits(c.num_members ?? c.num_followers ?? 0) + " عضو" }); clubScreen(String(c.social_club_id || c.club_id || c.slug || c.name)); };
         return el;
       }],
@@ -4137,7 +4137,7 @@ async function exploreScreen() {
       /* کارت رسمی کاوش: لوگوی مربعگرد بزرگ + نام + اتاق/هفته وگرنه عضو + دکمهٔ آبی تمامعرض */
       const rw = cl.num_rooms_last_week ?? cl.rooms_per_week ?? null;
       const stat = rw != null ? toFaDigits(rw) + " اتاق / هفته" : ((typeof cl.num_members === "number") ? toFaDigits(cl.num_members) + " عضو" : "");
-      const el = $(`<div class="card ex-house"><div class="exh-top"><div class="exh-logo">${cl.photo_url ? `<img loading="lazy" src="${escImg(cl.photo_url)}" onerror="imgFail(this)">` : esc((cl.name || "?")[0])}</div><div class="exh-body"><div class="t">${esc(cl.name || "")}</div>${stat ? `<div class="s">${esc(stat)}</div>` : ""}</div></div><button class="exh-join ${isMember ? "exh-in" : ""}">${isMember ? "عضو هستی" : "عضویت در هاوس"}</button></div>`);
+      const el = $(`<div class="card ex-house"><div class="exh-top"><div class="exh-logo">${cl.photo_url ? `<img alt="" loading="lazy" src="${escImg(cl.photo_url)}" onerror="imgFail(this)">` : esc((cl.name || "?")[0])}</div><div class="exh-body"><div class="t">${esc(cl.name || "")}</div>${stat ? `<div class="s">${esc(stat)}</div>` : ""}</div></div><button class="exh-join ${isMember ? "exh-in" : ""}">${isMember ? "عضو هستی" : "عضویت در هاوس"}</button></div>`);
       el.onclick = () => clubScreen(String(cl.social_club_id || cl.club_id || cl.name));
       const jb = el.querySelector(".exh-join");
       jb.onclick = (e) => {
@@ -4175,7 +4175,7 @@ async function exploreScreen() {
       const rid = String(cl.social_club_id || cl.club_id || "");
       const rw = cl.num_rooms_last_week ?? cl.rooms_per_week ?? null;
       const stat = rw != null ? toFaDigits(rw) + " اتاق / هفته" : ((typeof cl.num_members === "number") ? toFaDigits(cl.num_members) + " عضو" : "");
-      const el = $(`<div class="card ex-house" data-cid="${esc(rid)}"><div class="exh-top"><div class="exh-logo">${cl.photo_url ? `<img loading="lazy" src="${escImg(cl.photo_url)}" onerror="imgFail(this)">` : esc((cl.name || "?")[0])}</div><div class="exh-body"><div class="t">${esc(cl.name || "")}</div>${stat ? `<div class="s">${esc(stat)}</div>` : ""}</div></div><button class="exh-join">عضویت در هاوس</button></div>`);
+      const el = $(`<div class="card ex-house" data-cid="${esc(rid)}"><div class="exh-top"><div class="exh-logo">${cl.photo_url ? `<img alt="" loading="lazy" src="${escImg(cl.photo_url)}" onerror="imgFail(this)">` : esc((cl.name || "?")[0])}</div><div class="exh-body"><div class="t">${esc(cl.name || "")}</div>${stat ? `<div class="s">${esc(stat)}</div>` : ""}</div></div><button class="exh-join">عضویت در هاوس</button></div>`);
       el.onclick = () => clubScreen(String(rid || cl.name));
       const jb = el.querySelector(".exh-join");
       jb.onclick = async (e) => {
@@ -4212,7 +4212,7 @@ async function myClubsScreen() {
   page.appendChild(mkBtn);
   if (!cs.length) { const n = document.createElement("div"); n.className = "note"; n.textContent = "هنوز عضو هاوسی نیستی — از کاوش، هاوسهای محبوب را ببین و دنبال کن؛ یا هاوس خودت را بساز"; page.appendChild(n); return; }
   cs.forEach(c => {
-    const el = $(`<div class="row-cell">${c.photo_url ? `<img loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : ""}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}</div></div><button class="mini">مشاهده</button></div>`);
+    const el = $(`<div class="row-cell">${c.photo_url ? `<img alt="" loading="lazy" class="rc-av" src="${escImg(c.photo_url)}">` : ""}<div class="rc-body"><div class="t">${esc(c.name || "")}</div><div class="s">${(typeof c.num_members === "number") ? toFaDigits(c.num_members ?? 0) + " عضو" : ""}</div></div><button class="mini">مشاهده</button></div>`);
     el.querySelector(".mini").onclick = () => clubScreen(String(c.social_club_id || c.club_id || c.name));
     page.appendChild(el);
   });
@@ -4410,7 +4410,7 @@ function dmTime(iso) {
 function convAvatar(c, size) {
   const ph = (c.social_club || {}).photo_url || (c.creator_user_profile || {}).photo_url || "";
   const nm = c.title || (c.creator_user_profile || {}).name || "گفتگو";
-  if (ph) return `<img loading="lazy" class="conv-av" src="${escImg(ph)}" style="width:${size}px;height:${size}px">`;
+  if (ph) return `<img alt="" loading="lazy" class="conv-av" src="${escImg(ph)}" style="width:${size}px;height:${size}px">`;
   return `<div class="conv-av conv-av-glyph" style="width:${size}px;height:${size}px">${esc(nm[0] || "?")}</div>`;
 }
 function convTitleOf(c) {

@@ -1,5 +1,18 @@
 /* پرشین کلاب — چانک اتاق زنده (lazy-load: فقط در نخستین ورود به اتاق) */
 /* ── اتاق کامل ── */
+/* آگورا — فالبک AppID (فلگ enableAgoraFallback):
+   اولویت با AppID پاسخ join_channel؛ اگر پاسخ شناسهٔ اپ نداد و فلگ روشن بود،
+   از AppID شناختهشدهٔ وب استفاده میشود. فلگ خاموش = بدون AppID سرور وارد آگورا نمیشویم. */
+/* خواندن امن فلگهای pc-flags.js — هر قابلیت گیت میشود */
+function pcFlag(name) { return !!(window.__pc_flags && window.__pc_flags[name]); }
+const PC_FALLBACK_APPID = "938de3e8055e42b281bb8c6f69c21f78";
+function pcAgoraAppId(joinResp) {
+  const resp = joinResp || {};
+  const fromSrv = resp.app_id || resp.appid || resp.agora_app_id || "";
+  if (fromSrv) return String(fromSrv);
+  if (window.__pc_flags && window.__pc_flags.enableAgoraFallback) return PC_FALLBACK_APPID;
+  return ""; /* فلگ خاموش: فالبک انجام نمیشود */
+}
 function roomEndedScreen(code) {
   /* صفحهٔ صادقانهٔ «اتاق تمام شد» — مشترک بین ورود به اتاق و پایان وسط نشست؛
      دکمهٔ ریپلی همان کد را با joinReplay باز میکند (join_replay_channel در همان مسیر رسمی) */
@@ -34,6 +47,7 @@ async function roomScreen(code) {
   render(topbar("اتاق", "بازگشت", () => homeScreen()) + `<div class="page"><div class="note">در حال ورود…</div></div>`);
   const j = await api("join_channel", { channel: code });
   // پاسخ join_channel فیلدها را در ریشه میدهد (users و …)
+  S._lastJoinResp = j; /* برای فالبک AppID آگورا */
   const ch = (j.channel && typeof j.channel === "object" && Array.isArray(j.channel.users)) ? j.channel : j;
   /* فیکس sync وضعیت اتاق: وضعیت واقعی فقط از پاسخ تازهٔ join_channel — اتاق تمامشده یا
      غیرقابلعضویت هرگز صفحهٔ «زنده» با کش کهنه باز نمیکند؛ صفحهٔ صادقانهٔ «اتاق تمام شد» */
@@ -470,6 +484,7 @@ async function roomReactionSheet(code) {
   sh.innerHTML = `<div class="sheet-handle"></div><div class="rd-pop-head"><span class="sheet-title">واکنش بفرست</span><button class="rd-pop-x" id="rd-pop-x" aria-label="بستن"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     ${opts && opts.length ? `<div class="rd-pop-grid">${opts.map(e => `<button class="rd-pop-emo" data-e="${esc(e)}">${esc(e)}</button>`).join("")}</div>`
       : `<div class="note">واکنش در این اتاق فعال نیست — سرور گزینهٔ ایموجی برای این اتاق نداده است</div>`}
+    ${pcFlag("enableGifReactions") ? '<button class="mini" id="rd-gif-tab" style="width:100%;margin-top:10px">جستجوی GIF</button><div id="rd-gif-box" style="display:none;margin-top:10px"></div>' : ""}
     <div class="rd-gift-note">واکنشهای پریمیوم (هدیه/سکه) در نسخهٔ وب در دسترس نیست — فقط واکنشهای واقعی اتاق</div>
     <button class="mini" id="rd-pop-close" style="width:100%;margin-top:10px">بستن</button>`;
   document.body.appendChild(bg); document.body.appendChild(sh);
@@ -487,6 +502,40 @@ async function roomReactionSheet(code) {
       toast(r.success !== false && r.error_message == null ? "واکنش فرستاده شد" : (faSrvErr(r.error_message) || "واکنش فرستاده نشد — کمی بعد دوباره"));
     };
   });
+  /* تب GIF (فلگ enableGifReactions): جستجوی عمومی Giphy و ارسال gif_reaction با شناسهٔ رسانه */
+  const gtab = document.getElementById("rd-gif-tab");
+  if (gtab) gtab.onclick = () => {
+    const box2 = document.getElementById("rd-gif-box");
+    if (!box2) return;
+    const show = box2.style.display === "none";
+    box2.style.display = show ? "block" : "none";
+    if (!show || box2.dataset.built) return;
+    box2.dataset.built = "1";
+    box2.innerHTML = '<input id="rd-gif-q" placeholder="جستجوی GIF…" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#ddd);background:none;color:inherit;font-size:14px"><div id="rd-gif-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px"></div>';
+    const grid = document.getElementById("rd-gif-grid");
+    const doSearch = async (q) => {
+      grid.innerHTML = '<div class="note">در حال جستجو…</div>';
+      try {
+        const url = "https://api.giphy.com/v1/gifs/search?api_key=SRLj4jEX3SL4TDpxmVyGKBR96NjFv4Nx&limit=12&rating=g&q=" + encodeURIComponent(q || "clap");
+        const res = await fetch(url);
+        const gj = await res.json();
+        const arr = ((gj.data || [])).map(g => ({ id: g.id, url: (g.images && (g.images.fixed_width_small || g.images.fixed_width) || {}).url || "", w: (g.images && g.images.fixed_width || {}).width || "120" }));
+        if (!arr.length) { grid.innerHTML = '<div class="note">نتیجهای پیدا نشد</div>'; return; }
+        grid.innerHTML = arr.map(g => '<img class="rd-gif-item" data-id="' + g.id + '" src="' + g.url + '" alt="gif" loading="lazy" style="width:100%;height:auto;border-radius:8px;cursor:pointer">').join("");
+        grid.querySelectorAll(".rd-gif-item").forEach(img => {
+          img.onclick = async () => {
+            img.style.opacity = "0.5";
+            /* ارسال واکنش GIF: شناسهٔ رسانهٔ Giphy — قرارداد ChannelGifReaction {channel, mediaId} */
+            const r2 = await api("gif_reaction", { channel: code, media_id: img.dataset.id, source: "web" }).catch(e => ({ success: false, error_message: e && e.message }));
+            if (r2 && r2.success !== false && r2.error_message == null) { spawnFloatReaction("gif"); close(); toast("GIF فرستاده شد"); }
+            else { img.style.opacity = "1"; toast("ارسال GIF ثبت نشد — " + (faSrvErr(r2 && r2.error_message) || (r2 && r2.error_message) || "ناموفق")); }
+          };
+        });
+      } catch (e) { grid.innerHTML = '<div class="note">جستجو انجام نشد — اتصال به Giphy برقرار نشد</div>'; }
+    };
+    document.getElementById("rd-gif-q").onkeydown = (ev) => { if (ev.key === "Enter") doSearch(ev.target.value.trim()); };
+    doSearch("");
+  };
 }
 /* ── پیل ظریف وضعیت صدا/polling — فقط از حالت واقعی اتصال و SmartPoll، بدون عدد جعلی ── */
 function updateRoomStat() {
@@ -722,6 +771,22 @@ async function loadReactions() {
       };
       box.appendChild(b);
     });
+  }
+  /* واکنشهای فعلی اتاق — GET get_channel_reactions (فلگ enableChannelReactions) */
+  if (pcFlag("enableChannelReactions") && !box.dataset.rxLoaded) {
+    try {
+      const rr = await api("get_channel_reactions", { channel: code });
+      const items = (rr && (rr.reactions || rr.channel_reactions)) || [];
+      if (Array.isArray(items) && items.length) {
+        box.dataset.rxLoaded = "1";
+        S._lastRx = S._lastRx || {};
+        items.forEach(x => {
+          const uid2 = x.user_id || (x.user_profile || {}).user_profile_id || (x.user_profile || {}).user_id;
+          const em = x.emoji || x.reaction || x.reactionId;
+          if (uid2 && em) { S._lastRx[String(uid2)] = { e: em, t: Date.now() }; spawnUserReaction(uid2, em); }
+        });
+      }
+    } catch (e) { /* واکنش فعلی حیاتی نیست — خطا بیصدا رد میشود */ }
   }
 }
 async function refreshRoom() {
@@ -1492,10 +1557,34 @@ async function modSheet() {
     <div class="opt" id="ms-hand">تنظیم دستبلندی (باز / دعوت / درخواست)</div>
     <div class="opt" id="ms-clips">خاموش کردن کلیپها</div>
     <div class="opt" id="ms-killreplay">حذف بازپخش اتاق</div>
+    ${pcFlag("enableHostHub") ? '<div class="opt" id="ms-mute-others">میوت کردن بقیهٔ گویندهها</div><div class="opt" id="ms-end">پایان دادن به اتاق</div>' : ""}
     <button class="mini" id="ms-close" style="width:100%;margin-top:8px">بستن</button>`;
   document.body.appendChild(bg); document.body.appendChild(sh);
   bg.onclick = () => { bg.remove(); sh.remove(); };
   document.getElementById("ms-close").onclick = () => { bg.remove(); sh.remove(); };
+  if (document.getElementById("ms-mute-others")) document.getElementById("ms-mute-others").onclick = async () => {
+    /* mute_other_speakers {channel, source} — همهٔ گویندههای دیگر میوت میشوند (فلگ enableHostHub) */
+    const r = await api("mute_other_speakers", { channel: code, source: "web" });
+    const ok = r && r.success !== false && r.error_message == null;
+    toast(ok ? "بقیهٔ گویندهها میوت شدند" : (faSrvErr(r.error_message) || (r && r.error_message) || "ثبت نشد"));
+  };
+  if (document.getElementById("ms-end")) document.getElementById("ms-end").onclick = async () => {
+    /* end_channel {channel, source} — جریان پایان اتاق: پاکسازی کامل نشست رسانهای و سپس roomEndedScreen */
+    const el2 = document.getElementById("ms-end");
+    el2.textContent = "در حال پایان دادن…";
+    const r = await api("end_channel", { channel: code, source: "web" });
+    const ok = r && r.success !== false && r.error_message == null;
+    if (ok) {
+      S.roomCode = ""; clearInterval(S.roomTimer);
+      if (S.pingTimer) { clearInterval(S.pingTimer); S.pingTimer = null; }
+      if (S.agora) { try { S.agora.leave(); } catch (e) {} }
+      roomKeeperDisarm();
+      S._roomBoot = null; S._enteringRoom = false;
+      try { localStorage.removeItem("ch_room"); localStorage.removeItem("ch_room_t"); } catch (e) {}
+      bg.click();
+      roomEndedScreen(code);
+    } else { el2.textContent = "پایان دادن به اتاق"; toast("پایان اتاق ثبت نشد — " + (faSrvErr(r && r.error_message) || (r && r.error_message) || "ناموفق")); }
+  };
   document.getElementById("ms-chat").onclick = async () => { const on = await api("enable_channel_messages", { channel: code }); toast(on.success !== false && on.error_message == null ? "چت اتاق روشن شد" : (faSrvErr(on.error_message) || "روشن نشد")); };
   document.getElementById("ms-dismsg").onclick = async () => { const r = await api("disable_channel_messages", { channel: code }); toast(r.success !== false && r.error_message == null ? "چت اتاق خاموش شد" : (faSrvErr(r.error_message) || "ثبت نشد")); };
   document.getElementById("ms-clips").onclick = async () => { const r = await api("disable_channel_clips", { channel: code }); toast(r.success !== false && r.error_message == null ? "کلیپها خاموش شد" : (faSrvErr(r.error_message) || "ثبت نشد")); };
@@ -1821,7 +1910,8 @@ async function rejoinTokenlessAndPublish() {
     await new Promise(r => setTimeout(r, 250));
     await S.agora.setClientRole("host");
     diagDraw("AGORA: rejoin — setClientRole(host) resolve شد");
-    await S.agora.join("938de3e8055e42b281bb8c6f69c21f78", S.roomCode, null, Number(S.uid) || 0);
+    const _appid0 = pcAgoraAppId(S._lastJoinResp); if (!_appid0) { diagDraw("AGORA: AppID در دسترس نیست — فالبک خاموش است"); return false; }
+    await S.agora.join(_appid0, S.roomCode, null, Number(S.uid) || 0);
     diagDraw("AGORA: rejoin — join بدون توکن resolve شد");
     S._audioAttached = new Set();
     await S.agora.publish([S._micTrack]);
@@ -2150,12 +2240,14 @@ async function joinAudioInner(code, token, manual) {
       }
     };
     try {
-      await safeJoin(S.agora, "938de3e8055e42b281bb8c6f69c21f78", code, token, Number(S.uid) || 0);
+      const _appid = pcAgoraAppId(S._lastJoinResp);
+      if (!_appid) { diagDraw("AGORA: AppID در دسترس نیست — فالبک خاموش است"); return; }
+      await safeJoin(S.agora, _appid, code, token, Number(S.uid) || 0);
     } catch (te) {
       diagDraw("AGORA: join با توکن شکست (" + te.message + ") — تلاش بدون توکن");
       try { await S.agora.leave(); } catch (e) {}
       await new Promise(r => setTimeout(r, 150));
-      await safeJoin(S.agora, "938de3e8055e42b281bb8c6f69c21f78", code, null, Number(S.uid) || 0);
+      await safeJoin(S.agora, _appid, code, null, Number(S.uid) || 0);
     }
     /* پسزمینه: AudioContext واقعی + حلقهٔ سکوت + نشست رسانهای — همان AudioContext منبع
        ترکهای آگورا هم هست؛ در بازگشت از پسزمینه اول همین resume میشود */
@@ -2258,6 +2350,7 @@ async function safeRejoin(code) {
       if (st === "CONNECTED" || st === "CONNECTING") { S._audioDead = false; updateMiniPlayer(); return; }
       diagDraw("AGORA: rejoin تلاش " + (i + 1) + " — توکن تازه");
       const j = await api("join_channel", { channel: code }).catch(e => netFail(e, true));
+      S._lastJoinResp = j; /* برای فالبک AppID آگورا */
       const tok = j.token || "";
       /* گرانت PAM پس از هر join تازه هم بهروز شود — توکن PubNub ممکن است بازچرخش شده باشد */
       try { if (window.Realtime && j && j.pubnub_token) Realtime.setAuth(j.pubnub_token); } catch (e) {}
