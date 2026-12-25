@@ -1,0 +1,14 @@
+# بکاپ‌ها و فایل‌های QA عمومی نمی‌شوند
+static/*.bak-*
+static/*.bak*
+*.bak
+img-cache/
+static/shots/
+shots/
+stt-cache/
+tests/back-matrix*.json
+*.log
+keepalive.log
+ch-devices.json
+auth-codes.json
+dossier-data/
